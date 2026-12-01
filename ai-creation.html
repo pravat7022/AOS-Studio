@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
+<title>AI Creation | AOS Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:#080d1b;color:#eef4ff;font-family:Arial,sans-serif}
+header{padding:20px;border-bottom:1px solid #263653;font-size:21px;font-weight:bold;letter-spacing:2px}
+header span{color:#45d6d0}
+main{max-width:950px;margin:auto;padding:45px 20px}
+h1{text-align:center;font-size:32px;margin-bottom:12px}
+.subtitle{text-align:center;color:#a9b7d0;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.category{background:linear-gradient(145deg,#172746,#101a30);border:1px solid #30476b;border-radius:16px;padding:25px 12px;text-align:center;cursor:pointer}
+.category:active{transform:scale(.97)}
+.icon{font-size:36px;margin-bottom:12px}
+.category h2{font-size:17px}
+.category:hover{border-color:#45d6d0}
+.back{display:block;margin:30px auto 0;padding:12px 22px;border:1px solid #30476b;border-radius:10px;background:#101a30;color:#eef4ff;cursor:pointer}
+@media(max-width:450px){main{padding:35px 14px}.category{padding:22px 8px}}
+</style>
+</head>
+<body>
+
+<header><span>AOS</span> STUDIO</header>
+
+<main>
+<h1>Select a Creation Type</h1>
+<p class="subtitle">What would you like to create with AI?</p>
+
+<div class="grid">
+
+<div class="category" onclick="selectType('Game')">
+<div class="icon">🎮</div><h2>Game</h2>
+</div>
+
+<div class="category" onclick="selectType('Animation')">
+<div class="icon">🎬</div><h2>Animation</h2>
+</div>
+
+<div class="category" onclick="selectType('Website')">
+<div class="icon">🌐</div><h2>Website</h2>
+</div>
+
+<div class="category" onclick="selectType('AI Video')">
+<div class="icon">🎥</div><h2>AI Video</h2>
+</div>
+
+<div class="category" onclick="selectType('Mobile App')">
+<div class="icon">📱</div><h2>Mobile App</h2>
+</div>
+
+<div class="category" onclick="selectType('Desktop Software')">
+<div class="icon">💻</div><h2>Desktop Software</h2>
+</div>
+
+<div class="category" onclick="selectType('3D Model')">
+<div class="icon">🧊</div><h2>3D Model</h2>
+</div>
+
+<div class="category" onclick="selectType('Character')">
+<div class="icon">🧑</div><h2>Character</h2>
+</div>
+
+<div class="category" onclick="selectType('Image & Design')">
+<div class="icon">🎨</div><h2>Image & Design</h2>
+</div>
+
+<div class="category" onclick="selectType('AI Tool')">
+<div class="icon">🤖</div><h2>AI Tool</h2>
+</div>
+
+</div>
+
+<button class="back" onclick="window.location.href='dashboard.html'">
+← Back to Dashboard
+</button>
+</main>
+
+<script>
+function selectType(type){
+localStorage.setItem('aos_creation_type',type);
+alert(type+' selected! Next step: Project Settings.');
+}
+</script>
+
+</body>
+</html>
