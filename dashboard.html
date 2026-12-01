@@ -5,84 +5,185 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1b">
-<title>AOS Studio Dashboard</title>
+<title>AI Creation | AOS Studio</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
   min-height:100vh;
   background:#080d1b;
   color:#fff;
   font-family:Arial,sans-serif;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:22px;
+  padding:25px 16px;
 }
-.container{width:100%;max-width:850px;text-align:center}
+
+.container{
+  max-width:950px;
+  margin:auto;
+}
+
+.header{text-align:center;margin:25px 0 40px}
+
 .logo{
-  font-size:34px;font-weight:800;letter-spacing:2px;
-  background:linear-gradient(90deg,#4da3ff,#8b5cf6);
-  -webkit-background-clip:text;color:transparent;
+  font-size:30px;
+  font-weight:800;
+  letter-spacing:2px;
+  color:#65a5ff;
 }
-.subtitle{color:#8995ad;margin-top:9px;font-size:13px;letter-spacing:3px}
-h1{font-size:30px;margin-top:55px}
-.description{color:#929db3;margin:12px 0 35px;font-size:14px}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+.subtitle{
+  color:#8492aa;
+  font-size:11px;
+  letter-spacing:3px;
+  margin-top:8px;
+}
+
+h1{font-size:27px;margin-top:38px}
+
+.header p{
+  color:#929db3;
+  font-size:14px;
+  margin-top:12px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+
 .option{
-  text-align:left;padding:28px 23px;min-height:190px;
-  border:1px solid #263550;border-radius:17px;
-  background:linear-gradient(145deg,#121e35,#0c1425);
-  color:white;cursor:pointer;transition:.2s;
+  background:linear-gradient(145deg,#15233c,#0d172a);
+  border:1px solid #293c5a;
+  border-radius:14px;
+  padding:22px;
+  min-height:130px;
+  color:white;
+  text-align:left;
+  cursor:pointer;
+  transition:.2s;
 }
-.option:hover{border-color:#579bff;transform:translateY(-4px)}
-.icon{font-size:35px;margin-bottom:22px}
-.option h2{font-size:21px;margin-bottom:11px}
-.option p{font-size:13px;line-height:1.6;color:#9ba9c0}
+
+.option:hover{
+  border-color:#579bff;
+  transform:translateY(-3px);
+  background:#172944;
+}
+
+.symbol{font-size:29px;margin-bottom:15px}
+.option h2{font-size:17px;margin-bottom:8px}
+.option p{font-size:12px;color:#9aa9c0;line-height:1.5}
+
 .back{
-  display:inline-block;margin-top:32px;padding:12px 25px;
-  border:1px solid #35435d;border-radius:9px;
-  color:#c6d2e5;text-decoration:none;font-size:14px;
+  display:block;
+  width:max-content;
+  margin:30px auto;
+  padding:12px 24px;
+  border:1px solid #344663;
+  border-radius:9px;
+  color:#c5d2e5;
+  text-decoration:none;
+  font-size:14px;
 }
+
 .back:hover{background:#17243a}
-@media(max-width:550px){
-  .options{grid-template-columns:1fr}
-  h1{font-size:25px;margin-top:40px}
-  .option{min-height:155px}
+
+@media(max-width:450px){
+  .grid{gap:10px}
+  .option{padding:16px;min-height:125px}
+  .option h2{font-size:15px}
+  h1{font-size:23px}
 }
 </style>
 </head>
+
 <body>
 <main class="container">
+
+<header class="header">
   <div class="logo">AOS STUDIO</div>
   <div class="subtitle">ALL OS STUDIO</div>
 
-  <h1>What do you want to create?</h1>
-  <p class="description">Choose your game development method.</p>
+  <h1>Select a Creation Type</h1>
+  <p>What do you want to create with AI?</p>
+</header>
 
-  <div class="options">
-    <button class="option" onclick="openAI()">
-      <div class="icon">✦</div>
-      <h2>AI Creation</h2>
-      <p>Create games using AI. Describe your idea and start building.</p>
-    </button>
+<section class="grid">
 
-    <button class="option" onclick="openManual()">
-      <div class="icon">⌘</div>
-      <h2>Manual Creation</h2>
-      <p>Build your game yourself with development tools and code.</p>
-    </button>
-  </div>
+<button class="option" onclick="selectType('Game')">
+  <div class="symbol">🎮</div>
+  <h2>Game</h2>
+  <p>Create 2D and 3D games.</p>
+</button>
 
-  <a class="back" href="index.html">← Back</a>
+<button class="option" onclick="selectType('Animation')">
+  <div class="symbol">🎬</div>
+  <h2>Animation</h2>
+  <p>Create animated scenes and videos.</p>
+</button>
+
+<button class="option" onclick="selectType('Website')">
+  <div class="symbol">🌐</div>
+  <h2>Website</h2>
+  <p>Build modern websites.</p>
+</button>
+
+<button class="option" onclick="selectType('AI Video')">
+  <div class="symbol">🎥</div>
+  <h2>AI Video</h2>
+  <p>Create videos using AI.</p>
+</button>
+
+<button class="option" onclick="selectType('Mobile App')">
+  <div class="symbol">📱</div>
+  <h2>Mobile App</h2>
+  <p>Create Android and iOS apps.</p>
+</button>
+
+<button class="option" onclick="selectType('Desktop Software')">
+  <div class="symbol">💻</div>
+  <h2>Desktop Software</h2>
+  <p>Create desktop applications.</p>
+</button>
+
+<button class="option" onclick="selectType('3D Model')">
+  <div class="symbol">🧊</div>
+  <h2>3D Model</h2>
+  <p>Design 3D objects and models.</p>
+</button>
+
+<button class="option" onclick="selectType('Character')">
+  <div class="symbol">🧑</div>
+  <h2>Character</h2>
+  <p>Create custom characters.</p>
+</button>
+
+<button class="option" onclick="selectType('Image & Design')">
+  <div class="symbol">🎨</div>
+  <h2>Image & Design</h2>
+  <p>Create images and graphic designs.</p>
+</button>
+
+<button class="option" onclick="selectType('AI Tool')">
+  <div class="symbol">🤖</div>
+  <h2>AI Tool</h2>
+  <p>Build AI-powered tools.</p>
+</button>
+
+</section>
+
+<a class="back" href="dashboard.html">← Back to Dashboard</a>
+
 </main>
 
 <script>
-function openAI(){
-  alert("AI Creation is coming soon!");
-}
-function openManual(){
-  alert("Manual Creation is coming soon!");
+function selectType(type){
+  localStorage.setItem('aos_creation_type',type);
+  alert(type+' selected! Next step: Project Settings.');
 }
 </script>
+
 </body>
-</html>
+  </html>
+  
