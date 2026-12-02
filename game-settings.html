@@ -197,6 +197,7 @@ function selected(groupId){
     .map(el=>el.value);
 }
 
+
 function createProject(){
   const name=document.getElementById("projectName").value.trim();
   const types=selected("gameTypes");
@@ -205,26 +206,38 @@ function createProject(){
     alert("Please enter your project name.");
     return;
   }
+
   if(types.length===0){
     alert("Please select at least one Game Type.");
     return;
   }
 
+  const graphics=document.querySelector('input[name="graphics"]:checked');
+
   const data={
-    name,
+    name:name,
     description:document.getElementById("description").value,
     gameTypes:types,
     genres:selected("genres"),
     platforms:selected("platforms"),
-    graphics:document.querySelector('input[name="graphics"]:checked').value,
+    graphics:graphics ? graphics.value : "Medium",
     features:selected("features"),
     gameIdea:document.getElementById("gameIdea").value
   };
 
-  localStorage.setItem("aos_game_project_settings",JSON.stringify(data));
-  document.getElementById("message").textContent=
-    "Settings saved on this browser! Project generation is the next step.";
+  try{
+    localStorage.setItem("aos_game_project_settings",JSON.stringify(data));
+
+    document.getElementById("message").textContent=
+      "Project settings saved successfully!";
+
+    alert("Project settings saved successfully!");
+
+  }catch(error){
+    alert("Unable to save project: "+error.message);
+  }
 }
+  
 </script>
 
 </body>
