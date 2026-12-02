@@ -210,10 +210,29 @@ function openPreview(){
  selectTab("preview");
 }
 
+
 function runPreview(){
  document.getElementById("previewFrame").srcdoc=editor.value;
 }
 
+function openFullScreenPreview(){
+ const code=editor.value;
+
+ if(!code.trim()){
+  alert("Please generate or add your game code first.");
+  return;
+ }
+
+ document.getElementById("fullPreviewFrame").srcdoc=code;
+ document.getElementById("fullScreenPreview").style.display="block";
+ document.body.style.overflow="hidden";
+}
+
+function closeFullScreenPreview(){
+ document.getElementById("fullScreenPreview").style.display="none";
+ document.body.style.overflow="auto";
+ }
+ 
 function backToProject(){selectTab("project")}
 
 function testProject(){
