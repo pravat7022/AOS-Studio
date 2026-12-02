@@ -218,11 +218,15 @@ function saveCode(){
   alert("Could not save code: "+e.message);
  }
 }
-
 function runGame(){
- document.getElementById("preview").srcdoc=editor.value;
- document.getElementById("message").textContent=
-  "Preview updated. Test your game below!";
+  saveCode();
+
+  const preview = document.getElementById("preview");
+
+  preview.srcdoc = editor.value;
+
+  document.getElementById("message").textContent =
+    "Game preview started successfully!";
 }
 
 function downloadCode(){
