@@ -358,10 +358,75 @@ function showProfile(){
  alert("Profile: Optional Login / Sign Up will be added.");
 }
 
+
 function showProjects(){
  toggleMenu();
- alert("My Projects: Project library will be added.");
+
+ const savedProject = JSON.parse(
+  localStorage.getItem("aos_game_project_settings") || "null"
+ );
+
+ if(!savedProject){
+  alert("No projects found. Create your first project!");
+  return;
+ }
+
+ const projectList = document.createElement("div");
+
+ projectList.style.cssText = `
+  position:fixed;
+  inset:0;
+  background:white;
+  z-index:20000;
+  padding:20px;
+  overflow:auto;
+ `;
+
+ projectList.innerHTML = `
+  <h2>My Projects</h2>
+  <p style="color:#777;margin:10px 0 20px">
+   Your saved projects
+  </p>
+
+  <div style="border:1px solid #ddd;border-radius:12px;padding:18px">
+   <h3>${escapeHTML(savedProject.name)}</h3>
+   <p style="color:#777;margin:10px 0">
+    ${escapeHTML(savedProject.description || "Game Project")}
+   </p>
+   <button id="openSavedProject"
+    style="background:#1769d2;color:white;padding:12px;border:0;border-radius:7px">
+    Open Project
+   </button>
+  </div>
+
+  <button id="closeProjectList"
+   style="margin-top:20px;padding:12px;border:0;border-radius:7px">
+   ← Back
+  </button>
+ `;
+
+ document.body.appendChild(projectList);
+
+ document.getElementById("openSavedProject").onclick=()=>{
+  projectList.remove();
+  selectTab("project");
+ };
+
+ document.getElementById("closeProjectList").onclick=()=>{
+  projectList.remove();
+ };
 }
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
+ 
 
 function newProject(){
  toggleMenu();
