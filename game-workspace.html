@@ -208,10 +208,97 @@ function downloadCode(){
  URL.revokeObjectURL(url);
 }
 
-function generateCode(){
- document.getElementById("aiMessage").textContent=
- "AI service is not connected yet. We will connect the real AI code generator next.";
-}
+
+async function generateCode(){
+
+ const idea=document.getElementById("idea").value.trim();
+ const features=document.getElementById("features").value.trim();
+
+ if(!idea){
+  alert("Please describe your project idea first.");
+  return;
+ }
+
+ const button=document.querySelector(
+  'button[onclick="generateCode()"]'
+ );
+
+ const message=document.getElementById("aiMessage");
+
+ button.disabled=true;
+ button.textContent="Generating...";
+ message.textContent="AI is creating your project code. Please wait...";
+
+ const prompt=`
+You are the AI coding assistant of AOS Studio.
+
+Create a complete, working project using HTML, CSS and JavaScript.
+
+Project name: ${project?.name || "New Project"}
+
+Project description: ${project?.description || "Not provided"}
+
+User idea:
+${idea}
+
+Extra features:
+${features || "No extra features specified"}
+
+Requirements:
+1. Generate complete runnable code in one HTML file.
+2. Include all required CSS and JavaScript.
+3. Make the design modern and responsive.
+4. Implement the requested features.
+5. Do not give explanations.
+6. Return only the HTML code.
+`;
+
+ try{
+
+  const response=await fetch(
+   "https://universal-ai-brain-api.onrender.com/chat",
+   {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({message:prompt})
+   }
+  );
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.detail || "AI request failed");
+  }
+
+  if(!data.reply){
+   throw new Error("AI returned an empty response");
+  }
+
+  let generatedCode=data.reply.trim();
+
+  generatedCode=generatedCode
+   .replace(/^```(?:html)?\s*/i,"")
+   .replace(/\s*```$/,"");
+
+  editor.value=generatedCode;
+
+  saveCode();
+
+  message.textContent=
+   "Project code generated successfully! Click Open Preview to view it.";
+
+ }catch(error){
+
+  message.textContent="Error: "+error.message;
+
+ }finally{
+
+  button.disabled=false;
+  button.textContent="Generate with AI";
+
+ }
+ }
+ 
 
 function toggleMenu(){
  const menu=document.getElementById("menuBox");
