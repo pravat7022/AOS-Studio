@@ -4,265 +4,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AOS Studio - Game Workspace</title>
-
+<title>AOS Studio</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- background:#080d1b;color:white;
- font-family:Arial,sans-serif;
-}
+body{font-family:Arial,sans-serif;background:#fff;color:#202124}
 header{
- background:#111a2e;padding:17px;
- border-bottom:1px solid #263653;
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;flex-wrap:wrap;
+height:62px;border-bottom:1px solid #e5e5e5;
+display:flex;align-items:center;padding:0 15px;gap:18px;
+position:sticky;top:0;background:white;z-index:5
 }
-header h2{color:#42a5ff}
-.container{max-width:1100px;margin:auto;padding:16px}
-.card{
- background:#111a2e;border:1px solid #263653;
- border-radius:12px;padding:17px;margin-bottom:16px;
+.menu{font-size:25px;cursor:pointer;border:0;background:white}
+.logo{font-size:19px;font-weight:bold;color:#1769d2}
+.tabs{display:flex;gap:25px;margin-left:auto;height:100%;align-items:center}
+.tab{height:100%;display:flex;align-items:center;border:0;
+background:white;color:#555;font-size:14px;cursor:pointer;
+border-bottom:3px solid transparent;padding:0 3px}
+.tab.active{color:#1769d2;border-bottom-color:#1769d2;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:22px 16px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:23px;margin-bottom:8px}
+.sub{color:#777;font-size:14px;margin-bottom:20px}
+.card{border:1px solid #e5e5e5;border-radius:12px;padding:18px;margin-bottom:16px}
+h3{font-size:17px;margin-bottom:13px}
+textarea,input{
+width:100%;padding:13px;border:1px solid #ddd;
+border-radius:8px;font:14px Arial;margin:7px 0;background:white;color:#222
 }
-h3{color:#42a5ff;margin-bottom:13px}
-p{color:#c4cee0;line-height:1.6;margin:7px 0}
-button{
- background:#1685ee;color:white;border:0;
- padding:11px 15px;border-radius:7px;
- margin:5px 4px 5px 0;font-weight:bold;
+textarea{resize:vertical}
+.prompt{min-height:110px}
+.editor{min-height:320px;font-family:monospace;background:#fafafa;color:#222}
+button.action{
+border:0;background:#1769d2;color:white;padding:11px 16px;
+border-radius:7px;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0
 }
-button.secondary{background:#293750}
-button.green{background:#13864c}
-input,textarea{
- width:100%;background:#070b14;color:white;
- border:1px solid #354968;border-radius:7px;
- padding:12px;margin:7px 0;
+button.gray{background:#eee;color:#333}
+button.green{background:#16834b}
+button:active{opacity:.8}
+#preview{width:100%;height:430px;border:1px solid #ddd;border-radius:8px;background:white}
+#message{color:#16834b;margin-top:12px;font-size:14px}
+#menuBox{
+display:none;position:absolute;top:55px;left:12px;width:220px;
+background:white;border:1px solid #ddd;border-radius:10px;
+box-shadow:0 5px 20px #0002;padding:8px;z-index:10
 }
-textarea{
- height:300px;font-family:monospace;
- font-size:14px;resize:vertical;
- color:#9ef0ae;
+#menuBox button{
+display:block;width:100%;text-align:left;padding:12px;
+border:0;background:white;border-radius:6px;color:#222
 }
-iframe{
- width:100%;height:350px;background:white;
- border:0;border-radius:8px;
-}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:10px;
-}
-.tool{
- background:#1b2940;padding:14px;
- border-radius:8px;text-align:center;
-}
-#message{color:#67e6a0;margin-top:10px}
-@media(max-width:550px){
- .grid{grid-template-columns:1fr}
+#menuBox button:hover{background:#f2f5fa}
+.status{padding:14px;background:#f6f8fa;border-radius:8px;color:#555;margin-top:10px}
+@media(max-width:520px){
+ header{gap:9px;padding:0 9px}
+ .logo{font-size:16px}
+ .tabs{gap:12px}
+ .tab{font-size:12px}
+ .container{padding:16px 11px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <h2>🎮 AOS STUDIO</h2>
- <span>Universal Game Workspace</span>
+ <button class="menu" onclick="toggleMenu()">⋮</button>
+ <div class="logo">AOS Studio</div>
+ <nav class="tabs">
+  <button class="tab active" onclick="openTab('project',this)">Project</button>
+  <button class="tab" onclick="openTab('preview',this)">Preview</button>
+  <button class="tab" onclick="openTab('test',this)">Test</button>
+  <button class="tab" onclick="openTab('published',this)">Published</button>
+ </nav>
 </header>
+
+<div id="menuBox">
+ <button onclick="showProfile()">Profile</button>
+ <button onclick="showProjects()">My Projects</button>
+ <button onclick="newProject()">Create New Project</button>
+</div>
 
 <div class="container">
 
-<div class="card">
- <h3>Project Dashboard</h3>
- <h2 id="projectName">Loading Project...</h2>
- <p id="description"></p>
- <p id="gameTypes"></p>
- <p id="genres"></p>
- <p id="platforms"></p>
- <p id="graphics"></p>
- <p id="features"></p>
-</div>
+<section id="project" class="page active">
+ <h2 id="projectName">My Project</h2>
+ <p class="sub">Create and build your project with AI assistance.</p>
 
-<div class="card">
- <h3>Game Development Tools</h3>
- <div class="grid">
-  <div class="tool">📝 Code Editor</div>
-  <div class="tool">▶️ Live Preview</div>
-  <div class="tool">💾 Save Project</div>
-  <div class="tool">📦 Download Files</div>
+ <div class="card">
+  <h3>✨ AI Project Creator</h3>
+  <p class="sub">Describe what you want to create.</p>
+  <textarea id="idea" class="prompt" placeholder="Example: Create a 3D racing game with cars, tracks and realistic physics..."></textarea>
+  <h3>Add Extra Features</h3>
+  <textarea id="features" placeholder="Example: Add multiplayer, car selection, levels, rewards..."></textarea>
+  <button class="action" onclick="generateCode()">Generate with AI</button>
+  <p id="aiMessage" class="sub">AI connection will be added in the next step.</p>
  </div>
-</div>
 
-<div class="card">
- <h3>Game Code Editor</h3>
- <p>Write HTML, CSS and JavaScript game code here.</p>
+ <div class="card">
+  <h3>Code Editor</h3>
+  <textarea id="gameCode" class="editor" spellcheck="false" placeholder="Your project code will appear here..."></textarea>
+  <button class="action green" onclick="saveCode()">Save Code</button>
+  <button class="action" onclick="openPreview()">Open Preview →</button>
+  <button class="action gray" onclick="downloadCode()">Download Code</button>
+  <p id="message"></p>
+ </div>
+</section>
 
- <textarea id="gameCode" spellcheck="false"></textarea>
+<section id="preview" class="page">
+ <h2>Preview</h2>
+ <p class="sub">See how your project looks and works.</p>
+ <div class="card">
+  <iframe id="previewFrame" title="Project Preview" sandbox="allow-scripts"></iframe>
+  <button class="action" onclick="runPreview()">Refresh Preview</button>
+  <button class="action gray" onclick="backToProject()">Back to Project</button>
+ </div>
+</section>
 
- <button class="green" onclick="saveCode()">Save Code</button>
- <button onclick="runGame()">Run Game</button>
- <button class="secondary" onclick="downloadCode()">Download Code</button>
+<section id="test" class="page">
+ <h2>Test Project</h2>
+ <p class="sub">Check your project code before publishing.</p>
+ <div class="card">
+  <button class="action" onclick="testProject()">Run Test</button>
+  <div id="testResult" class="status">Your test results will appear here.</div>
+ </div>
+</section>
 
- <p id="message"></p>
-</div>
-
-<div class="card">
- <h3>Game Preview</h3>
- <iframe id="preview" title="Game Preview"
- sandbox="allow-scripts"></iframe>
-</div>
-
-<div class="card">
- <h3>Project Options</h3>
- <button class="secondary" onclick="downloadSettings()">
- Download Project Settings
- </button>
- <button class="secondary" onclick="goBack()">
- Back to Settings
- </button>
-</div>
+<section id="published" class="page">
+ <h2>Published Projects</h2>
+ <p class="sub">Your published projects will appear here.</p>
+ <div class="card">
+  <div class="status">No published project yet.</div>
+  <p class="sub">Publishing functionality will be added later.</p>
+ </div>
+</section>
 
 </div>
 
 <script>
-const projectKey="aos_game_project_settings";
-const codeKey="aos_game_code";
-
 const project=JSON.parse(
- localStorage.getItem(projectKey)||"null"
+ localStorage.getItem("aos_game_project_settings")||"null"
 );
-
-const name=project?.name||"New Game";
-
-document.getElementById("projectName").textContent=name;
-document.getElementById("description").textContent=
- "Description: "+(project?.description||"No description");
-
-document.getElementById("gameTypes").textContent=
- "Game Types: "+(project?.gameTypes||[]).join(", ");
-
-document.getElementById("genres").textContent=
- "Genres: "+(project?.genres||[]).join(", ");
-
-document.getElementById("platforms").textContent=
- "Platforms: "+(project?.platforms||[]).join(", ");
-
-document.getElementById("graphics").textContent=
- "Graphics Quality: "+(project?.graphics||"Medium");
-
-document.getElementById("features").textContent=
- "Features: "+(project?.features||[]).join(", ");
-
-const starterCode=`<!DOCTYPE html>
-<html>
-<head>
-<title>${name}</title>
-<style>
-body{
- margin:0;
- background:#101827;
- color:white;
- font-family:Arial;
- text-align:center;
-}
-canvas{
- background:#263653;
- max-width:100%;
- border:2px solid #42a5ff;
-}
-</style>
-</head>
-<body>
-
-<h2>${name}</h2>
-<p>Your game starts here!</p>
-
-<canvas id="game" width="600" height="350"></canvas>
-
-<script>
-const canvas=document.getElementById("game");
-const ctx=canvas.getContext("2d");
-
-let player={x:280,y:150,size:30};
-
-function draw(){
- ctx.clearRect(0,0,canvas.width,canvas.height);
-
- ctx.fillStyle="#42a5ff";
- ctx.fillRect(player.x,player.y,
- player.size,player.size);
-
- requestAnimationFrame(draw);
-}
-draw();
-
-document.addEventListener("keydown",function(e){
- if(e.key==="ArrowLeft")player.x-=10;
- if(e.key==="ArrowRight")player.x+=10;
- if(e.key==="ArrowUp")player.y-=10;
- if(e.key==="ArrowDown")player.y+=10;
-});
-<\/script>
-</body>
-</html>`;
-
+const codeKey="aos_game_code";
 const editor=document.getElementById("gameCode");
 
-editor.value=localStorage.getItem(codeKey)||starterCode;
+if(project){
+ document.getElementById("projectName").textContent=project.name;
+}else{
+ document.getElementById("projectName").textContent="New Project";
+}
+
+editor.value=localStorage.getItem(codeKey)||"";
+
+function openTab(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(button)button.classList.add("active");
+ if(id==="preview")runPreview();
+}
+
+function selectTab(id){
+ const buttons=document.querySelectorAll(".tab");
+ const names=["project","preview","test","published"];
+ openTab(id,buttons[names.indexOf(id)]);
+}
 
 function saveCode(){
  try{
   localStorage.setItem(codeKey,editor.value);
-  document.getElementById("message").textContent=
-   "Code saved successfully!";
+  document.getElementById("message").textContent="Code saved successfully!";
  }catch(e){
   alert("Could not save code: "+e.message);
  }
 }
-function runGame(){
-  saveCode();
 
-  const preview = document.getElementById("preview");
+function openPreview(){
+ saveCode();
+ selectTab("preview");
+}
 
-  preview.srcdoc = editor.value;
+function runPreview(){
+ document.getElementById("previewFrame").srcdoc=editor.value;
+}
 
-  document.getElementById("message").textContent =
-    "Game preview started successfully!";
+function backToProject(){selectTab("project")}
+
+function testProject(){
+ const code=editor.value.trim();
+ const result=document.getElementById("testResult");
+ if(!code){
+  result.textContent="No code found. Add project code first.";
+  return;
+ }
+ const hasHTML=/<html|<!doctype html/i.test(code);
+ result.textContent=hasHTML
+  ?"Basic check passed: HTML document detected. This is not a full functionality test."
+  :"Code found, but a complete HTML document was not detected.";
 }
 
 function downloadCode(){
  const blob=new Blob([editor.value],{type:"text/html"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
- a.href=url;
- a.download="index.html";
- a.click();
+ a.href=url;a.download="index.html";a.click();
  URL.revokeObjectURL(url);
 }
 
-function downloadSettings(){
- if(!project){
-  alert("No saved project settings found.");
-  return;
- }
- const blob=new Blob(
-  [JSON.stringify(project,null,2)],
-  {type:"application/json"}
- );
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="game-project-settings.json";
- a.click();
- URL.revokeObjectURL(url);
+function generateCode(){
+ document.getElementById("aiMessage").textContent=
+ "AI service is not connected yet. We will connect the real AI code generator next.";
 }
 
-function goBack(){
- window.location.href="game-settings.html";
+function toggleMenu(){
+ const menu=document.getElementById("menuBox");
+ menu.style.display=menu.style.display==="block"?"none":"block";
 }
 
-runGame();
+function showProfile(){
+ toggleMenu();
+ alert("Profile: Optional Login / Sign Up will be added.");
+}
+
+function showProjects(){
+ toggleMenu();
+ alert("My Projects: Project library will be added.");
+}
+
+function newProject(){
+ toggleMenu();
+ alert("Create New Project will be connected to the project system.");
+}
+
 </script>
-
 </body>
-  </html>
-  
+</html>
