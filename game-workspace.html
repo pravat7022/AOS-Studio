@@ -187,19 +187,17 @@ if(project){
 }
 
 editor.value=localStorage.getItem(codeKey)||"";
-const description = project?.description || "No description saved.";
+const description = project?.description || "Description not added.";
 
 document.getElementById("savedDescription").textContent =
   description;
 
 const featuresList = document.getElementById("savedFeatures");
-const features = project?.features || [];
-
 featuresList.innerHTML = "";
 
-features.forEach((feature, index) => {
+(project?.features || []).forEach((feature, index) => {
   const li = document.createElement("li");
-  li.textContent = `${index + 1}. ${feature}`;
+  li.textContent = feature;
   featuresList.appendChild(li);
 });
 function openTab(id,button){
