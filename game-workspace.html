@@ -377,7 +377,7 @@ Requirements:
    .replace(/\s*```$/,"");
 
   editor.value=generatedCode;
-
+savePrompt(idea + (features ? "\nExtra features: " + features : ""));
   saveCode();
 
   message.textContent=
