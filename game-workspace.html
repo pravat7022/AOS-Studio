@@ -471,8 +471,18 @@ function toggleMenu(){
 
 function showProfile(){
  toggleMenu();
- alert("Profile: Optional Login / Sign Up will be added.");
-}
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ document.querySelectorAll(".tab").forEach(t=>{
+  t.classList.remove("active");
+ });
+
+ document.getElementById("profile").classList.add("active");
+ loadProfile();
+ }
 
 
 function showProjects(){
