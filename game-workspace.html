@@ -432,7 +432,38 @@ savePrompt(idea + (features ? "\nExtra features: " + features : ""));
  }
  }
  
+function saveProfile(){
+ const name=document.getElementById("userName").value.trim();
+ const email=document.getElementById("userEmail").value.trim();
+ const file=document.getElementById("profilePhoto").files[0];
 
+ const profile={
+  name:name,
+  email:email
+ };
+
+ const saveData=(photo)=>{
+  profile.photo=photo||"";
+  localStorage.setItem("aos_user_profile",JSON.stringify(profile));
+  document.getElementById("profileMessage").textContent="Profile saved successfully!";
+ };
+
+ if(file){
+  const reader=new FileReader();
+  reader.onload=()=>saveData(reader.result);
+  reader.readAsDataURL(file);
+ }else{
+  saveData("");
+ }
+}
+
+function loadProfile(){
+ const profile=JSON.parse(localStorage.getItem("aos_user_profile")||"{}");
+ document.getElementById("userName").value=profile.name||"";
+ document.getElementById("userEmail").value=profile.email||"";
+}
+
+loadProfile();
 function toggleMenu(){
  const menu=document.getElementById("menuBox");
  menu.style.display=menu.style.display==="block"?"none":"block";
