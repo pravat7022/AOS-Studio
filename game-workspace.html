@@ -187,7 +187,21 @@ if(project){
 }
 
 editor.value=localStorage.getItem(codeKey)||"";
+const description = project?.description || "No description saved.";
 
+document.getElementById("savedDescription").textContent =
+  description;
+
+const featuresList = document.getElementById("savedFeatures");
+const features = project?.features || [];
+
+featuresList.innerHTML = "";
+
+features.forEach((feature, index) => {
+  const li = document.createElement("li");
+  li.textContent = `${index + 1}. ${feature}`;
+  featuresList.appendChild(li);
+});
 function openTab(id,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
