@@ -170,6 +170,43 @@ border:0;background:white;border-radius:6px;color:#222
  <div class="card">
   <div class="status">No published project yet.</div>
   <p class="sub">Publishing functionality will be added later.</p>
+<section id="profile" class="page">
+  <h2>My Profile</h2>
+  <p class="sub">Manage your AOS Studio account.</p>
+
+  <div class="card">
+    <h3>Profile Information</h3>
+    <label>Profile Photo</label>
+    <input type="file" id="profilePhoto" accept="image/*">
+
+    <label>Full Name</label>
+    <input type="text" id="userName" placeholder="Enter your name">
+
+    <label>Email Address</label>
+    <input type="email" id="userEmail" placeholder="Enter your email">
+
+    <button class="action" onclick="saveProfile()">Save Profile</button>
+    <p id="profileMessage"></p>
+  </div>
+
+  <div class="card">
+    <h3>Settings</h3>
+    <label>Theme</label>
+    <select id="themeSetting">
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+
+    <label>Language</label>
+    <select id="languageSetting">
+      <option value="English">English</option>
+      <option value="Odia">Odia</option>
+      <option value="Hindi">Hindi</option>
+    </select>
+
+    <button class="action" onclick="saveSettings()">Save Settings</button>
+  </div>
+</section>
  </div>
 </section>
 
