@@ -464,6 +464,34 @@ function loadProfile(){
 }
 
 loadProfile();
+ function saveSettings(){
+ const theme=document.getElementById("themeSetting").value;
+ const language=document.getElementById("languageSetting").value;
+
+ localStorage.setItem("aos_theme",theme);
+ localStorage.setItem("aos_language",language);
+
+ applySettings();
+ alert("Settings saved successfully!");
+}
+
+function applySettings(){
+ const theme=localStorage.getItem("aos_theme")||"light";
+
+ document.body.style.background=theme==="dark"?"#202124":"#fff";
+ document.body.style.color=theme==="dark"?"#fff":"#202124";
+
+ document.querySelectorAll(".card").forEach(card=>{
+  card.style.background=theme==="dark"?"#303134":"#fff";
+  card.style.color=theme==="dark"?"#fff":"#202124";
+ });
+
+ document.getElementById("themeSetting").value=theme;
+ document.getElementById("languageSetting").value=
+  localStorage.getItem("aos_language")||"English";
+}
+
+applySettings();
 function toggleMenu(){
  const menu=document.getElementById("menuBox");
  menu.style.display=menu.style.display==="block"?"none":"block";
