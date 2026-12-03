@@ -202,7 +202,35 @@ featuresList.innerHTML = "";
   li.textContent = feature;
   featuresList.appendChild(li);
 });
-function openTab(id,button){
+const promptsKey = "aos_game_prompts";
+
+function savePrompt(prompt) {
+  const prompts = JSON.parse(
+    localStorage.getItem(promptsKey) || "[]"
+  );
+
+  prompts.push(prompt);
+  localStorage.setItem(promptsKey, JSON.stringify(prompts));
+  showPrompts();
+}
+
+function showPrompts() {
+  const list = document.getElementById("savedPrompts");
+  const prompts = JSON.parse(
+    localStorage.getItem(promptsKey) || "[]"
+  );
+
+  list.innerHTML = "";
+
+  prompts.forEach((prompt) => {
+    const li = document.createElement("li");
+    li.textContent = prompt;
+    list.appendChild(li);
+  });
+}
+
+showPrompts();
+ function openTab(id,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
  document.getElementById(id).classList.add("active");
