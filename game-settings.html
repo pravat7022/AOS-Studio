@@ -4,58 +4,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d1b">
-<title>Game Project Settings | AOS Studio</title>
+<meta name="theme-color" content="#ffffff">
+<title>Create Game Project | AOS Studio</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:#080d1b;color:#fff;
+  background:#fff;color:#202124;
   font-family:Arial,sans-serif;padding:20px;
 }
 .container{max-width:850px;margin:auto}
-h1{font-size:27px;margin:18px 0 8px}
-.subtitle{color:#9ba8c2;margin-bottom:25px}
+h1{font-size:27px;margin:22px 0 8px}
+.subtitle{color:#777;margin-bottom:24px;font-size:14px}
 .section{
-  background:#111a2e;border:1px solid #263653;
-  border-radius:14px;padding:18px;margin-bottom:18px;
+  background:#fff;border:1px solid #e5e7eb;
+  border-radius:14px;padding:20px;margin-bottom:18px;
+  box-shadow:0 2px 8px #00000008;
 }
-h2{font-size:18px;margin-bottom:15px}
-label{display:block;margin:13px 0 8px;color:#cbd5e1}
+h2{font-size:18px;margin-bottom:15px;color:#202124}
+label{display:block;margin:13px 0 8px;color:#444}
 input,textarea,select{
   width:100%;padding:13px;border-radius:9px;
-  border:1px solid #344563;background:#080f20;
-  color:white;font-size:15px;
+  border:1px solid #d9dee7;background:#fff;
+  color:#202124;font-size:15px;
+}
+input:focus,textarea:focus{
+  outline:none;border-color:#2563eb;
+  box-shadow:0 0 0 2px #2563eb18;
 }
 textarea{min-height:90px;resize:vertical}
 .options{display:flex;flex-wrap:wrap;gap:9px}
 .option{
-  display:flex;align-items:center;gap:7px;
-  border:1px solid #344563;background:#0b1427;
+  display:flex;align-items:center;gap:8px;
+  border:1px solid #e1e5ec;background:#fafbfc;
   border-radius:9px;padding:11px;
+  margin:0;cursor:pointer;
 }
-.option input{width:auto;accent-color:#5685ff}
+.option input{width:auto;accent-color:#2563eb}
 button{
   border:0;border-radius:9px;padding:12px 16px;
   background:#2563eb;color:white;font-weight:bold;
   cursor:pointer;margin-top:12px;
 }
-.secondary{background:#263653}
-.remove{
-  background:#7f2638;margin:0;padding:5px 9px;
-}
-.addrow{display:flex;gap:8px}
+button:active{opacity:.8}
+.secondary{background:#f0f2f5;color:#333}
+.remove{background:#fee2e2;color:#b91c1c;margin:0;padding:5px 9px}
+.addrow{display:flex;gap:8px;margin-top:12px}
 .addrow input{flex:1;min-width:0}
-#message{color:#8fefb1;margin-top:12px}
+#message{color:#16834b;margin-top:12px}
+.back{margin-top:0}
+@media(max-width:520px){
+ body{padding:13px}
+ h1{font-size:23px}
+ .section{padding:15px}
+ .option{font-size:13px}
+}
 </style>
 </head>
 
 <body>
 <div class="container">
 
-<button class="secondary" onclick="history.back()">← Back</button>
+<button class="secondary back" onclick="history.back()">← Back</button>
 
-<h1>🎮 Create New Project</h1>
+<h1>Create New Game Project</h1>
 <p class="subtitle">Configure your game project in AOS Studio.</p>
 
 <div class="section">
@@ -149,12 +161,11 @@ button{
 
 <div class="section">
 <h2>7. Describe Your Game Idea</h2>
-<textarea id="gameIdea" placeholder="Example: Create a realistic 3D open-world racing game with multiplayer, cars, missions and realistic physics..."></textarea>
+<textarea id="gameIdea" placeholder="Describe the game you want to create..."></textarea>
 </div>
 
-<button style="width:100%;padding:16px;font-size:16px" onclick="createProject()">
-Create Game Project →
-</button>
+<button style="width:100%;padding:16px;font-size:16px"
+onclick="createProject()">Create Game Project →</button>
 <p id="message"></p>
 
 </div>
@@ -197,7 +208,6 @@ function selected(groupId){
     .map(el=>el.value);
 }
 
-
 function createProject(){
   const name=document.getElementById("projectName").value.trim();
   const types=selected("gameTypes");
@@ -227,20 +237,13 @@ function createProject(){
 
   try{
     localStorage.setItem("aos_game_project_settings",JSON.stringify(data));
-
-    document.getElementById("message").textContent=
-      "Project settings saved successfully!";
-
-    
-window.location.href = "game-workspace.html";
-
+    window.location.href="game-workspace.html";
   }catch(error){
     alert("Unable to save project: "+error.message);
   }
 }
-  
 </script>
 
 </body>
-                        </html>
-                        
+                                </html>
+                                
