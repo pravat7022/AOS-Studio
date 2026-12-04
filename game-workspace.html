@@ -176,6 +176,23 @@ border:0;background:white;border-radius:6px;color:#222
   <h2>My Profile</h2>
   <p class="sub">Manage your AOS Studio account.</p>
 
+<div class="card">
+  <h3>Account Login</h3>
+
+  <label>Email Address</label>
+  <input type="email" id="loginEmail" placeholder="Enter email">
+
+  <label>Password</label>
+  <input type="password" id="loginPassword" placeholder="Enter password">
+
+  <button class="action" onclick="registerUser()">Create Account</button>
+  <button class="action" onclick="loginUser()">Login</button>
+  <button class="action" onclick="googleLogin()">Continue with Google</button>
+  <button class="action" onclick="logoutUser()">Logout</button>
+
+  <p id="authMessage"></p>
+</div>
+   
   <div class="card">
     <h3>Profile Information</h3>
     <label>Profile Photo</label>
