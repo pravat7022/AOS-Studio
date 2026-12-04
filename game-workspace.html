@@ -688,13 +688,17 @@ window.logoutUser = async function() {
   }
 };
 
+
 onAuthStateChanged(window.auth, user => {
+  const message = document.getElementById("authMessage");
+
   if (user) {
-    document.getElementById("authMessage").textContent =
-      "Logged in: " + user.email;
+    message.textContent = "✅ Login Successful! Welcome to AOS Studio.";
+  } else {
+    message.textContent = "You are logged out.";
   }
 });
-
+ 
 getRedirectResult(window.auth).catch(error => {
   document.getElementById("authMessage").textContent = error.message;
 });
