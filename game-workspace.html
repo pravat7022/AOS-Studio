@@ -679,7 +679,7 @@ window.loginUser = async function() {
 
 window.googleLogin = async function() {
   try {
-    await signInWithRedirect(window.auth, window.googleProvider);
+    await signInWithPopup(window.auth, window.googleProvider);
   } catch (error) {
     document.getElementById("authMessage").textContent = error.message;
   }
