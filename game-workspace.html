@@ -589,5 +589,38 @@ function newProject(){
 }
 
 </script>
+ 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA8dKkKhFP33LjXNDsLzQbStHN2a6KopKg",
+  authDomain: "aos-studio.firebaseapp.com",
+  projectId: "aos-studio",
+  storageBucket: "aos-studio.firebasestorage.app",
+  messagingSenderId: "565329822015",
+  appId: "1:565329822015:web:edf0757913edf52b3d138a"
+};
+
+const app = initializeApp(firebaseConfig);
+
+window.auth = getAuth(app);
+window.googleProvider = new GoogleAuthProvider();
+window.db = getFirestore(app);
+
+console.log("AOS Studio Firebase Connected!");
+</script>
+</body>
+</html>
+
 </body>
 </html>
