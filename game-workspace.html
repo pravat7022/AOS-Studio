@@ -592,14 +592,15 @@ function showProfile(){
  }
 
 
+
 function showProjects(){
  toggleMenu();
 
- const savedProject = JSON.parse(
-  localStorage.getItem("aos_game_project_settings") || "null"
+ const projects = JSON.parse(
+  localStorage.getItem("aos_game_projects") || "[]"
  );
 
- if(!savedProject){
+ if(projects.length === 0){
   alert("No projects found. Create your first project!");
   return;
  }
@@ -621,16 +622,22 @@ function showProjects(){
    Your saved projects
   </p>
 
-  <div style="border:1px solid #ddd;border-radius:12px;padding:18px">
-   <h3>${escapeHTML(savedProject.name)}</h3>
-   <p style="color:#777;margin:10px 0">
-    ${escapeHTML(savedProject.description || "Game Project")}
-   </p>
-   <button id="openSavedProject"
-    style="background:#1769d2;color:white;padding:12px;border:0;border-radius:7px">
-    Open Project
-   </button>
-  </div>
+  ${projects.map(p => `
+   <div style="border:1px solid #ddd;border-radius:12px;padding:18px;margin-bottom:12px">
+    <h3>${escapeHTML(p.name || "Untitled Project")}</h3>
+    <p style="color:#777;margin:10px 0">
+     ${escapeHTML(p.description || "Game Project")}
+    </p>
+    <p style="color:#777;margin-bottom:12px">
+     Status: ${escapeHTML(p.status || "Pending")}
+    </p>
+    <button class="openSavedProject"
+     data-id="${escapeHTML(p.id)}"
+     style="background:#1769d2;color:white;padding:12px;border:0;border-radius:7px">
+     Open Project
+    </button>
+   </div>
+  `).join("")}
 
   <button id="closeProjectList"
    style="margin-top:20px;padding:12px;border:0;border-radius:7px">
@@ -640,15 +647,34 @@ function showProjects(){
 
  document.body.appendChild(projectList);
 
- document.getElementById("openSavedProject").onclick=()=>{
-  projectList.remove();
-  selectTab("project");
- };
+ projectList.querySelectorAll(".openSavedProject").forEach(button => {
+  button.onclick = () => {
+   const selectedProject = projects.find(
+    p => p.id === button.dataset.id
+   );
 
- document.getElementById("closeProjectList").onclick=()=>{
+   if(!selectedProject) return;
+
+   localStorage.setItem(
+    "aos_active_game_project_id",
+    selectedProject.id
+   );
+
+   localStorage.setItem(
+    "aos_game_project_settings",
+    JSON.stringify(selectedProject)
+   );
+
+   projectList.remove();
+   window.location.reload();
+  };
+ });
+
+ document.getElementById("closeProjectList").onclick = () => {
   projectList.remove();
  };
 }
+ 
 
 function savePrompt(prompt) {
   if (!project) return;
