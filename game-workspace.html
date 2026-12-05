@@ -238,11 +238,38 @@ border:0;background:white;border-radius:6px;color:#222
 </div>
 
 <script>
-const project=JSON.parse(
- localStorage.getItem("aos_game_project_settings")||"null"
+
+let projects = JSON.parse(
+  localStorage.getItem("aos_game_projects") || "[]"
 );
-const codeKey="aos_game_code";
-const editor=document.getElementById("gameCode");
+
+let oldProject = JSON.parse(
+  localStorage.getItem("aos_game_project_settings") || "null"
+);
+
+if (oldProject && !projects.some(p => p.id === oldProject.id)) {
+  oldProject.id = oldProject.id || "legacy_" + Date.now();
+  oldProject.code = localStorage.getItem("aos_game_code") || "";
+  oldProject.prompts = JSON.parse(
+    localStorage.getItem("aos_game_prompts") || "[]"
+  );
+  oldProject.status = oldProject.status || "Pending";
+  projects.push(oldProject);
+  localStorage.setItem("aos_game_projects", JSON.stringify(projects));
+}
+
+let activeId = localStorage.getItem("aos_active_game_project_id");
+
+let project = projects.find(p => p.id === activeId) || null;
+
+if (project) {
+  localStorage.setItem("aos_game_project_settings", JSON.stringify(project));
+}
+
+const codeKey = project ? "aos_game_code_" + project.id : "aos_game_code";
+const promptsKey = project ? "aos_game_prompts_" + project.id : "aos_game_prompts";
+const editor = document.getElementById("gameCode");
+ 
 
 if(project){
  document.getElementById("projectName").textContent=project.name;
