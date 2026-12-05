@@ -293,30 +293,39 @@ featuresList.innerHTML = "";
 });
 const promptsKey = "aos_game_prompts";
 
+
 function savePrompt(prompt) {
-  const prompts = JSON.parse(
-    localStorage.getItem(promptsKey) || "[]"
+  if (!project) return;
+
+  project.prompts = project.prompts || [];
+  project.prompts.push(prompt);
+
+  localStorage.setItem(
+    "aos_game_projects",
+    JSON.stringify(projects)
   );
 
-  prompts.push(prompt);
-  localStorage.setItem(promptsKey, JSON.stringify(prompts));
+  localStorage.setItem(
+    promptsKey,
+    JSON.stringify(project.prompts)
+  );
+
   showPrompts();
 }
 
 function showPrompts() {
   const list = document.getElementById("savedPrompts");
-  const prompts = JSON.parse(
-    localStorage.getItem(promptsKey) || "[]"
-  );
+  const prompts = project?.prompts || [];
 
   list.innerHTML = "";
 
-  prompts.forEach((prompt) => {
+  prompts.forEach(prompt => {
     const li = document.createElement("li");
     li.textContent = prompt;
     list.appendChild(li);
   });
 }
+ 
 
 showPrompts();
  function openTab(id,button){
