@@ -277,7 +277,7 @@ if(project){
  document.getElementById("projectName").textContent="New Project";
 }
 
-editor.value=localStorage.getItem(codeKey)||"";
+editor.value = project?.code || localStorage.getItem(codeKey) || "";
 const description = project?.description || "Description not added.";
 
 document.getElementById("savedDescription").textContent =
