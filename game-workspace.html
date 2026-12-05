@@ -533,7 +533,7 @@ function saveProfile(){
   const reader=new FileReader();
   reader.onload=()=>saveData(reader.result);
   reader.readAsDataURL(file);
- }else{
+ s}else{
   saveData("");
  }
 }
@@ -652,6 +652,38 @@ function showProjects(){
  };
 }
 
+function savePrompt(prompt) {
+  if (!project) return;
+
+  project.prompts = project.prompts || [];
+  project.prompts.push(prompt);
+
+  localStorage.setItem(
+    "aos_game_projects",
+    JSON.stringify(projects)
+  );
+
+  localStorage.setItem(
+    promptsKey,
+    JSON.stringify(project.prompts)
+  );
+
+  showPrompts();
+}
+
+function showPrompts() {
+  const list = document.getElementById("savedPrompts");
+  const prompts = project?.prompts || [];
+
+  list.innerHTML = "";
+
+  prompts.forEach(prompt => {
+    const li = document.createElement("li");
+    li.textContent = prompt;
+    list.appendChild(li);
+  });
+}
+ 
 function escapeHTML(value){
  return String(value).replace(/[&<>"']/g, char => ({
   "&":"&amp;",
