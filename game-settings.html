@@ -208,6 +208,8 @@ function selected(groupId){
     .map(el=>el.value);
 }
 
+
+
 function createProject(){
   const name=document.getElementById("projectName").value.trim();
   const types=selected("gameTypes");
@@ -225,6 +227,7 @@ function createProject(){
   const graphics=document.querySelector('input[name="graphics"]:checked');
 
   const data={
+    id:"game_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
     name:name,
     description:document.getElementById("description").value,
     gameTypes:types,
@@ -232,18 +235,39 @@ function createProject(){
     platforms:selected("platforms"),
     graphics:graphics ? graphics.value : "Medium",
     features:selected("features"),
-    gameIdea:document.getElementById("gameIdea").value
+    gameIdea:document.getElementById("gameIdea").value,
+    code:"",
+    prompts:[],
+    status:"Pending",
+    createdAt:Date.now()
   };
 
   try{
-    localStorage.setItem("aos_game_project_settings",JSON.stringify(data));
+    const projects=JSON.parse(
+      localStorage.getItem("aos_game_projects") || "[]"
+    );
+
+    projects.push(data);
+
+    localStorage.setItem(
+      "aos_game_projects",
+      JSON.stringify(projects)
+    );
+
+    localStorage.setItem(
+      "aos_active_game_project_id",
+      data.id
+    );
+
+    localStorage.setItem(
+      "aos_game_project_settings",
+      JSON.stringify(data)
+    );
+
     window.location.href="game-workspace.html";
+
   }catch(error){
     alert("Unable to save project: "+error.message);
   }
 }
-</script>
-
-</body>
-                                </html>
-                                
+  
