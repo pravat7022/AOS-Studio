@@ -334,13 +334,33 @@ function selectTab(id){
 }
 
 function saveCode(){
+
+function saveCode(){
  try{
-  localStorage.setItem(codeKey,editor.value);
-  document.getElementById("message").textContent="Code saved successfully!";
+  if(project){
+   project.code = editor.value;
+   project.status = "Pending";
+
+   const index = projects.findIndex(p => p.id === project.id);
+
+   if(index !== -1){
+    projects[index] = project;
+   }
+
+   localStorage.setItem("aos_game_projects", JSON.stringify(projects));
+   localStorage.setItem("aos_game_project_settings", JSON.stringify(project));
+  }
+
+  localStorage.setItem(codeKey, editor.value);
+
+  document.getElementById("message").textContent =
+   "Code saved successfully!";
+
  }catch(e){
-  alert("Could not save code: "+e.message);
+  alert("Could not save code: " + e.message);
  }
-}
+ }
+     
 
 function openPreview(){
  saveCode();
