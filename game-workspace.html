@@ -399,59 +399,7 @@ function closeFullScreenPreview(){
  
 function backToProject(){selectTab("project")}
 
-function testProject(){
 
- const code = editor.value.trim();
- const result = document.getElementById("testResult");
-
- if(!code){
-  result.textContent = "No code found. Add project code first.";
-  return;
- }
-
- const checks = [];
-
- const doc = new DOMParser().parseFromString(
-  code,
-  "text/html"
- );
-
- checks.push({
-  name: "HTML Document",
-  pass: /<!doctype html|<html/i.test(code)
- });
-
- checks.push({
-  name: "Page Title",
-  pass: !!doc.querySelector("title")
- });
-
- checks.push({
-  name: "Mobile Responsive",
-  pass: !!doc.querySelector('meta[name="viewport"]')
- });
-
- checks.push({
-  name: "Canvas Support",
-  pass: !!doc.querySelector("canvas")
- });
-
- let scriptErrors = [];
-
- doc.querySelectorAll("script:not([type='module'])")
- .forEach((script, index) => {
-
-  if(!script.textContent.trim()) return;
-
-  try{
-   new Function(script.textContent);
-  }catch(error){
-   scriptErrors.push(
-    "Script " + (index + 1) + ": " + error.message
-   );
-  }
-
- });
 
 
 function testProject(){
@@ -534,35 +482,8 @@ function testProject(){
   pass: scriptErrors.length === 0
  });
 
- const passed = checks.filter(c => c.pass).length;
 
- result.innerHTML = `
-  <h3>Test Report</h3>
-  <p><b>${passed}/${checks.length}</b> checks passed</p>
-
-  ${checks.map(c => `
-   <p style="margin-top:10px;color:${c.pass ? '#16834b' : '#d93025'}">
-    ${c.pass ? '✓' : '✗'} ${c.name}
-    — ${c.pass ? 'Passed' : 'Needs attention'}
-   </p>
-  `).join("")}
-
-  ${scriptErrors.length ? `
-   <h4 style="margin-top:15px;color:#d93025">JavaScript Errors</h4>
-   ${scriptErrors.map(e => `
-    <p style="margin-top:8px">
-     Script ${e.script} — Line ${e.line}<br>
-     ${escapeHTML(e.message)}
-    </p>
-   `).join("")}
-  ` : ""}
-
-  <p style="margin-top:15px;color:#777">
-   Basic syntax checks only. Not a complete gameplay test.
-  </p>
- `;
-}
-function downloadCode(){
+ downloadCode(){
  const blob=new Blob([editor.value],{type:"text/html"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
