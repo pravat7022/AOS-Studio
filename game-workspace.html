@@ -453,6 +453,82 @@ function testProject(){
 
  });
 
+
+function testProject(){
+
+ const code = editor.value.trim();
+ const result = document.getElementById("testResult");
+
+ if(!code){
+  result.textContent = "No code found. Add project code first.";
+  return;
+ }
+
+ const checks = [];
+
+ const doc = new DOMParser().parseFromString(code, "text/html");
+
+ checks.push({
+  name: "HTML Document",
+  pass: /<!doctype html|<html/i.test(code)
+ });
+
+ checks.push({
+  name: "Page Title",
+  pass: !!doc.querySelector("title")
+ });
+
+ checks.push({
+  name: "Mobile Responsive",
+  pass: !!doc.querySelector('meta[name="viewport"]')
+ });
+
+ checks.push({
+  name: "Canvas Support",
+  pass: !!doc.querySelector("canvas")
+ });
+
+ let scriptErrors = [];
+
+ doc.querySelectorAll("script:not([type='module'])")
+ .forEach((script, index) => {
+
+  const scriptCode = script.textContent;
+
+  if(!scriptCode.trim()) return;
+
+  try{
+   new Function(scriptCode);
+  }catch(error){
+
+   let line = error.lineNumber || null;
+
+   if(!line && error.stack){
+    const match = error.stack.match(
+     /(?:anonymous|<anonymous>):(\d+):(\d+)/
+    );
+
+    if(match) line = Number(match[1]);
+   }
+
+   const scriptPosition = code.indexOf(scriptCode);
+
+   const startLine = scriptPosition >= 0
+    ? code.slice(0, scriptPosition).split("\n").length
+    : null;
+
+   const actualLine = line && startLine
+    ? startLine + line - 1
+    : "Not available";
+
+   scriptErrors.push({
+    message: error.message,
+    line: actualLine,
+    script: index + 1
+   });
+  }
+ });
+
  checks.push({
   name: "JavaScript Syntax",
   pass: scriptErrors.length === 0
@@ -463,23 +539,29 @@ function testProject(){
  result.innerHTML = `
   <h3>Test Report</h3>
   <p><b>${passed}/${checks.length}</b> checks passed</p>
+
   ${checks.map(c => `
    <p style="margin-top:10px;color:${c.pass ? '#16834b' : '#d93025'}">
     ${c.pass ? '✓' : '✗'} ${c.name}
     — ${c.pass ? 'Passed' : 'Needs attention'}
    </p>
   `).join("")}
+
   ${scriptErrors.length ? `
-   <h4 style="margin-top:15px">Errors</h4>
-   ${scriptErrors.map(e => `<p>${escapeHTML(e)}</p>`).join("")}
+   <h4 style="margin-top:15px;color:#d93025">JavaScript Errors</h4>
+   ${scriptErrors.map(e => `
+    <p style="margin-top:8px">
+     Script ${e.script} — Line ${e.line}<br>
+     ${escapeHTML(e.message)}
+    </p>
+   `).join("")}
   ` : ""}
+
   <p style="margin-top:15px;color:#777">
-   Basic code checks only. This is not a complete gameplay test.
+   Basic syntax checks only. Not a complete gameplay test.
   </p>
  `;
-
 }
-
 function downloadCode(){
  const blob=new Blob([editor.value],{type:"text/html"});
  const url=URL.createObjectURL(blob);
