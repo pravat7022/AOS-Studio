@@ -82,10 +82,22 @@ h1{text-align:center;font-size:32px;margin-bottom:12px}
 </main>
 <script>
 
+  
 function selectType(type){
   localStorage.setItem("aos_creation_type", type);
 
   if(type === "Game"){
+
+    const forceNew = localStorage.getItem(
+      "aos_force_new_game_project"
+    );
+
+    if(forceNew === "true"){
+      localStorage.removeItem("aos_force_new_game_project");
+      window.location.href = "game-settings.html";
+      return;
+    }
+
     const projects = JSON.parse(
       localStorage.getItem("aos_game_projects") || "[]"
     );
@@ -98,11 +110,7 @@ function selectType(type){
       const project = projects.find(p => p.id === activeId)
         || projects[projects.length - 1];
 
-      localStorage.setItem(
-        "aos_active_game_project_id",
-        project.id
-      );
-
+      localStorage.setItem("aos_active_game_project_id", project.id);
       localStorage.setItem(
         "aos_game_project_settings",
         JSON.stringify(project)
@@ -112,11 +120,12 @@ function selectType(type){
     }else{
       window.location.href = "game-settings.html";
     }
+
   }else{
     alert(type + " selected! Project Settings coming next.");
   }
   }
-                       
+  
 </script>
 
 </body>
