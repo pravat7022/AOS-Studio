@@ -718,10 +718,15 @@ function escapeHTML(value){
  }[char]));
 }
  
+
 function newProject(){
  toggleMenu();
+
+ localStorage.setItem("aos_force_new_game_project", "true");
+
  window.location.href="ai-creation.html";
-}
+ }
+ 
 
 </script>
  
