@@ -118,14 +118,56 @@ button:active{opacity:.8}
  </div>
 </section>
 
+
 <section id="published" class="page">
- <h2>Published Projects</h2>
- <p class="sub">Your published projects will appear here.</p>
+ <h2>Publish Your Project</h2>
+ <p class="sub">Publish your project to platforms around the world.</p>
+
  <div class="card">
-  <div class="status">No published project yet.</div>
-  <p class="sub">Publishing functionality will be added later.</p>
+  <h3>1. Select Project</h3>
+  <label>Choose your project</label>
+  <select id="publishProject">
+   <option value="">Select a project</option>
+  </select>
+ </div>
+
+ <div class="card">
+  <h3>2. Select Platform</h3>
+  <p class="sub">Choose where you want to publish.</p>
+
+  <label><input type="checkbox" name="publishPlatform" value="Web"> Web</label>
+  <label><input type="checkbox" name="publishPlatform" value="Google Play"> Google Play</label>
+  <label><input type="checkbox" name="publishPlatform" value="Apple App Store"> Apple App Store</label>
+  <label><input type="checkbox" name="publishPlatform" value="Windows"> Windows</label>
+  <label><input type="checkbox" name="publishPlatform" value="macOS"> macOS</label>
+  <label><input type="checkbox" name="publishPlatform" value="Linux"> Linux</label>
+ </div>
+
+ <div class="card">
+  <h3>3. Publishing Fee</h3>
+  <h2>$10 / Project</h2>
+  <p class="sub">One-time AOS Studio publishing fee. Updates to the same project are free. Third-party platform fees may apply.</p>
+  <p id="publishPaymentStatus" class="status">Payment not completed.</p>
+  <button class="action" id="payPublishBtn" disabled>
+   Payment Gateway Setup Pending
+  </button>
+ </div>
+
+ <div class="card">
+  <h3>My Published Projects</h3>
+  <div id="publishedProjectsList">
+   <p class="status">No published projects yet.</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Payment History</h3>
+  <div id="publishPaymentHistory">
+   <p class="sub">No payment records yet.</p>
+  </div>
  </div>
 </section>
+ 
 
 <section id="profile" class="page">
  <h2>My Profile</h2>
