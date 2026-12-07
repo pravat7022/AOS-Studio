@@ -98,6 +98,26 @@ button:active{opacity:.8}
 </div>
 
 <div class="container">
+ <section id="engine" class="page">
+ <h2>AOS 3D Game Engine</h2>
+ <p class="sub">Create and explore realistic 3D game worlds.</p>
+
+ <div class="engine-card">
+  <h3>3D Scene Viewport</h3>
+  <div id="engineViewport" class="engine-viewport"></div>
+
+  <div class="engine-toolbar">
+   <button onclick="addCube()">Add Cube</button>
+   <button onclick="addSphere()">Add Sphere</button>
+   <button onclick="addGround()">Add Ground</button>
+   <button onclick="resetScene()">Reset Scene</button>
+  </div>
+
+  <p id="engineMessage" class="sub">
+   Loading 3D Engine...
+  </p>
+ </div>
+ </section>
 <section id="project" class="page active">
  <h2 id="projectName">My Project</h2>
  <p class="sub">Create and build your project with AI assistance.</p>
