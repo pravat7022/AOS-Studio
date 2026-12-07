@@ -581,6 +581,75 @@ function newProject() {
 showPrompts();
 loadProfile();
 applySettings();
+ 
+// AOS Studio - Publishing Project Selection
+
+function loadPublishProjects() {
+  const select = document.getElementById("publishProject");
+  if (!select) return;
+
+  let projects = [];
+
+  try {
+    projects = JSON.parse(
+      localStorage.getItem("aos_game_projects") || "[]"
+    );
+  } catch (error) {
+    projects = [];
+  }
+
+  select.innerHTML = '<option value="">Select a project</option>';
+
+  projects.forEach((project, index) => {
+    const id = project.id || project.projectId || String(index);
+    const name =
+      project.name ||
+      project.projectName ||
+      project.title ||
+      project.settings?.projectName ||
+      "Untitled Project";
+
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = name;
+    select.appendChild(option);
+  });
+
+  if (projects.length === 0) {
+    select.innerHTML =
+      '<option value="">No saved game projects found</option>';
+  }
+}
+
+function checkPublishSelection() {
+  const project = document.getElementById("publishProject");
+  const platforms = document.querySelectorAll(
+    'input[name="publishPlatform"]:checked'
+  );
+  const status = document.getElementById("publishPaymentStatus");
+
+  if (!project || !status) return;
+
+  if (!project.value) {
+    status.textContent = "Please select a project.";
+  } else if (platforms.length === 0) {
+    status.textContent = "Please select at least one platform.";
+  } else {
+    status.textContent =
+      "Project and platforms selected. Payment gateway setup pending.";
+  }
+}
+
+document.getElementById("publishProject")
+  ?.addEventListener("change", checkPublishSelection);
+
+document.querySelectorAll('input[name="publishPlatform"]')
+  .forEach(input => {
+    input.addEventListener("change", checkPublishSelection);
+  });
+
+loadPublishProjects();
+ 
 </script>
 
 <script type="module">
