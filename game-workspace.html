@@ -37,6 +37,40 @@ button:active{opacity:.8}
 .test-pass{color:#16834b;font-weight:bold}
 .test-fail{color:#c62828;font-weight:bold}
  /* AOS 3D Game Engine */
+  /* AOS Mobile Game Engine UI */
+.engine-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.engine-viewport {
+  height: min(55vh, 420px);
+  min-height: 260px;
+  touch-action: none;
+}
+
+.engine-toolbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.engine-toolbar button {
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+
+@media (min-width: 700px) {
+  .engine-toolbar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .engine-viewport {
+    height: 520px;
+  }
+        }
 .engine-card{
   border:1px solid #ddd;
   border-radius:12px;
