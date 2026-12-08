@@ -858,6 +858,20 @@ if (viewport && window.WebGLRenderingContext) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
 
+controls.enableRotate = true;
+controls.enableZoom = true;
+controls.enablePan = true;
+
+controls.rotateSpeed = 0.7;
+controls.zoomSpeed = 0.8;
+controls.panSpeed = 0.7;
+
+controls.touches.ONE = THREE.TOUCH.ROTATE;
+controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
+
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+
   scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 2));
 
   const sun = new THREE.DirectionalLight(0xffffff, 3);
