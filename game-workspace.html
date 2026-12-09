@@ -948,14 +948,9 @@ window.loadAIModel = function() {
       model.position.y -= centeredBox.min.y;
       model.position.z -= center.z;
 
-      // Remove previous model
-      if (currentAIModel) {
-        scene.remove(currentAIModel);
-      }
-
-      // Add new model
-      currentAIModel = model;
-      scene.add(currentAIModel);
+      // Add model without removing previous models
+loadedAIModels.push(model);
+scene.add(model);
 
       status.textContent = "3D model loaded successfully!";
 
