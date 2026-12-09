@@ -966,17 +966,22 @@ scene.add(model);
 };
 
 // Remove current model
+
 window.removeAIModel = function() {
   const status = document.getElementById("ai3DMessage");
 
-  if (currentAIModel) {
-    scene.remove(currentAIModel);
-    currentAIModel = null;
-    status.textContent = "3D model removed.";
+  if (loadedAIModels.length > 0) {
+    loadedAIModels.forEach(function(model) {
+      scene.remove(model);
+    });
+
+    loadedAIModels.length = 0;
+    status.textContent = "All 3D models removed.";
   } else {
-    status.textContent = "No model to remove.";
+    status.textContent = "No models to remove.";
   }
 };
+ 
  
  
   function addObject(geometry, color, name) {
