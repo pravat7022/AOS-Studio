@@ -902,6 +902,7 @@ controls.dampingFactor = 0.08;
   const objects = [];
 
 const aosGLTFLoader = new GLTFLoader();
+let currentAIModel = null;
 
 window.loadAIModel = function() {
   const fileInput = document.getElementById("aosModelFile");
@@ -927,28 +928,35 @@ window.loadAIModel = function() {
     function(gltf) {
       const model = gltf.scene;
 
-// Automatically scale the model
-const box = new THREE.Box3().setFromObject(model);
-const size = box.getSize(new THREE.Vector3());
-const maxDimension = Math.max(size.x, size.y, size.z);
+      // Auto-scale
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const maxDimension = Math.max(size.x, size.y, size.z);
 
-if (maxDimension > 0) {
-  const targetSize = 4;
-  const scale = targetSize / maxDimension;
-  model.scale.setScalar(scale);
-}
+      if (maxDimension > 0) {
+        const scale = 4 / maxDimension;
+        model.scale.setScalar(scale);
+      }
 
-// Automatically center the model
-model.updateMatrixWorld(true);
+      // Auto-center
+      model.updateMatrixWorld(true);
 
-const centeredBox = new THREE.Box3().setFromObject(model);
-const center = centeredBox.getCenter(new THREE.Vector3());
+      const centeredBox = new THREE.Box3().setFromObject(model);
+      const center = centeredBox.getCenter(new THREE.Vector3());
 
-model.position.x -= center.x;
-model.position.y -= centeredBox.min.y;
-model.position.z -= center.z;
+      model.position.x -= center.x;
+      model.position.y -= centeredBox.min.y;
+      model.position.z -= center.z;
 
-scene.add(model);
+      // Remove previous model
+      if (currentAIModel) {
+        scene.remove(currentAIModel);
+      }
+
+      // Add new model
+      currentAIModel = model;
+      scene.add(currentAIModel);
+
       status.textContent = "3D model loaded successfully!";
 
       URL.revokeObjectURL(modelURL);
@@ -956,11 +964,25 @@ scene.add(model);
     undefined,
     function(error) {
       console.error(error);
-      status.textContent = "Could not load model. Please try another GLB file.";
+      status.textContent = "Could not load model.";
       URL.revokeObjectURL(modelURL);
     }
   );
 };
+
+// Remove current model
+window.removeAIModel = function() {
+  const status = document.getElementById("ai3DMessage");
+
+  if (currentAIModel) {
+    scene.remove(currentAIModel);
+    currentAIModel = null;
+    status.textContent = "3D model removed.";
+  } else {
+    status.textContent = "No model to remove.";
+  }
+};
+ 
  
   function addObject(geometry, color, name) {
     const material = new THREE.MeshStandardMaterial({
