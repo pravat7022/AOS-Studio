@@ -926,9 +926,29 @@ window.loadAIModel = function() {
     modelURL,
     function(gltf) {
       const model = gltf.scene;
-      model.position.set(0, 0, 0);
-      scene.add(model);
 
+// Automatically scale the model
+const box = new THREE.Box3().setFromObject(model);
+const size = box.getSize(new THREE.Vector3());
+const maxDimension = Math.max(size.x, size.y, size.z);
+
+if (maxDimension > 0) {
+  const targetSize = 4;
+  const scale = targetSize / maxDimension;
+  model.scale.setScalar(scale);
+}
+
+// Automatically center the model
+model.updateMatrixWorld(true);
+
+const centeredBox = new THREE.Box3().setFromObject(model);
+const center = centeredBox.getCenter(new THREE.Vector3());
+
+model.position.x -= center.x;
+model.position.y -= centeredBox.min.y;
+model.position.z -= center.z;
+
+scene.add(model);
       status.textContent = "3D model loaded successfully!";
 
       URL.revokeObjectURL(modelURL);
