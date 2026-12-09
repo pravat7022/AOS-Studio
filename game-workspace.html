@@ -901,6 +901,47 @@ controls.dampingFactor = 0.08;
 
   const objects = [];
 
+const aosGLTFLoader = new GLTFLoader();
+
+window.loadAIModel = function() {
+  const fileInput = document.getElementById("aosModelFile");
+  const status = document.getElementById("ai3DMessage");
+  const file = fileInput.files[0];
+
+  if (!file) {
+    status.textContent = "Please select a 3D model file first.";
+    return;
+  }
+
+  if (!file.name.toLowerCase().endsWith(".glb")) {
+    status.textContent = "Please select a GLB file.";
+    return;
+  }
+
+  status.textContent = "Loading your 3D model...";
+
+  const modelURL = URL.createObjectURL(file);
+
+  aosGLTFLoader.load(
+    modelURL,
+    function(gltf) {
+      const model = gltf.scene;
+      model.position.set(0, 0, 0);
+      scene.add(model);
+
+      status.textContent = "3D model loaded successfully!";
+
+      URL.revokeObjectURL(modelURL);
+    },
+    undefined,
+    function(error) {
+      console.error(error);
+      status.textContent = "Could not load model. Please try another GLB file.";
+      URL.revokeObjectURL(modelURL);
+    }
+  );
+};
+ 
   function addObject(geometry, color, name) {
     const material = new THREE.MeshStandardMaterial({
       color,
