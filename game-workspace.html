@@ -147,6 +147,22 @@ button:active{opacity:.8}
    <button onclick="resetScene()">Reset Scene</button>
   </div>
 
+<div class="engine-card">
+  <h3>✨ AI 3D Model Generator</h3>
+  <p class="sub">Create and import AI-generated 3D models.</p>
+
+  <label>Upload 3D Model (GLB / GLTF)</label>
+  <input type="file" id="aosModelFile" accept=".glb,.gltf">
+
+  <button class="action" onclick="loadAIModel()">
+    Load 3D Model
+  </button>
+
+  <p id="ai3DMessage" class="sub">
+    Your generated 3D model will appear in the viewport.
+  </p>
+</div>
+  
   <p id="engineMessage" class="sub">
    Loading 3D Engine...
   </p>
