@@ -902,7 +902,7 @@ controls.dampingFactor = 0.08;
   const objects = [];
 
 const aosGLTFLoader = new GLTFLoader();
-let currentAIModel = null;
+const loadedAIModels = [];
 
 window.loadAIModel = function() {
   const fileInput = document.getElementById("aosModelFile");
