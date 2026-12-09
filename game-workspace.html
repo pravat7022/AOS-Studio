@@ -950,7 +950,11 @@ controls.dampingFactor = 0.08;
   }
 
   window.addEventListener("resize", resize);
+const resizeObserver = new ResizeObserver(() => {
+  resize();
+});
 
+resizeObserver.observe(viewport);
   function animate() {
     requestAnimationFrame(animate);
     controls.update();
