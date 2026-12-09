@@ -948,7 +948,11 @@ window.loadAIModel = function() {
       model.position.y -= centeredBox.min.y;
       model.position.z -= center.z;
 
-      // Add model without removing previous models
+      // Automatically position each new model
+const modelIndex = loadedAIModels.length;
+model.position.x += modelIndex * 5;
+
+// Add model to scene
 loadedAIModels.push(model);
 scene.add(model);
 
