@@ -953,7 +953,19 @@ renderer.domElement.addEventListener("click", function(event) {
     transformControls.detach();
   }
 });
- 
+ // AOS Transform Mode
+window.setTransformMode = function(mode) {
+  if (!transformControls.object) {
+    document.getElementById("ai3DMessage").textContent =
+      "Please select a 3D model first.";
+    return;
+  }
+
+  transformControls.setMode(mode);
+
+  document.getElementById("ai3DMessage").textContent =
+    mode.toUpperCase() + " mode activated.";
+};
 // Disable camera rotation while transforming a model
 transformControls.addEventListener("dragging-changed", function(event) {
   controls.enabled = !event.value;
