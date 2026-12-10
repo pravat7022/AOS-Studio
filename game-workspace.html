@@ -160,6 +160,12 @@ button:active{opacity:.8}
 <button class="action" onclick="removeAIModel()">Remove Model</button>
  <button class="action" onclick="save3DScene()">Save Scene</button>
 <button class="action" onclick="load3DScene()">Load Saved Scene</button>
+ <input
+  type="file"
+  id="aosSavedSceneFile"
+  accept=".glb"
+  style="display:none"
+>
   <p id="ai3DMessage" class="sub">
     Your generated 3D model will appear in the viewport.
   </p>
