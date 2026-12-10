@@ -905,7 +905,7 @@ controls.dampingFactor = 0.08;
 
 const aosGLTFLoader = new GLTFLoader();
 const loadedAIModels = [];
-
+const loadedAIModelFiles = [];
 window.loadAIModel = function() {
   const fileInput = document.getElementById("aosModelFile");
   const status = document.getElementById("ai3DMessage");
@@ -956,6 +956,7 @@ model.position.x += modelIndex * 5;
 
 // Add model to scene
 loadedAIModels.push(model);
+loadedAIModelFiles.push(file);
 scene.add(model);
 
       status.textContent = "3D model loaded successfully!";
