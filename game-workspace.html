@@ -898,7 +898,18 @@ controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
 
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
+// AOS 3D Transform Controls
+const transformControls = new TransformControls(
+  camera,
+  renderer.domElement
+);
 
+scene.add(transformControls.getHelper());
+
+// Disable camera rotation while transforming a model
+transformControls.addEventListener("dragging-changed", function(event) {
+  controls.enabled = !event.value;
+});
   scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 2));
 
   const sun = new THREE.DirectionalLight(0xffffff, 3);
