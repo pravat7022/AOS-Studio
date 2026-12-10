@@ -924,6 +924,76 @@ const transformControls = new TransformControls(
 
 scene.add(transformControls.getHelper());
 
+// AOS Undo and Redo History
+const undoStack = [];
+const redoStack = [];
+let transformBefore = null;
+
+function saveTransformState(object) {
+  return {
+    object: object,
+    position: object.position.clone(),
+    quaternion: object.quaternion.clone(),
+    scale: object.scale.clone()
+  };
+}
+
+function restoreTransformState(state) {
+  state.object.position.copy(state.position);
+  state.object.quaternion.copy(state.quaternion);
+  state.object.scale.copy(state.scale);
+}
+
+transformControls.addEventListener("mouseDown", function() {
+  if (transformControls.object) {
+    transformBefore = saveTransformState(transformControls.object);
+  }
+});
+
+transformControls.addEventListener("mouseUp", function() {
+  if (transformBefore && transformControls.object) {
+    undoStack.push(transformBefore);
+    redoStack.length = 0;
+    transformBefore = null;
+  }
+});
+
+// Undo last transform
+window.undo3DAction = function() {
+  if (undoStack.length === 0) {
+    document.getElementById("ai3DMessage").textContent =
+      "Nothing to undo.";
+    return;
+  }
+
+  const current = saveTransformState(transformControls.object);
+  const previous = undoStack.pop();
+
+  redoStack.push(current);
+  restoreTransformState(previous);
+
+  document.getElementById("ai3DMessage").textContent =
+    "Last action undone.";
+};
+
+// Redo last transform
+window.redo3DAction = function() {
+  if (redoStack.length === 0) {
+    document.getElementById("ai3DMessage").textContent =
+      "Nothing to redo.";
+    return;
+  }
+
+  const current = saveTransformState(transformControls.object);
+  const next = redoStack.pop();
+
+  undoStack.push(current);
+  restoreTransformState(next);
+
+  document.getElementById("ai3DMessage").textContent =
+    "Action restored.";
+};
+ 
 const transformRaycaster = new THREE.Raycaster();
 const transformPointer = new THREE.Vector2();
 
