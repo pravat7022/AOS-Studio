@@ -989,6 +989,44 @@ window.removeAIModel = function() {
     status.textContent = "No models to remove.";
   }
 };
+
+window.save3DScene = function() {
+  const status = document.getElementById("ai3DMessage");
+  const exporter = new GLTFExporter();
+
+  if (loadedAIModels.length === 0) {
+    status.textContent = "Add a 3D model before saving.";
+    return;
+  }
+
+  status.textContent = "Exporting 3D scene...";
+
+  exporter.parse(
+    scene,
+    function(result) {
+      const blob = new Blob(
+        [result],
+        { type: "model/gltf-binary" }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "AOS-3D-Scene.glb";
+      link.click();
+
+      URL.revokeObjectURL(url);
+
+      status.textContent = "3D Scene exported successfully!";
+    },
+    function(error) {
+      console.error(error);
+      status.textContent = "Could not export 3D scene.";
+    },
+    { binary: true }
+  );
+};
  
  
  
