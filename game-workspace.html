@@ -1033,7 +1033,49 @@ window.save3DScene = function() {
     { binary: true }
   );
 };
- 
+ window.load3DScene = function() {
+  const fileInput = document.getElementById("aosSavedSceneFile");
+  const status = document.getElementById("ai3DMessage");
+
+  fileInput.value = "";
+  fileInput.click();
+
+  fileInput.onchange = function() {
+    const file = fileInput.files[0];
+
+    if (!file) return;
+
+    status.textContent = "Loading saved 3D scene...";
+
+    const url = URL.createObjectURL(file);
+
+    aosGLTFLoader.load(
+      url,
+      function(gltf) {
+        // Remove previously loaded models
+        loadedAIModels.forEach(function(model) {
+          scene.remove(model);
+        });
+
+        loadedAIModels.length = 0;
+
+        // Restore saved scene
+        const savedScene = gltf.scene;
+        scene.add(savedScene);
+        loadedAIModels.push(savedScene);
+
+        status.textContent = "Saved 3D scene loaded successfully!";
+        URL.revokeObjectURL(url);
+      },
+      undefined,
+      function(error) {
+        console.error(error);
+        status.textContent = "Could not load saved scene.";
+        URL.revokeObjectURL(url);
+      }
+    );
+  };
+};
  
  
   function addObject(geometry, color, name) {
