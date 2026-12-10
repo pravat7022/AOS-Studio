@@ -1155,7 +1155,11 @@ window.save3DScene = function() {
   }
 
   status.textContent = "Exporting 3D scene...";
+const exportGroup = new THREE.Group();
 
+loadedAIModels.forEach(function(model) {
+  exportGroup.add(model.clone(true));
+});
   exporter.parse(
     scene,
     function(result) {
