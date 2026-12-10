@@ -906,6 +906,43 @@ const transformControls = new TransformControls(
 
 scene.add(transformControls.getHelper());
 
+const transformRaycaster = new THREE.Raycaster();
+const transformPointer = new THREE.Vector2();
+
+renderer.domElement.addEventListener("click", function(event) {
+  if (transformControls.axis !== null) return;
+
+  const rect = renderer.domElement.getBoundingClientRect();
+
+  transformPointer.x =
+    ((event.clientX - rect.left) / rect.width) * 2 - 1;
+
+  transformPointer.y =
+    -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+  transformRaycaster.setFromCamera(transformPointer, camera);
+
+  const hits = transformRaycaster.intersectObjects(
+    loadedAIModels,
+    true
+  );
+
+  if (hits.length > 0) {
+    let selected = hits[0].object;
+
+    while (selected.parent && selected.parent !== scene) {
+      selected = selected.parent;
+    }
+
+    transformControls.attach(selected);
+
+    document.getElementById("ai3DMessage").textContent =
+      "3D model selected!";
+  } else {
+    transformControls.detach();
+  }
+});
+ 
 // Disable camera rotation while transforming a model
 transformControls.addEventListener("dragging-changed", function(event) {
   controls.enabled = !event.value;
