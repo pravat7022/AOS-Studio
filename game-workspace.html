@@ -1213,10 +1213,12 @@ renderer.domElement.addEventListener("click", function(event) {
 
   transformRaycaster.setFromCamera(transformPointer, camera);
 
-  const hits = transformRaycaster.intersectObjects(
-    loadedAIModels,
-    true
-  );
+  const selectableObjects = [...loadedAIModels, ...sceneObjects];
+
+const hits = transformRaycaster.intersectObjects(
+  selectableObjects,
+  true
+);
 
   if (hits.length > 0) {
     let selected = hits[0].object;
