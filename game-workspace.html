@@ -1420,6 +1420,69 @@ window.stopObjectAnimation = function() {
   aosAnimatedObjects = [];
   message.textContent = "Object animations stopped.";
 };
+ // AOS Particle Effects
+let aosParticleSystem = null;
+
+window.addParticleEffect = function() {
+  if (aosParticleSystem) {
+    message.textContent = "Particle effect already active.";
+    return;
+  }
+
+  const count = 500;
+  const geometry = new THREE.BufferGeometry();
+  const positions = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    positions[i * 3] = (Math.random() - 0.5) * 5;
+    positions[i * 3 + 1] = Math.random() * 5;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 5;
+  }
+
+  geometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(positions, 3)
+  );
+
+  const material = new THREE.PointsMaterial({
+    color: 0xffffff,
+    size: 0.08,
+    transparent: true,
+    opacity: 0.8
+  });
+
+  aosParticleSystem = new THREE.Points(geometry, material);
+  aosParticleSystem.name = "AOS_Particle_Effect";
+
+  scene.add(aosParticleSystem);
+  registerSceneObject(aosParticleSystem, "AOS_Particle_Effect");
+
+  message.textContent = "Particle effect added.";
+};
+
+window.removeParticleEffect = function() {
+  if (!aosParticleSystem) {
+    message.textContent = "No particle effect found.";
+    return;
+  }
+
+  scene.remove(aosParticleSystem);
+  aosParticleSystem.geometry.dispose();
+  aosParticleSystem.material.dispose();
+
+  const index = sceneObjects.indexOf(aosParticleSystem);
+  if (index !== -1) sceneObjects.splice(index, 1);
+
+  if (selectedSceneObject === aosParticleSystem) {
+    selectedSceneObject = null;
+    transformControls.detach();
+  }
+
+  aosParticleSystem = null;
+  updateSceneObjectList();
+
+  message.textContent = "Particle effect removed.";
+};
  // Delete selected 3D model
 window.deleteSelected3DModel = function() {
   const status = document.getElementById("ai3DMessage");
