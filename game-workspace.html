@@ -1672,7 +1672,6 @@ window.save3DScene = function() {
 
   fileInput.onchange = function() {
     const file = fileInput.files[0];
-
     if (!file) return;
 
     status.textContent = "Loading saved 3D scene...";
@@ -1682,19 +1681,35 @@ window.save3DScene = function() {
     aosGLTFLoader.load(
       url,
       function(gltf) {
-        // Remove previously loaded models
-        loadedAIModels.forEach(function(model) {
-          scene.remove(model);
+        transformControls.detach();
+
+        // Remove old registered objects
+        sceneObjects.forEach(object => {
+          scene.remove(object);
         });
 
+        sceneObjects.length = 0;
+        objects.length = 0;
         loadedAIModels.length = 0;
+        loadedAIModelFiles.length = 0;
 
-        // Restore saved scene
+        selectedSceneObject = null;
+
+        // Add saved scene
         const savedScene = gltf.scene;
+
         scene.add(savedScene);
         loadedAIModels.push(savedScene);
 
+        registerSceneObject(
+          savedScene,
+          "Saved 3D Scene"
+        );
+
+        updateSceneObjectList();
+
         status.textContent = "Saved 3D scene loaded successfully!";
+
         URL.revokeObjectURL(url);
       },
       undefined,
