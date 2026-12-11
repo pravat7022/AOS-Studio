@@ -1468,61 +1468,94 @@ loadedAIModels.forEach(function(model) {
 };
  
  
-  function addObject(geometry, color, name) {
-    const material = new THREE.MeshStandardMaterial({
-      color,
-      roughness: 0.65,
-      metalness: 0.1
-    });
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.name = name;
-    mesh.position.y = 1;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    scene.add(mesh);
-    objects.push(mesh);
-    message.textContent = name + " added to scene.";
+  
+function addObject(geometry, color, name) {
+  const material = new THREE.MeshStandardMaterial({
+    color,
+    roughness: 0.65,
+    metalness: 0.1
+  });
+
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.name = name;
+  mesh.position.y = 1;
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+
+  scene.add(mesh);
+  objects.push(mesh);
+
+  registerSceneObject(mesh, name);
+
+  message.textContent = name + " added to scene.";
+}
+
+window.addCube = () => {
+  addObject(new THREE.BoxGeometry(2, 2, 2), 0x2684ff, "Cube");
+};
+
+window.addSphere = () => {
+  addObject(new THREE.SphereGeometry(1, 32, 24), 0xffa52f, "Sphere");
+};
+
+window.addGround = () => {
+  if (scene.getObjectByName("AOS_Ground")) {
+    message.textContent = "Ground already exists.";
+    return;
   }
 
-  window.addCube = () => {
-    addObject(new THREE.BoxGeometry(2, 2, 2), 0x2684ff, "Cube");
-  };
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(30, 30),
+    new THREE.MeshStandardMaterial({ color: 0x47734c })
+  );
 
-  window.addSphere = () => {
-    addObject(new THREE.SphereGeometry(1, 32, 24), 0xffa52f, "Sphere");
-  };
+  ground.name = "AOS_Ground";
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
 
-  window.addGround = () => {
-    if (scene.getObjectByName("AOS_Ground")) {
-      message.textContent = "Ground already exists.";
-      return;
-    }
-    const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(30, 30),
-      new THREE.MeshStandardMaterial({ color: 0x47734c })
-    );
-    ground.name = "AOS_Ground";
-    ground.rotation.x = -Math.PI / 2;
-    ground.receiveShadow = true;
-    scene.add(ground);
-    message.textContent = "Ground added.";
-  };
+  scene.add(ground);
+  registerSceneObject(ground, "AOS_Ground");
 
-  window.resetScene = () => {
-    objects.forEach(object => {
-      scene.remove(object);
-      object.geometry.dispose();
+  message.textContent = "Ground added.";
+};
+
+window.resetScene = () => {
+  if (selectedSceneObject) {
+    transformControls.detach();
+    selectedSceneObject = null;
+  }
+
+  objects.forEach(object => {
+    scene.remove(object);
+    object.geometry.dispose();
+
+    if (Array.isArray(object.material)) {
+      object.material.forEach(material => material.dispose());
+    } else {
       object.material.dispose();
-    });
-    objects.length = 0;
-    const ground = scene.getObjectByName("AOS_Ground");
-    if (ground) {
-      scene.remove(ground);
-      ground.geometry.dispose();
-      ground.material.dispose();
     }
-    message.textContent = "Scene reset.";
-  };
+
+    const index = sceneObjects.indexOf(object);
+    if (index !== -1) sceneObjects.splice(index, 1);
+  });
+
+  objects.length = 0;
+
+  const ground = scene.getObjectByName("AOS_Ground");
+
+  if (ground) {
+    scene.remove(ground);
+    ground.geometry.dispose();
+    ground.material.dispose();
+
+    const index = sceneObjects.indexOf(ground);
+    if (index !== -1) sceneObjects.splice(index, 1);
+  }
+
+  updateSceneObjectList();
+  message.textContent = "Scene reset.";
+};
+ 
 
   function resize() {
     const width = viewport.clientWidth;
