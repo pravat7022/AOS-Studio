@@ -1015,47 +1015,27 @@ let objectCounter = 1;
  function registerSceneObject(object, name) {
   if (!object) return;
 
-  object.name = name || "Object " + objectCounter++;
-  sceneObjects.push(object);
-
-  selectedSceneObject = object;
-  transformControls.attach(object);
-
-  updateSceneObjectList();
-
-  const list = document.getElementById("sceneObjectList");
-  if (list) list.value = String(sceneObjects.indexOf(object));
- }
- window.duplicateSelected3DModel = function() {
-  if (!selectedSceneObject) {
-    message.textContent = "Select an object first.";
+  if (sceneObjects.includes(object)) {
+    selectedSceneObject = object;
+    transformControls.attach(object);
+    updateSceneObjectList();
     return;
   }
 
-  const clone = selectedSceneObject.clone(true);
+  object.name = name || "Object " + objectCounter++;
 
-  clone.traverse(child => {
-    if (!child.isMesh) return;
+  sceneObjects.push(object);
+  selectedSceneObject = object;
 
-    if (child.geometry) {
-      child.geometry = child.geometry.clone();
-    }
+  transformControls.attach(object);
+  updateSceneObjectList();
 
-    if (child.material) {
-      child.material = Array.isArray(child.material)
-        ? child.material.map(material => material.clone())
-        : child.material.clone();
-    }
-  });
+  const list = document.getElementById("sceneObjectList");
 
-  clone.position.x += 1.5;
-  clone.name = selectedSceneObject.name + " Copy";
-
-  scene.add(clone);
-  registerSceneObject(clone, clone.name);
-
-  message.textContent = "Independent object duplicated successfully.";
-};
+  if (list) {
+    list.value = String(sceneObjects.indexOf(object));
+  }
+  }
  window.renameSelected3DModel = function() {
   if (!selectedSceneObject) {
     message.textContent = "Select an object first.";
