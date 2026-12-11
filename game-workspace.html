@@ -978,6 +978,11 @@ scene.add(transformControls.getHelper());
 
 // AOS Undo and Redo History
 const undoStack = [];
+ // AOS Scene Object Management
+const sceneObjects = [];
+let selectedSceneObject = null;
+let copiedSceneObject = null;
+let objectCounter = 1;
 const redoStack = [];
 let transformBefore = null;
 
