@@ -132,71 +132,120 @@ button:active{opacity:.8}
 </div>
 
 <div class="container">
- <section id="engine" class="page">
- <h2>AOS 3D Game Engine</h2>
- <p class="sub">Create and explore realistic 3D game worlds.</p>
+ 
+<section id="engine" class="page">
+  <h2>AOS 3D Game Engine</h2>
+  <p class="sub">Create, edit and explore 3D game worlds.</p>
 
- <div class="engine-card">
-  <h3>3D Scene Viewport</h3>
-  <div id="engineViewport" class="engine-viewport"></div>
+  <div class="engine-card">
+    <h3>3D Scene Viewport</h3>
+    <div id="engineViewport" class="engine-viewport"></div>
 
-  <div class="engine-toolbar">
-   <button onclick="addCube()">Add Cube</button>
-   <button onclick="addSphere()">Add Sphere</button>
-   <button onclick="addGround()">Add Ground</button>
-   <button onclick="resetScene()">Reset Scene</button>
+    <div class="engine-toolbar">
+      <button onclick="addCube()">Add Cube</button>
+      <button onclick="addSphere()">Add Sphere</button>
+      <button onclick="addGround()">Add Ground</button>
+      <button onclick="addTerrain()">Add Terrain</button>
+      <button onclick="resetScene()">Reset Scene</button>
+    </div>
   </div>
 
-<div class="engine-card">
-  <h3>✨ AI 3D Model Generator</h3>
-  <p class="sub">Create and import AI-generated 3D models.</p>
+  <div class="engine-card">
+    <h3>3D Asset Import</h3>
+    <p class="sub">Import your own GLB or GLTF models.</p>
 
-  <label>Upload 3D Model (GLB / GLTF)</label>
-  <input type="file" id="aosModelFile" accept=".glb,.gltf">
+    <label>Upload 3D Model</label>
+    <input type="file" id="aosModelFile" accept=".glb,.gltf">
 
-  <button class="action" onclick="loadAIModel()">
-    Load 3D Model
-  </button>
-<button class="action" onclick="removeAIModel()">Remove Model</button>
- <button class="action" onclick="save3DScene()">Save Scene</button>
- <button class="action" onclick="setTransformMode('translate')">
-  Move
-</button>
+    <button class="action" onclick="loadAIModel()">Import Model</button>
+    <button class="action" onclick="removeAIModel()">Remove Imported Models</button>
 
-<button class="action" onclick="setTransformMode('rotate')">
-  Rotate
-</button>
+    <p id="ai3DMessage" class="sub">
+      Import a 3D model to add it to your scene.
+    </p>
+  </div>
 
-<button class="action" onclick="setTransformMode('scale')">
-  Scale
-</button>
- <button class="action" onclick="undo3DAction()">
-  ↶ Undo
-</button>
+  <div class="engine-card">
+    <h3>Object Editing</h3>
 
-<button class="action" onclick="redo3DAction()">
-  ↷ Redo
-</button>
- <button class="action" onclick="deleteSelected3DModel()">
-  🗑️ Delete Model
- </button>
-<button class="action" onclick="load3DScene()">Load Saved Scene</button>
- <input
-  type="file"
-  id="aosSavedSceneFile"
-  accept=".glb"
-  style="display:none"
->
-  <p id="ai3DMessage" class="sub">
-    Your generated 3D model will appear in the viewport.
-  </p>
-</div>
-  
-  <p id="engineMessage" class="sub">
-   Loading 3D Engine...
-  </p>
- </div>
- </section>
+    <label>Scene Objects</label>
+    <select id="sceneObjectList" onchange="selectSceneObject(this.value)">
+      <option value="">Select an object</option>
+    </select>
+
+    <button class="action" onclick="duplicateSelected3DModel()">Duplicate</button>
+    <button class="action" onclick="renameSelected3DModel()">Rename</button>
+    <button class="action" onclick="copySelected3DModel()">Copy</button>
+    <button class="action" onclick="paste3DModel()">Paste</button>
+    <button class="action" onclick="deleteSelected3DModel()">Delete Selected</button>
+
+    <label>Transform Mode</label>
+    <button class="action" onclick="setTransformMode('translate')">Move</button>
+    <button class="action" onclick="setTransformMode('rotate')">Rotate</button>
+    <button class="action" onclick="setTransformMode('scale')">Scale</button>
+
+    <button class="action" onclick="undo3DAction()">↶ Undo</button>
+    <button class="action" onclick="redo3DAction()">↷ Redo</button>
+  </div>
+
+  <div class="engine-card">
+    <h3>Materials & Colors</h3>
+
+    <label>Object Color</label>
+    <input type="color" id="objectMaterialColor" value="#ffffff"
+      onchange="changeSelectedMaterial()">
+
+    <label>Metalness</label>
+    <input type="range" id="objectMetalness" min="0" max="1" step="0.05"
+      value="0" oninput="changeSelectedMaterial()">
+
+    <label>Roughness</label>
+    <input type="range" id="objectRoughness" min="0" max="1" step="0.05"
+      value="0.7" oninput="changeSelectedMaterial()">
+  </div>
+
+  <div class="engine-card">
+    <h3>Lighting & Environment</h3>
+
+    <button class="action" onclick="addPointLight()">Add Point Light</button>
+    <button class="action" onclick="addDirectionalLight()">Add Directional Light</button>
+    <button class="action" onclick="toggleShadows()">Toggle Shadows</button>
+  </div>
+
+  <div class="engine-card">
+    <h3>Camera Controls</h3>
+
+    <button class="action" onclick="setCameraView('front')">Front View</button>
+    <button class="action" onclick="setCameraView('top')">Top View</button>
+    <button class="action" onclick="setCameraView('side')">Side View</button>
+    <button class="action" onclick="setCameraView('perspective')">Perspective View</button>
+  </div>
+
+  <div class="engine-card">
+    <h3>Animation & Effects</h3>
+
+    <button class="action" onclick="createBasicAnimation()">Create Basic Animation</button>
+    <button class="action" onclick="stopBasicAnimation()">Stop Animation</button>
+    <button class="action" onclick="addParticleEffect()">Add Particle Effect</button>
+    <button class="action" onclick="removeParticleEffects()">Remove Particle Effects</button>
+  </div>
+
+  <div class="engine-card">
+    <h3>Scene Management</h3>
+
+    <button class="action" onclick="save3DScene()">Save Scene</button>
+    <button class="action" onclick="load3DScene()">Load Saved Scene</button>
+
+    <input type="file" id="aosSavedSceneFile"
+      accept=".glb" style="display:none">
+
+    <p id="engineMessage" class="sub">
+      3D Engine ready.
+    </p>
+  </div>
+</section>
+ 
+
 <section id="project" class="page active">
  <h2 id="projectName">My Project</h2>
  <p class="sub">Create and build your project with AI assistance.</p>
