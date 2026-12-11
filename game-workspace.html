@@ -1818,7 +1818,19 @@ resizeObserver.observe(viewport);
   aosAnimatedObjects.forEach(object => {
     object.rotation.y += 0.01;
   });
+if (aosParticleSystem) {
+  const positions = aosParticleSystem.geometry.attributes.position;
 
+  for (let i = 0; i < positions.count; i++) {
+    let y = positions.getY(i) + 0.025;
+
+    if (y > 5) y = 0;
+
+    positions.setY(i, y);
+  }
+
+  positions.needsUpdate = true;
+ }
   renderer.render(scene, camera);
   }
   animate();
