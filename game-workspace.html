@@ -477,7 +477,7 @@ function openTab(id, button) {
 }
 
 function selectTab(id) {
-  const names = ["project", "preview", "test", "published"];
+  const names = ["project", "engine", "preview", "test", "published"];
   const buttons = document.querySelectorAll(".tab");
   openTab(id, buttons[names.indexOf(id)]);
 }
