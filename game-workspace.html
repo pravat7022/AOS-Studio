@@ -1775,40 +1775,57 @@ window.addGround = () => {
 };
 
 window.resetScene = () => {
-  if (selectedSceneObject) {
-    transformControls.detach();
-    selectedSceneObject = null;
-  }
+  transformControls.detach();
 
-  objects.forEach(object => {
+  selectedSceneObject = null;
+  copiedSceneObject = null;
+
+  const allObjects = [
+    ...new Set([
+      ...sceneObjects,
+      ...loadedAIModels,
+      ...objects
+    ])
+  ];
+
+  const disposedGeometries = new Set();
+  const disposedMaterials = new Set();
+
+  allObjects.forEach(object => {
     scene.remove(object);
-    object.geometry.dispose();
 
-    if (Array.isArray(object.material)) {
-      object.material.forEach(material => material.dispose());
-    } else {
-      object.material.dispose();
-    }
+    object.traverse(child => {
+      if (child.geometry && !disposedGeometries.has(child.geometry)) {
+        child.geometry.dispose();
+        disposedGeometries.add(child.geometry);
+      }
 
-    const index = sceneObjects.indexOf(object);
-    if (index !== -1) sceneObjects.splice(index, 1);
+      if (child.material) {
+        const materials = Array.isArray(child.material)
+          ? child.material
+          : [child.material];
+
+        materials.forEach(material => {
+          if (!disposedMaterials.has(material)) {
+            material.dispose();
+            disposedMaterials.add(material);
+          }
+        });
+      }
+    });
   });
 
+  sceneObjects.length = 0;
+  loadedAIModels.length = 0;
+  loadedAIModelFiles.length = 0;
   objects.length = 0;
 
-  const ground = scene.getObjectByName("AOS_Ground");
-
-  if (ground) {
-    scene.remove(ground);
-    ground.geometry.dispose();
-    ground.material.dispose();
-
-    const index = sceneObjects.indexOf(ground);
-    if (index !== -1) sceneObjects.splice(index, 1);
-  }
+  aosAnimatedObjects = [];
+  aosParticleSystem = null;
 
   updateSceneObjectList();
-  message.textContent = "Scene reset.";
+
+  message.textContent = "All scene objects reset successfully.";
 };
  
 
