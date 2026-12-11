@@ -1748,11 +1748,16 @@ const resizeObserver = new ResizeObserver(() => {
 
 resizeObserver.observe(viewport);
   function animate() {
-    requestAnimationFrame(animate);
-    controls.update();
-    renderer.render(scene, camera);
-  }
+  requestAnimationFrame(animate);
 
+  controls.update();
+
+  aosAnimatedObjects.forEach(object => {
+    object.rotation.y += 0.01;
+  });
+
+  renderer.render(scene, camera);
+  }
   animate();
   message.textContent = "AOS 3D Engine ready. Add objects to your scene.";
 } else if (message) {
