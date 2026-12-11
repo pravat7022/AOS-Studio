@@ -1034,13 +1034,27 @@ let objectCounter = 1;
 
   const clone = selectedSceneObject.clone(true);
 
+  clone.traverse(child => {
+    if (!child.isMesh) return;
+
+    if (child.geometry) {
+      child.geometry = child.geometry.clone();
+    }
+
+    if (child.material) {
+      child.material = Array.isArray(child.material)
+        ? child.material.map(material => material.clone())
+        : child.material.clone();
+    }
+  });
+
   clone.position.x += 1.5;
   clone.name = selectedSceneObject.name + " Copy";
 
   scene.add(clone);
   registerSceneObject(clone, clone.name);
 
-  message.textContent = "Object duplicated successfully.";
+  message.textContent = "Independent object duplicated successfully.";
 };
  window.renameSelected3DModel = function() {
   if (!selectedSceneObject) {
