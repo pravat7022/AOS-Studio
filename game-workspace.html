@@ -1624,19 +1624,21 @@ window.save3DScene = function() {
   const status = document.getElementById("ai3DMessage");
   const exporter = new GLTFExporter();
 
-  if (loadedAIModels.length === 0) {
-    status.textContent = "Add a 3D model before saving.";
+  if (sceneObjects.length === 0) {
+    status.textContent = "Add an object before saving.";
     return;
   }
 
   status.textContent = "Exporting 3D scene...";
-const exportGroup = new THREE.Group();
 
-loadedAIModels.forEach(function(model) {
-  exportGroup.add(model.clone(true));
-});
+  const exportGroup = new THREE.Group();
+
+  sceneObjects.forEach(function(object) {
+    exportGroup.add(object.clone(true));
+  });
+
   exporter.parse(
-    scene,
+    exportGroup,
     function(result) {
       const blob = new Blob(
         [result],
@@ -1650,7 +1652,7 @@ loadedAIModels.forEach(function(model) {
       link.download = "AOS-3D-Scene.glb";
       link.click();
 
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
 
       status.textContent = "3D Scene exported successfully!";
     },
