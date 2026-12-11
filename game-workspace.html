@@ -1039,7 +1039,11 @@ window.redo3DAction = function() {
       "Nothing to redo.";
     return;
   }
-
+if (!transformControls.object) {
+  document.getElementById("ai3DMessage").textContent =
+    "Select an object first.";
+  return;
+ }
   const current = saveTransformState(transformControls.object);
   const next = redoStack.pop();
 
