@@ -1017,7 +1017,11 @@ window.undo3DAction = function() {
       "Nothing to undo.";
     return;
   }
-
+if (!transformControls.object) {
+  document.getElementById("ai3DMessage").textContent =
+    "Select an object first.";
+  return;
+}
   const current = saveTransformState(transformControls.object);
   const previous = undoStack.pop();
 
