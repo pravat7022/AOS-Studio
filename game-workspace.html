@@ -1608,16 +1608,36 @@ scene.add(model);
 window.removeAIModel = function() {
   const status = document.getElementById("ai3DMessage");
 
-  if (loadedAIModels.length > 0) {
-    loadedAIModels.forEach(function(model) {
-      scene.remove(model);
-    });
-
-    loadedAIModels.length = 0;
-    status.textContent = "All 3D models removed.";
-  } else {
+  if (loadedAIModels.length === 0) {
     status.textContent = "No models to remove.";
+    return;
   }
+
+  transformControls.detach();
+
+  loadedAIModels.forEach(function(model, index) {
+    scene.remove(model);
+
+    const sceneIndex = sceneObjects.indexOf(model);
+    if (sceneIndex !== -1) {
+      sceneObjects.splice(sceneIndex, 1);
+    }
+
+    const fileIndex = loadedAIModelFiles.indexOf(
+      loadedAIModelFiles[index]
+    );
+
+    if (fileIndex !== -1) {
+      loadedAIModelFiles.splice(fileIndex, 1);
+    }
+  });
+
+  loadedAIModels.length = 0;
+  selectedSceneObject = null;
+
+  updateSceneObjectList();
+
+  status.textContent = "All imported 3D models removed.";
 };
 
 window.save3DScene = function() {
