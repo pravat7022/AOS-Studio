@@ -1046,6 +1046,40 @@ window.setTransformMode = function(mode) {
   document.getElementById("ai3DMessage").textContent =
     mode.toUpperCase() + " mode activated.";
 };
+ // Delete selected 3D model
+window.deleteSelected3DModel = function() {
+  const status = document.getElementById("ai3DMessage");
+  const selected = transformControls.object;
+
+  if (!selected) {
+    status.textContent = "Please select a 3D model first.";
+    return;
+  }
+
+  const confirmed = confirm(
+    "Are you sure you want to delete this 3D model?"
+  );
+
+  if (!confirmed) {
+    status.textContent = "Delete cancelled.";
+    return;
+  }
+
+  transformControls.detach();
+  scene.remove(selected);
+
+  const index = loadedAIModels.indexOf(selected);
+
+  if (index !== -1) {
+    loadedAIModels.splice(index, 1);
+    loadedAIModelFiles.splice(index, 1);
+  }
+
+  undoStack.length = 0;
+  redoStack.length = 0;
+
+  status.textContent = "3D model deleted successfully.";
+};
 // Disable camera rotation while transforming a model
 transformControls.addEventListener("dragging-changed", function(event) {
   controls.enabled = !event.value;
