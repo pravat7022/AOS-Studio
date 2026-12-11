@@ -1349,6 +1349,7 @@ model.position.x += modelIndex * 5;
 
 // Add model to scene
 loadedAIModels.push(model);
+     registerSceneObject(model, model.name || "Imported Model");
 loadedAIModelFiles.push(file);
 scene.add(model);
 
