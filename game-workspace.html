@@ -1260,6 +1260,41 @@ window.setTransformMode = function(mode) {
   document.getElementById("ai3DMessage").textContent =
     mode.toUpperCase() + " mode activated.";
 };
+ // AOS Material Controls
+window.updateSelectedMaterial = function() {
+  if (!selectedSceneObject) {
+    message.textContent = "Select an object first.";
+    return;
+  }
+
+  selectedSceneObject.traverse(child => {
+    if (!child.isMesh || !child.material) return;
+
+    const materials = Array.isArray(child.material)
+      ? child.material
+      : [child.material];
+
+    materials.forEach(material => {
+      const color = document.getElementById("materialColor");
+      const metalness = document.getElementById("materialMetalness");
+      const roughness = document.getElementById("materialRoughness");
+
+      if (color && material.color) {
+        material.color.set(color.value);
+      }
+      if (metalness && material.metalness !== undefined) {
+        material.metalness = Number(metalness.value);
+      }
+      if (roughness && material.roughness !== undefined) {
+        material.roughness = Number(roughness.value);
+      }
+
+      material.needsUpdate = true;
+    });
+  });
+
+  message.textContent = "Material updated successfully.";
+};
  // Delete selected 3D model
 window.deleteSelected3DModel = function() {
   const status = document.getElementById("ai3DMessage");
