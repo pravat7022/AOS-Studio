@@ -1261,11 +1261,15 @@ window.setTransformMode = function(mode) {
     mode.toUpperCase() + " mode activated.";
 };
  // AOS Material Controls
-window.updateSelectedMaterial = function() {
+window.changeSelectedMaterial = function() {
   if (!selectedSceneObject) {
     message.textContent = "Select an object first.";
     return;
   }
+
+  const color = document.getElementById("objectMaterialColor");
+  const metalness = document.getElementById("objectMetalness");
+  const roughness = document.getElementById("objectRoughness");
 
   selectedSceneObject.traverse(child => {
     if (!child.isMesh || !child.material) return;
@@ -1275,21 +1279,17 @@ window.updateSelectedMaterial = function() {
       : [child.material];
 
     materials.forEach(material => {
-      const color = document.getElementById("materialColor");
-      const metalness = document.getElementById("materialMetalness");
-      const roughness = document.getElementById("materialRoughness");
-
       if (color && material.color) {
         material.color.set(color.value);
       }
+
       if (metalness && material.metalness !== undefined) {
         material.metalness = Number(metalness.value);
       }
+
       if (roughness && material.roughness !== undefined) {
         material.roughness = Number(roughness.value);
       }
-
-      material.needsUpdate = true;
     });
   });
 
