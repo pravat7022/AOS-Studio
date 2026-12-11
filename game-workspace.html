@@ -1012,6 +1012,17 @@ let objectCounter = 1;
   document.getElementById("ai3DMessage").textContent =
     "Selected: " + selectedSceneObject.name;
 };
+ window.selectSceneObject = function(value) {
+  const index = Number(value);
+
+  if (value === "" || !sceneObjects[index]) return;
+
+  selectedSceneObject = sceneObjects[index];
+  transformControls.attach(selectedSceneObject);
+
+  document.getElementById("ai3DMessage").textContent =
+    "Selected: " + selectedSceneObject.name;
+};
 const redoStack = [];
 let transformBefore = null;
 
