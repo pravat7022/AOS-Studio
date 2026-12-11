@@ -1319,6 +1319,107 @@ window.addDirectionalLight = function() {
 
   message.textContent = "Directional Light added.";
 };
+ let aosShadowsEnabled = true;
+
+window.toggleShadows = function() {
+  aosShadowsEnabled = !aosShadowsEnabled;
+
+  renderer.shadowMap.enabled = aosShadowsEnabled;
+
+  scene.traverse(object => {
+    if (object.isMesh) {
+      object.castShadow = aosShadowsEnabled;
+      object.receiveShadow = aosShadowsEnabled;
+    }
+  });
+
+  message.textContent = aosShadowsEnabled
+    ? "Shadows enabled."
+    : "Shadows disabled.";
+};
+ // AOS Camera Views
+window.setCameraView = function(view) {
+  const distance = 10;
+
+  if (view === "front") {
+    camera.position.set(0, 3, distance);
+  } else if (view === "top") {
+    camera.position.set(0, distance, 0);
+  } else if (view === "side") {
+    camera.position.set(distance, 3, 0);
+  } else {
+    camera.position.set(7, 6, 9);
+  }
+
+  camera.lookAt(0, 0, 0);
+  controls.target.set(0, 0, 0);
+  controls.update();
+
+  message.textContent = view + " camera view activated.";
+};
+ // AOS Terrain Generator
+window.addTerrain = function() {
+  if (scene.getObjectByName("AOS_Terrain")) {
+    message.textContent = "Terrain already exists.";
+    return;
+  }
+
+  const geometry = new THREE.PlaneGeometry(40, 40, 60, 60);
+  const positions = geometry.attributes.position;
+
+  for (let i = 0; i < positions.count; i++) {
+    const x = positions.getX(i);
+    const y = positions.getY(i);
+
+    const height =
+      Math.sin(x * 0.25) * 1.2 +
+      Math.cos(y * 0.2) * 1.0 +
+      Math.sin((x + y) * 0.15) * 0.8;
+
+    positions.setZ(i, height);
+  }
+
+  geometry.computeVertexNormals();
+
+  const terrain = new THREE.Mesh(
+    geometry,
+    new THREE.MeshStandardMaterial({
+      color: 0x66884b,
+      roughness: 1,
+      metalness: 0
+    })
+  );
+
+  terrain.name = "AOS_Terrain";
+  terrain.rotation.x = -Math.PI / 2;
+  terrain.receiveShadow = true;
+  terrain.castShadow = true;
+
+  scene.add(terrain);
+  registerSceneObject(terrain, "AOS_Terrain");
+
+  message.textContent = "Terrain generated successfully.";
+};
+ // AOS Animation System
+let aosAnimatedObjects = [];
+
+window.animateSelectedObject = function() {
+  if (!selectedSceneObject) {
+    message.textContent = "Select an object first.";
+    return;
+  }
+
+  if (!aosAnimatedObjects.includes(selectedSceneObject)) {
+    aosAnimatedObjects.push(selectedSceneObject);
+  }
+
+  message.textContent = "Object animation started.";
+};
+
+window.stopObjectAnimation = function() {
+  aosAnimatedObjects = [];
+  message.textContent = "Object animations stopped.";
+};
  // Delete selected 3D model
 window.deleteSelected3DModel = function() {
   const status = document.getElementById("ai3DMessage");
