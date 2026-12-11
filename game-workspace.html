@@ -1012,16 +1012,114 @@ let objectCounter = 1;
   document.getElementById("ai3DMessage").textContent =
     "Selected: " + selectedSceneObject.name;
 };
- window.selectSceneObject = function(value) {
-  const index = Number(value);
+ function registerSceneObject(object, name) {
+  if (!object) return;
 
-  if (value === "" || !sceneObjects[index]) return;
+  object.name = name || "Object " + objectCounter++;
+  sceneObjects.push(object);
 
-  selectedSceneObject = sceneObjects[index];
-  transformControls.attach(selectedSceneObject);
+  selectedSceneObject = object;
+  transformControls.attach(object);
 
-  document.getElementById("ai3DMessage").textContent =
-    "Selected: " + selectedSceneObject.name;
+  updateSceneObjectList();
+
+  const list = document.getElementById("sceneObjectList");
+  if (list) list.value = String(sceneObjects.indexOf(object));
+ }
+ window.duplicateSelected3DModel = function() {
+  if (!selectedSceneObject) {
+    message.textContent = "Select an object first.";
+    return;
+  }
+
+  const clone = selectedSceneObject.clone(true);
+
+  clone.position.x += 1.5;
+  clone.name = selectedSceneObject.name + " Copy";
+
+  scene.add(clone);
+  registerSceneObject(clone, clone.name);
+
+  message.textContent = "Object duplicated successfully.";
+};
+ window.renameSelected3DModel = function() {
+  if (!selectedSceneObject) {
+    message.textContent = "Select an object first.";
+    return;
+  }
+
+  const newName = prompt("Enter new object name:", selectedSceneObject.name);
+
+  if (!newName || !newName.trim()) return;
+
+  selectedSceneObject.name = newName.trim();
+
+  updateSceneObjectList();
+
+  message.textContent = "Object renamed successfully.";
+};
+ window.copySelected3DModel = function() {
+  if (!selectedSceneObject) {
+    message.textContent = "Select an object first.";
+    return;
+  }
+
+  copiedSceneObject = selectedSceneObject.clone(true);
+
+  message.textContent = "Object copied successfully.";
+};
+ window.paste3DModel = function() {
+  if (!copiedSceneObject) {
+    message.textContent = "Copy an object first.";
+    return;
+  }
+
+  const clone = copiedSceneObject.clone(true);
+
+  clone.position.x += 2;
+  clone.name = copiedSceneObject.name + " Copy";
+
+  scene.add(clone);
+  registerSceneObject(clone, clone.name);
+
+  message.textContent = "Object pasted successfully.";
+};
+ window.deleteSelected3DModel = function() {
+  if (!selectedSceneObject) {
+    message.textContent = "Select an object first.";
+    return;
+  }
+
+  if (!confirm("Delete this object?")) return;
+
+  const object = selectedSceneObject;
+
+  transformControls.detach();
+  scene.remove(object);
+
+  const index = sceneObjects.indexOf(object);
+  if (index !== -1) sceneObjects.splice(index, 1);
+
+  if (typeof loadedAIModels !== "undefined") {
+    const modelIndex = loadedAIModels.indexOf(object);
+    if (modelIndex !== -1) {
+      loadedAIModels.splice(modelIndex, 1);
+
+      if (typeof loadedAIModelFiles !== "undefined") {
+        loadedAIModelFiles.splice(modelIndex, 1);
+      }
+    }
+  }
+
+  if (typeof objects !== "undefined") {
+    const objectIndex = objects.indexOf(object);
+    if (objectIndex !== -1) objects.splice(objectIndex, 1);
+  }
+
+  selectedSceneObject = null;
+  updateSceneObjectList();
+
+  message.textContent = "Object deleted successfully.";
 };
 const redoStack = [];
 let transformBefore = null;
