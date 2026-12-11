@@ -1228,6 +1228,16 @@ const hits = transformRaycaster.intersectObjects(
     }
 
     transformControls.attach(selected);
+selectedSceneObject = selected;
+
+updateSceneObjectList();
+
+const selectedIndex = sceneObjects.indexOf(selected);
+const objectList = document.getElementById("sceneObjectList");
+
+if (objectList && selectedIndex !== -1) {
+  objectList.value = String(selectedIndex);
+   }
 
     document.getElementById("ai3DMessage").textContent =
       "3D model selected!";
