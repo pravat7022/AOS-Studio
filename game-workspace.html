@@ -1295,6 +1295,30 @@ window.changeSelectedMaterial = function() {
 
   message.textContent = "Material updated successfully.";
 };
+ // AOS Lighting System
+window.addPointLight = function() {
+  const light = new THREE.PointLight(0xffffff, 2, 50);
+  light.position.set(3, 5, 3);
+  light.name = "AOS_Point_Light";
+
+  scene.add(light);
+  sceneObjects.push(light);
+  updateSceneObjectList();
+
+  message.textContent = "Point Light added.";
+};
+
+window.addDirectionalLight = function() {
+  const light = new THREE.DirectionalLight(0xffffff, 2);
+  light.position.set(5, 10, 5);
+  light.name = "AOS_Directional_Light";
+
+  scene.add(light);
+  sceneObjects.push(light);
+  updateSceneObjectList();
+
+  message.textContent = "Directional Light added.";
+};
  // Delete selected 3D model
 window.deleteSelected3DModel = function() {
   const status = document.getElementById("ai3DMessage");
