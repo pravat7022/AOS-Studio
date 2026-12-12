@@ -2229,6 +2229,26 @@ resizeObserver.observe(viewport);
   requestAnimationFrame(animate);
 
   controls.update();
+   // AOS Player Movement
+if (aosPlayerObject) {
+  const moveStep = aosPlayerSpeed / 60;
+
+  if (aosPlayerKeys["w"]) {
+    aosPlayerObject.position.z -= moveStep;
+  }
+
+  if (aosPlayerKeys["s"]) {
+    aosPlayerObject.position.z += moveStep;
+  }
+
+  if (aosPlayerKeys["a"]) {
+    aosPlayerObject.position.x -= moveStep;
+  }
+
+  if (aosPlayerKeys["d"]) {
+    aosPlayerObject.position.x += moveStep;
+  }
+ }
 // AOS Physics Simulation
 if (aosPhysicsEnabled) {
   const physicsDelta = 1 / 60;
