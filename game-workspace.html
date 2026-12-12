@@ -1135,6 +1135,54 @@ let aosGravity = -9.8;
 let aosPhysicsObjects = [];
 // AOS Player Controller System
 let aosPlayerObject = null;
+ // AOS AI Enemy System
+let aosEnemies = [];
+let aosEnemySpeed = 2;
+
+window.addAIEnemy = function() {
+  const geometry = new THREE.BoxGeometry(1.5, 2, 1.5);
+
+  const material = new THREE.MeshStandardMaterial({
+    color: 0xff3030,
+    roughness: 0.7
+  });
+
+  const enemy = new THREE.Mesh(geometry, material);
+
+  enemy.name = "AOS_AI_Enemy_" + (aosEnemies.length + 1);
+  enemy.position.set(
+    Math.random() * 10 - 5,
+    1,
+    Math.random() * 10 - 5
+  );
+
+  enemy.castShadow = true;
+
+  scene.add(enemy);
+  aosEnemies.push(enemy);
+  registerSceneObject(enemy, enemy.name);
+
+  message.textContent = "AI Enemy added.";
+};
+
+window.removeAIEnemies = function() {
+  aosEnemies.forEach(enemy => {
+    scene.remove(enemy);
+
+    const index = sceneObjects.indexOf(enemy);
+    if (index !== -1) sceneObjects.splice(index, 1);
+
+    const objectIndex = objects.indexOf(enemy);
+    if (objectIndex !== -1) objects.splice(objectIndex, 1);
+  });
+
+  aosEnemies = [];
+  selectedSceneObject = null;
+  transformControls.detach();
+  updateSceneObjectList();
+
+  message.textContent = "All AI enemies removed.";
+};
 let aosPlayerSpeed = 5;
 let aosPlayerKeys = {};
 
