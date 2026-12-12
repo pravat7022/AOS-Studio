@@ -1584,7 +1584,34 @@ window.addTerrain = function() {
 };
  // AOS Animation System
 let aosAnimatedObjects = [];
+// AOS Animation Timeline System
+let aosAnimationTimeline = [];
+let aosTimelinePlaying = false;
+let aosTimelineStartTime = 0;
 
+window.addAnimationKeyframe = function() {
+  if (!selectedSceneObject) {
+    message.textContent = "Select an object first.";
+    return;
+  }
+
+  aosAnimationTimeline.push({
+    object: selectedSceneObject,
+    time: aosAnimationTimeline.length,
+    position: selectedSceneObject.position.clone(),
+    rotation: selectedSceneObject.rotation.clone(),
+    scale: selectedSceneObject.scale.clone()
+  });
+
+  message.textContent =
+    "Keyframe " + aosAnimationTimeline.length + " added.";
+};
+
+window.clearAnimationTimeline = function() {
+  aosAnimationTimeline = [];
+  aosTimelinePlaying = false;
+  message.textContent = "Animation timeline cleared.";
+};
 window.animateSelectedObject = function() {
   if (!selectedSceneObject) {
     message.textContent = "Select an object first.";
