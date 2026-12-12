@@ -301,6 +301,45 @@ button:active{opacity:.8}
 
   <p>Keyboard: W, A, S, D</p>
  </div>
+ <div class="engine-card">
+  <h3>Mobile Player Controls</h3>
+
+  <div style="display:grid; grid-template-columns:repeat(3,60px); gap:8px; justify-content:center; text-align:center;">
+
+    <span></span>
+
+    <button
+      ontouchstart="startPlayerTouch('forward')"
+      ontouchend="stopPlayerTouch('forward')"
+      onmousedown="startPlayerTouch('forward')"
+      onmouseup="stopPlayerTouch('forward')"
+      onmouseleave="stopPlayerTouch('forward')">↑</button>
+
+    <span></span>
+
+    <button
+      ontouchstart="startPlayerTouch('left')"
+      ontouchend="stopPlayerTouch('left')"
+      onmousedown="startPlayerTouch('left')"
+      onmouseup="stopPlayerTouch('left')"
+      onmouseleave="stopPlayerTouch('left')">←</button>
+
+    <button
+      ontouchstart="startPlayerTouch('backward')"
+      ontouchend="stopPlayerTouch('backward')"
+      onmousedown="startPlayerTouch('backward')"
+      onmouseup="stopPlayerTouch('backward')"
+      onmouseleave="stopPlayerTouch('backward')">↓</button>
+
+    <button
+      ontouchstart="startPlayerTouch('right')"
+      ontouchend="stopPlayerTouch('right')"
+      onmousedown="startPlayerTouch('right')"
+      onmouseup="stopPlayerTouch('right')"
+      onmouseleave="stopPlayerTouch('right')">→</button>
+
+  </div>
+ </div>
   <div class="engine-card">
     <h3>Scene Management</h3>
 
