@@ -210,7 +210,21 @@ button:active{opacity:.8}
     <input type="range" id="objectRoughness" min="0" max="1" step="0.05"
       value="0.7" oninput="changeSelectedMaterial()">
   </div>
+<div class="engine-card">
+  <h3>Environment Editor</h3>
 
+  <label>Sky Color</label>
+  <input
+    type="color"
+    value="#151922"
+    onchange="setSkyColor(this.value)"
+  >
+
+  <label>Environment Fog</label>
+  <button onclick="toggleEnvironmentFog()">
+    Toggle Fog
+  </button>
+</div>
   <div class="engine-card">
     <h3>Lighting & Environment</h3>
 
