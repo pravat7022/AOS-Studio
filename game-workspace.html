@@ -946,6 +946,27 @@ const message = document.getElementById("engineMessage");
 if (viewport && window.WebGLRenderingContext) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x151922);
+ // AOS Environment Editor
+let aosFogEnabled = false;
+
+window.setSkyColor = function(color) {
+  scene.background = new THREE.Color(color);
+  message.textContent = "Sky color updated.";
+};
+
+window.toggleEnvironmentFog = function() {
+  aosFogEnabled = !aosFogEnabled;
+
+  if (aosFogEnabled) {
+    scene.fog = new THREE.Fog(0x9bb8cc, 10, 80);
+  } else {
+    scene.fog = null;
+  }
+
+  message.textContent = aosFogEnabled
+    ? "Environment fog enabled."
+    : "Environment fog disabled.";
+};
 // AOS 3D Editor Grid System
 const aosGrid = new THREE.GridHelper(
   100,
