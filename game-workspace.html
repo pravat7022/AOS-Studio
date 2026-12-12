@@ -1193,7 +1193,23 @@ window.damagePlayer = function(amount) {
 
   aosLastDamageTime = now;
   aosPlayerHealth = Math.max(0, aosPlayerHealth - amount);
+// Update Player Health Display
+const healthText = document.getElementById("aosHealthText");
+const healthBar = document.getElementById("aosHealthBar");
 
+if (healthText) {
+  healthText.textContent =
+    "Health: " + aosPlayerHealth + " / " + aosMaxPlayerHealth;
+}
+
+if (healthBar) {
+  healthBar.style.width =
+    (aosPlayerHealth / aosMaxPlayerHealth * 100) + "%";
+
+  healthBar.style.background =
+    aosPlayerHealth > 50 ? "#22c55e" :
+    aosPlayerHealth > 25 ? "#f59e0b" : "#ef4444";
+ }
   message.textContent = aosPlayerHealth > 0
     ? "Player health: " + aosPlayerHealth + "%"
     : "Game Over! Player defeated.";
