@@ -939,7 +939,22 @@ const message = document.getElementById("engineMessage");
 if (viewport && window.WebGLRenderingContext) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x151922);
+// AOS 3D Editor Grid System
+const aosGrid = new THREE.GridHelper(
+  100,
+  100,
+  0x667788,
+  0x333d4d
+);
 
+aosGrid.name = "AOS_Editor_Grid";
+aosGrid.position.y = 0.01;
+scene.add(aosGrid);
+
+// AOS Axis Helper
+const aosAxes = new THREE.AxesHelper(5);
+aosAxes.position.y = 0.02;
+scene.add(aosAxes);
   const camera = new THREE.PerspectiveCamera(
     60, viewport.clientWidth / viewport.clientHeight, 0.1, 1000
   );
