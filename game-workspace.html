@@ -1379,6 +1379,69 @@ window.changeSelectedMaterial = function() {
 
   message.textContent = "Material updated successfully.";
 };
+ // AOS Professional Material Presets
+window.applyMaterialPreset = function() {
+  if (!selectedSceneObject) {
+    message.textContent = "Select an object first.";
+    return;
+  }
+
+  const preset = document.getElementById("aosMaterialPreset").value;
+
+  const presets = {
+    plastic: {
+      roughness: 0.3,
+      metalness: 0,
+      transparent: false,
+      opacity: 1
+    },
+    metal: {
+      roughness: 0.2,
+      metalness: 1,
+      transparent: false,
+      opacity: 1
+    },
+    glass: {
+      roughness: 0.05,
+      metalness: 0,
+      transparent: true,
+      opacity: 0.3
+    },
+    rubber: {
+      roughness: 0.95,
+      metalness: 0,
+      transparent: false,
+      opacity: 1
+    }
+  };
+
+  const settings = presets[preset];
+  if (!settings) return;
+
+  selectedSceneObject.traverse(child => {
+    if (!child.isMesh || !child.material) return;
+
+    const materials = Array.isArray(child.material)
+      ? child.material
+      : [child.material];
+
+    materials.forEach(material => {
+      material.roughness = settings.roughness;
+      material.metalness = settings.metalness;
+      material.transparent = settings.transparent;
+      material.opacity = settings.opacity;
+      material.needsUpdate = true;
+    });
+  });
+
+  document.getElementById("objectMetalness").value =
+    settings.metalness;
+
+  document.getElementById("objectRoughness").value =
+    settings.roughness;
+
+  message.textContent = preset + " material applied.";
+};
  // AOS Lighting System
 window.addPointLight = function() {
   const light = new THREE.PointLight(0xffffff, 2, 50);
