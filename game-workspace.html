@@ -340,6 +340,26 @@ button:active{opacity:.8}
 
   </div>
  </div>
+ <div class="engine-card">
+  <h3>AI Enemy System</h3>
+
+  <button class="action" onclick="addAIEnemy()">
+    Add AI Enemy
+  </button>
+
+  <button class="action" onclick="removeAIEnemies()">
+    Remove All Enemies
+  </button>
+
+  <label>Enemy Movement Speed</label>
+  <input
+    type="range"
+    min="1"
+    max="10"
+    value="2"
+    oninput="aosEnemySpeed = Number(this.value)"
+  >
+ </div>
   <div class="engine-card">
     <h3>Scene Management</h3>
 
