@@ -1612,6 +1612,71 @@ window.clearAnimationTimeline = function() {
   aosTimelinePlaying = false;
   message.textContent = "Animation timeline cleared.";
 };
+ // AOS Timeline Playback
+window.playAnimationTimeline = function() {
+  if (!selectedSceneObject) {
+    message.textContent = "Select an object first.";
+    return;
+  }
+
+  const keys = aosAnimationTimeline.filter(
+    key => key.object === selectedSceneObject
+  );
+
+  if (keys.length < 2) {
+    message.textContent = "Add at least two keyframes first.";
+    return;
+  }
+
+  aosTimelinePlaying = true;
+  aosTimelineStartTime = performance.now();
+
+  function updateTimeline(now) {
+    if (!aosTimelinePlaying) return;
+
+    const elapsed = (now - aosTimelineStartTime) / 1500;
+    const segment = Math.floor(elapsed);
+    const progress = elapsed - segment;
+
+    if (segment >= keys.length - 1) {
+      const last = keys[keys.length - 1];
+
+      selectedSceneObject.position.copy(last.position);
+      selectedSceneObject.rotation.copy(last.rotation);
+      selectedSceneObject.scale.copy(last.scale);
+
+      aosTimelinePlaying = false;
+      message.textContent = "Timeline playback completed.";
+      return;
+    }
+
+    const start = keys[segment];
+    const end = keys[segment + 1];
+
+    selectedSceneObject.position.lerpVectors(
+      start.position, end.position, progress
+    );
+
+    selectedSceneObject.rotation.set(
+      THREE.MathUtils.lerp(start.rotation.x, end.rotation.x, progress),
+      THREE.MathUtils.lerp(start.rotation.y, end.rotation.y, progress),
+      THREE.MathUtils.lerp(start.rotation.z, end.rotation.z, progress)
+    );
+
+    selectedSceneObject.scale.lerpVectors(
+      start.scale, end.scale, progress
+    );
+
+    requestAnimationFrame(updateTimeline);
+  }
+
+  requestAnimationFrame(updateTimeline);
+};
+
+window.stopAnimationTimeline = function() {
+  aosTimelinePlaying = false;
+  message.textContent = "Timeline playback stopped.";
+};
 window.animateSelectedObject = function() {
   if (!selectedSceneObject) {
     message.textContent = "Select an object first.";
