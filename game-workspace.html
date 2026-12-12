@@ -2374,6 +2374,35 @@ if (aosPlayerObject) {
     aosPlayerObject.position.x += moveStep;
   }
 }
+// AOS AI Enemy Follow Behaviour
+if (aosPlayerObject) {
+  aosEnemies.forEach(enemy => {
+    const distance = enemy.position.distanceTo(
+      aosPlayerObject.position
+    );
+
+    if (distance > 1.5 && distance < 30) {
+      const direction = new THREE.Vector3()
+        .subVectors(
+          aosPlayerObject.position,
+          enemy.position
+        )
+        .setY(0)
+        .normalize();
+
+      enemy.position.addScaledVector(
+        direction,
+        aosEnemySpeed / 60
+      );
+
+      enemy.lookAt(
+        aosPlayerObject.position.x,
+        enemy.position.y,
+        aosPlayerObject.position.z
+      );
+    }
+  });
+ }
 // AOS Physics Simulation
 if (aosPhysicsEnabled) {
   const physicsDelta = 1 / 60;
