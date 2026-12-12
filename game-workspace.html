@@ -190,7 +190,14 @@ button:active{opacity:.8}
 
   <div class="engine-card">
     <h3>Materials & Colors</h3>
-
+<label>Material Preset</label>
+<select id="aosMaterialPreset" onchange="applyMaterialPreset()">
+  <option value="">Choose Material</option>
+  <option value="plastic">Plastic</option>
+  <option value="metal">Metal</option>
+  <option value="glass">Glass</option>
+  <option value="rubber">Rubber</option>
+</select>
     <label>Object Color</label>
     <input type="color" id="objectMaterialColor" value="#ffffff"
       onchange="changeSelectedMaterial()">
