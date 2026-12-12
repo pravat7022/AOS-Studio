@@ -1112,6 +1112,25 @@ window.setSelectedAsPlayer = function() {
 window.setPlayerSpeed = function(speed) {
   aosPlayerSpeed = Math.max(1, Math.min(20, Number(speed) || 5));
 };
+ // AOS Mobile Touch Controls
+window.aosTouchControls = {
+  forward: false,
+  backward: false,
+  left: false,
+  right: false
+};
+
+window.startPlayerTouch = function(direction) {
+  if (window.aosTouchControls[direction] !== undefined) {
+    window.aosTouchControls[direction] = true;
+  }
+};
+
+window.stopPlayerTouch = function(direction) {
+  if (window.aosTouchControls[direction] !== undefined) {
+    window.aosTouchControls[direction] = false;
+  }
+};
  // AOS Player Keyboard Controls
 window.addEventListener("keydown", function(event) {
   aosPlayerKeys[event.key.toLowerCase()] = true;
