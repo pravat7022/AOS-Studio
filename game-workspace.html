@@ -1157,6 +1157,31 @@ let aosPhysicsObjects = [];
 let aosPlayerObject = null;
  // AOS AI Enemy System
 let aosEnemies = [];
+ // AOS Player Health System
+let aosPlayerHealth = 100;
+let aosMaxPlayerHealth = 100;
+let aosLastDamageTime = 0;
+let aosDamageCooldown = 1000;
+
+window.resetPlayerHealth = function() {
+  aosPlayerHealth = aosMaxPlayerHealth;
+  message.textContent = "Player health restored to 100%.";
+};
+
+window.damagePlayer = function(amount) {
+  if (!aosPlayerObject || aosPlayerHealth <= 0) return;
+
+  const now = performance.now();
+
+  if (now - aosLastDamageTime < aosDamageCooldown) return;
+
+  aosLastDamageTime = now;
+  aosPlayerHealth = Math.max(0, aosPlayerHealth - amount);
+
+  message.textContent = aosPlayerHealth > 0
+    ? "Player health: " + aosPlayerHealth + "%"
+    : "Game Over! Player defeated.";
+};
 let aosEnemySpeed = 2;
 
 window.addAIEnemy = function() {
