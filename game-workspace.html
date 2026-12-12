@@ -1054,6 +1054,62 @@ let objectCounter = 1;
     list.value = String(sceneObjects.indexOf(object));
   }
   }
+ // AOS Object Grouping System
+
+window.groupSceneObjects = function() {
+  if (sceneObjects.length < 2) {
+    message.textContent = "Add at least two objects to create a group.";
+    return;
+  }
+
+  const group = new THREE.Group();
+  group.name = "AOS_Group_" + objectCounter++;
+
+  const objectsToGroup = [...sceneObjects];
+
+  objectsToGroup.forEach(object => {
+    group.add(object);
+  });
+
+  scene.add(group);
+
+  sceneObjects.length = 0;
+  sceneObjects.push(group);
+
+  selectedSceneObject = group;
+  transformControls.attach(group);
+
+  updateSceneObjectList();
+
+  message.textContent = "Objects grouped successfully.";
+};
+
+window.ungroupSceneObjects = function() {
+  if (!selectedSceneObject || !selectedSceneObject.isGroup) {
+    message.textContent = "Select a group first.";
+    return;
+  }
+
+  const group = selectedSceneObject;
+  const children = [...group.children];
+
+  transformControls.detach();
+
+  children.forEach(child => {
+    scene.attach(child);
+    registerSceneObject(child, child.name);
+  });
+
+  scene.remove(group);
+
+  const index = sceneObjects.indexOf(group);
+  if (index !== -1) sceneObjects.splice(index, 1);
+
+  selectedSceneObject = null;
+  updateSceneObjectList();
+
+  message.textContent = "Group separated successfully.";
+};
  window.renameSelected3DModel = function() {
   if (!selectedSceneObject) {
     message.textContent = "Select an object first.";
