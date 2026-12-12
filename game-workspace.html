@@ -1076,7 +1076,24 @@ const sceneObjects = [];
 let aosPhysicsEnabled = false;
 let aosGravity = -9.8;
 let aosPhysicsObjects = [];
+// AOS Player Controller System
+let aosPlayerObject = null;
+let aosPlayerSpeed = 5;
+let aosPlayerKeys = {};
 
+window.setSelectedAsPlayer = function() {
+  if (!selectedSceneObject || !selectedSceneObject.isMesh) {
+    message.textContent = "Select a mesh object first.";
+    return;
+  }
+
+  aosPlayerObject = selectedSceneObject;
+  message.textContent = "Player object assigned successfully.";
+};
+
+window.setPlayerSpeed = function(speed) {
+  aosPlayerSpeed = Math.max(1, Math.min(20, Number(speed) || 5));
+};
 window.enablePhysics = function() {
   aosPhysicsEnabled = true;
   message.textContent = "Physics simulation enabled.";
