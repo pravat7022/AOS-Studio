@@ -1058,6 +1058,36 @@ transformControls.setScaleSnap(0.1);
 const undoStack = [];
  // AOS Scene Object Management
 const sceneObjects = [];
+ // AOS Basic Physics System
+let aosPhysicsEnabled = false;
+let aosGravity = -9.8;
+let aosPhysicsObjects = [];
+
+window.enablePhysics = function() {
+  aosPhysicsEnabled = true;
+  message.textContent = "Physics simulation enabled.";
+};
+
+window.disablePhysics = function() {
+  aosPhysicsEnabled = false;
+  message.textContent = "Physics simulation disabled.";
+};
+
+window.addPhysicsToSelectedObject = function() {
+  if (!selectedSceneObject || !selectedSceneObject.isMesh) {
+    message.textContent = "Select a mesh object first.";
+    return;
+  }
+
+  if (!aosPhysicsObjects.some(item => item.object === selectedSceneObject)) {
+    aosPhysicsObjects.push({
+      object: selectedSceneObject,
+      velocityY: 0
+    });
+  }
+
+  message.textContent = "Physics added to selected object.";
+};
 let selectedSceneObject = null;
 let copiedSceneObject = null;
 let objectCounter = 1;
