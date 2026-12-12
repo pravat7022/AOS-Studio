@@ -2190,7 +2190,26 @@ resizeObserver.observe(viewport);
   requestAnimationFrame(animate);
 
   controls.update();
+// AOS Physics Simulation
+if (aosPhysicsEnabled) {
+  const physicsDelta = 1 / 60;
 
+  aosPhysicsObjects.forEach(item => {
+    const object = item.object;
+
+    if (!object.parent) return;
+
+    item.velocityY += aosGravity * physicsDelta;
+    object.position.y += item.velocityY * physicsDelta;
+
+    const bounds = new THREE.Box3().setFromObject(object);
+
+    if (bounds.min.y < 0) {
+      object.position.y -= bounds.min.y;
+      item.velocityY = 0;
+    }
+  });
+ }
   aosAnimatedObjects.forEach(object => {
     object.rotation.y += 0.01;
   });
