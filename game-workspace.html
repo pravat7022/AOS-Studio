@@ -2266,26 +2266,27 @@ resizeObserver.observe(viewport);
   requestAnimationFrame(animate);
 
   controls.update();
-   // AOS Player Movement
+// AOS Keyboard + Mobile Player Movement
 if (aosPlayerObject) {
   const moveStep = aosPlayerSpeed / 60;
+  const touch = window.aosTouchControls;
 
-  if (aosPlayerKeys["w"]) {
+  if (aosPlayerKeys["w"] || touch.forward) {
     aosPlayerObject.position.z -= moveStep;
   }
 
-  if (aosPlayerKeys["s"]) {
+  if (aosPlayerKeys["s"] || touch.backward) {
     aosPlayerObject.position.z += moveStep;
   }
 
-  if (aosPlayerKeys["a"]) {
+  if (aosPlayerKeys["a"] || touch.left) {
     aosPlayerObject.position.x -= moveStep;
   }
 
-  if (aosPlayerKeys["d"]) {
+  if (aosPlayerKeys["d"] || touch.right) {
     aosPlayerObject.position.x += moveStep;
   }
- }
+}
 // AOS Physics Simulation
 if (aosPhysicsEnabled) {
   const physicsDelta = 1 / 60;
