@@ -244,7 +244,25 @@ button:active{opacity:.8}
 
   <div class="engine-card">
     <h3>Animation & Effects</h3>
+<div class="timeline-controls">
+  <h4>Animation Timeline</h4>
 
+  <button onclick="addAnimationKeyframe()">
+    Add Keyframe
+  </button>
+
+  <button onclick="playAnimationTimeline()">
+    Play Timeline
+  </button>
+
+  <button onclick="stopAnimationTimeline()">
+    Stop Timeline
+  </button>
+
+  <button onclick="clearAnimationTimeline()">
+    Clear Timeline
+  </button>
+</div>
     <button class="action" onclick="createBasicAnimation()">Create Basic Animation</button>
     <button class="action" onclick="stopBasicAnimation()">Stop Animation</button>
     <button class="action" onclick="addParticleEffect()">Add Particle Effect</button>
