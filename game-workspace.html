@@ -2448,6 +2448,18 @@ if (aosPlayerObject) {
     }
   });
  }
+   // AOS Enemy Collision Detection
+if (aosPlayerObject && aosPlayerHealth > 0) {
+  aosEnemies.forEach(enemy => {
+    const distance = enemy.position.distanceTo(
+      aosPlayerObject.position
+    );
+
+    if (distance < 1.5) {
+      damagePlayer(10);
+    }
+  });
+ }
 // AOS Physics Simulation
 if (aosPhysicsEnabled) {
   const physicsDelta = 1 / 60;
