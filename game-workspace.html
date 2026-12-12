@@ -360,6 +360,22 @@ button:active{opacity:.8}
     oninput="aosEnemySpeed = Number(this.value)"
   >
  </div>
+<div class="engine-card">
+  <h3>Player Health</h3>
+
+  <p id="aosHealthText">Health: 100 / 100</p>
+
+  <div style="width:100%; height:14px; background:#ddd; border-radius:10px; overflow:hidden;">
+    <div
+      id="aosHealthBar"
+      style="width:100%; height:100%; background:#22c55e; transition:width 0.2s;">
+    </div>
+  </div>
+
+  <button class="action" onclick="resetPlayerHealth()">
+    Restore Player Health
+  </button>
+</div>
   <div class="engine-card">
     <h3>Scene Management</h3>
 
