@@ -1094,6 +1094,14 @@ window.setSelectedAsPlayer = function() {
 window.setPlayerSpeed = function(speed) {
   aosPlayerSpeed = Math.max(1, Math.min(20, Number(speed) || 5));
 };
+ // AOS Player Keyboard Controls
+window.addEventListener("keydown", function(event) {
+  aosPlayerKeys[event.key.toLowerCase()] = true;
+});
+
+window.addEventListener("keyup", function(event) {
+  aosPlayerKeys[event.key.toLowerCase()] = false;
+});
 window.enablePhysics = function() {
   aosPhysicsEnabled = true;
   message.textContent = "Physics simulation enabled.";
