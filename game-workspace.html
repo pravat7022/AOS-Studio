@@ -283,6 +283,24 @@ button:active{opacity:.8}
     Add Physics to Selected Object
   </button>
 </div>
+ <div class="engine-card">
+  <h3>Player Controller</h3>
+
+  <button class="action" onclick="setSelectedAsPlayer()">
+    Set Selected Object as Player
+  </button>
+
+  <label>Player Movement Speed</label>
+  <input
+    type="range"
+    min="1"
+    max="20"
+    value="5"
+    oninput="setPlayerSpeed(this.value)"
+  >
+
+  <p>Keyboard: W, A, S, D</p>
+ </div>
   <div class="engine-card">
     <h3>Scene Management</h3>
 
