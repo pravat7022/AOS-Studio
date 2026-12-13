@@ -2594,6 +2594,29 @@ resizeObserver.observe(viewport);
   requestAnimationFrame(animate);
 
   controls.update();
+   // AOS Vehicle Movement
+if (aosVehicle) {
+  if (aosVehicleKeys["w"] || aosVehicleKeys["arrowup"]) {
+    aosVehicleSpeed = Math.min(
+      aosVehicleSpeed + aosVehicleAcceleration,
+      aosVehicleMaxSpeed
+    );
+  } else if (aosVehicleKeys["s"] || aosVehicleKeys["arrowdown"]) {
+    aosVehicleSpeed = Math.max(aosVehicleSpeed - 0.3, -5);
+  } else {
+    aosVehicleSpeed *= 0.98;
+  }
+
+  if (aosVehicleKeys["a"] || aosVehicleKeys["arrowleft"]) {
+    aosVehicle.rotation.y += 0.035;
+  }
+
+  if (aosVehicleKeys["d"] || aosVehicleKeys["arrowright"]) {
+    aosVehicle.rotation.y -= 0.035;
+  }
+
+  aosVehicle.translateZ(-aosVehicleSpeed / 60);
+}
 // AOS Keyboard + Mobile Player Movement
 if (aosPlayerObject) {
   const moveStep = aosPlayerSpeed / 60;
