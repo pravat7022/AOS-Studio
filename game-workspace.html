@@ -1460,6 +1460,63 @@ window.createRaceVehicle = function() {
 
   message.textContent = "Race vehicle created.";
 };
+ // AOS Race Track System
+let aosRaceTrack = null;
+
+window.createRaceTrack = function() {
+  if (aosRaceTrack) {
+    message.textContent = "Race track already exists.";
+    return;
+  }
+
+  const track = new THREE.Group();
+  track.name = "AOS_Race_Track";
+
+  const roadMaterial = new THREE.MeshStandardMaterial({
+    color: 0x303030,
+    roughness: 0.9
+  });
+
+  const road = new THREE.Mesh(
+    new THREE.RingGeometry(12, 20, 128),
+    roadMaterial
+  );
+
+  road.rotation.x = -Math.PI / 2;
+  road.position.y = 0.05;
+  road.receiveShadow = true;
+  track.add(road);
+
+  const ground = new THREE.Mesh(
+    new THREE.CircleGeometry(35, 128),
+    new THREE.MeshStandardMaterial({ color: 0x47734c })
+  );
+
+  ground.rotation.x = -Math.PI / 2;
+  ground.position.y = -0.08;
+  ground.receiveShadow = true;
+  track.add(ground);
+
+  const lineMaterial = new THREE.MeshBasicMaterial({
+    color: 0xffffff
+  });
+
+  const line = new THREE.Mesh(
+    new THREE.RingGeometry(15.8, 16, 128),
+    lineMaterial
+  );
+
+  line.rotation.x = -Math.PI / 2;
+  line.position.y = 0.08;
+  track.add(line);
+
+  scene.add(track);
+  aosRaceTrack = track;
+
+  registerSceneObject(track, "AOS_Race_Track");
+
+  message.textContent = "Race track created successfully!";
+};
  // AOS Vehicle Driving Controls
 let aosVehicleKeys = {};
 
