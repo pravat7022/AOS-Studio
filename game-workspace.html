@@ -2821,13 +2821,18 @@ if (aosVehicle) {
     aosVehicleSpeed *= 0.98;
   }
 
+  // Speed-based vehicle steering
+if (Math.abs(aosVehicleSpeed) > 0.2) {
+  const steering = 0.035 * Math.sign(aosVehicleSpeed);
+
   if (aosVehicleKeys["a"] || aosVehicleKeys["arrowleft"]) {
-    aosVehicle.rotation.y += 0.035;
+    aosVehicle.rotation.y += steering;
   }
 
   if (aosVehicleKeys["d"] || aosVehicleKeys["arrowright"]) {
-    aosVehicle.rotation.y -= 0.035;
+    aosVehicle.rotation.y -= steering;
   }
+}
 
   aosVehicle.translateZ(-aosVehicleSpeed / 60);
 }
