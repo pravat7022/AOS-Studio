@@ -1533,6 +1533,28 @@ window.createRaceTrack = function() {
 };
  // AOS Race Timer & Lap System
 let aosRaceLaps = 0;
+ // AOS Race Results System
+let aosBestRaceTime = null;
+
+window.showRaceResults = function() {
+  const elapsed = aosRaceStartTime
+    ? (performance.now() - aosRaceStartTime) / 1000
+    : 0;
+
+  if (aosRaceLaps >= 3) {
+    if (aosBestRaceTime === null || elapsed < aosBestRaceTime) {
+      aosBestRaceTime = elapsed;
+    }
+  }
+
+  message.textContent =
+    "Race Results: " + aosRaceLaps +
+    "/3 laps | Time: " + elapsed.toFixed(1) +
+    "s | Best: " +
+    (aosBestRaceTime === null
+      ? "Not available"
+      : aosBestRaceTime.toFixed(1) + "s");
+};
 let aosRaceStartTime = 0;
 let aosRaceTimerRunning = false;
 
