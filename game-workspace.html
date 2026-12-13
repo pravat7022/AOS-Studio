@@ -361,6 +361,11 @@ button:active{opacity:.8}
   <div class="race-status">
   <h4>Race Status</h4>
   <p id="aosRaceLapText">Laps: 0 / 3</p>
+   <div style="width:100%; height:12px; background:#ddd; border-radius:10px; overflow:hidden;">
+  <div id="aosRaceProgressBar"
+       style="width:0%; height:100%; background:#22c55e; transition:width 0.2s;">
+  </div>
+   </div>
   <p id="aosRaceTimeText">Time: 0.0 seconds</p>
   </div>
   <button class="action" onclick="exitRaceVehicle()">
