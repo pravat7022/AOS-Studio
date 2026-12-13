@@ -1326,6 +1326,34 @@ window.damageAIEnemy = function(enemy, damage = 25) {
       "Enemy health: " + enemy.userData.health;
   }
 };
+ // AOS Player Interaction System
+window.playerAction = function() {
+  if (!aosPlayerObject) {
+    message.textContent = "Assign a player object first.";
+    return;
+  }
+
+  let nearestEnemy = null;
+  let nearestDistance = Infinity;
+
+  aosEnemies.forEach(enemy => {
+    const distance = aosPlayerObject.position.distanceTo(
+      enemy.position
+    );
+
+    if (distance < nearestDistance) {
+      nearestDistance = distance;
+      nearestEnemy = enemy;
+    }
+  });
+
+  if (!nearestEnemy || nearestDistance > 3) {
+    message.textContent = "No enemy nearby.";
+    return;
+  }
+
+  damageAIEnemy(nearestEnemy, 25);
+};
 let aosPlayerSpeed = 5;
 let aosPlayerKeys = {};
 
