@@ -1266,6 +1266,7 @@ window.addAIEnemy = function() {
   const enemy = new THREE.Mesh(geometry, material);
 
   enemy.name = "AOS_AI_Enemy_" + (aosEnemies.length + 1);
+ enemy.userData.health = 100;
   enemy.position.set(
     Math.random() * 10 - 5,
     1,
