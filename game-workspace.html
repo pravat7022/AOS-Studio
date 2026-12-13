@@ -1315,7 +1315,8 @@ window.damageAIEnemy = function(enemy, damage = 25) {
     0,
     (enemy.userData.health ?? 100) - damage
   );
-
+const enemyHealth = enemy.userData.health;
+message.textContent = "Enemy Health: " + enemyHealth + " / 100";
   if (enemy.userData.health <= 0) {
     scene.remove(enemy);
 
