@@ -1519,6 +1519,29 @@ window.createRaceTrack = function() {
 
   message.textContent = "Race track created successfully!";
 };
+ // AOS Race Timer & Lap System
+let aosRaceLaps = 0;
+let aosRaceStartTime = 0;
+let aosRaceTimerRunning = false;
+
+window.startRace = function() {
+  if (!aosVehicle || !aosRaceTrack) {
+    message.textContent = "Create the race car and track first.";
+    return;
+  }
+
+  aosRaceLaps = 0;
+  aosCurrentCheckpoint = 0;
+  aosRaceStartTime = performance.now();
+  aosRaceTimerRunning = true;
+
+  message.textContent = "Race started!";
+};
+
+window.stopRace = function() {
+  aosRaceTimerRunning = false;
+  message.textContent = "Race stopped. Laps: " + aosRaceLaps;
+};
  // AOS Race Checkpoint System
 let aosRaceCheckpoints = [];
 let aosCurrentCheckpoint = 0;
