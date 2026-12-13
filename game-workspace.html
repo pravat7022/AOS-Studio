@@ -1409,6 +1409,21 @@ window.createRaceVehicle = function() {
 
   message.textContent = "Race vehicle created.";
 };
+ // AOS Vehicle Driving Controls
+let aosVehicleKeys = {};
+
+window.addEventListener("keydown", function(event) {
+  aosVehicleKeys[event.key.toLowerCase()] = true;
+});
+
+window.addEventListener("keyup", function(event) {
+  aosVehicleKeys[event.key.toLowerCase()] = false;
+});
+
+window.exitRaceVehicle = function() {
+  aosVehicleSpeed = 0;
+  message.textContent = "Exited race vehicle.";
+};
 let aosPlayerSpeed = 5;
 let aosPlayerKeys = {};
 
