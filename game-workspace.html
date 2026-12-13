@@ -1175,6 +1175,32 @@ let aosPlayerObject = null;
 let aosEnemies = [];
  // AOS Player Health System
 let aosPlayerHealth = 100;
+ // AOS Player Score System
+let aosPlayerScore = 0;
+
+window.addPlayerScore = function(points) {
+  aosPlayerScore += Math.max(0, Number(points) || 0);
+
+  const scoreDisplay = document.getElementById("aosScoreText");
+
+  if (scoreDisplay) {
+    scoreDisplay.textContent = "Score: " + aosPlayerScore;
+  }
+
+  message.textContent = "Score updated: " + aosPlayerScore;
+};
+
+window.resetPlayerScore = function() {
+  aosPlayerScore = 0;
+
+  const scoreDisplay = document.getElementById("aosScoreText");
+
+  if (scoreDisplay) {
+    scoreDisplay.textContent = "Score: 0";
+  }
+
+  message.textContent = "Player score reset.";
+};
 let aosMaxPlayerHealth = 100;
 let aosLastDamageTime = 0;
 let aosDamageCooldown = 1000;
