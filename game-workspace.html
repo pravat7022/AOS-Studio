@@ -2768,6 +2768,25 @@ if (aosVehicle) {
 
   aosVehicle.translateZ(-aosVehicleSpeed / 60);
 }
+   // AOS Race Checkpoint Detection
+if (aosVehicle && aosRaceCheckpoints.length > 0) {
+  const checkpoint = aosRaceCheckpoints[aosCurrentCheckpoint];
+
+  if (
+    checkpoint &&
+    aosVehicle.position.distanceTo(checkpoint.position) < 3
+  ) {
+    aosCurrentCheckpoint++;
+
+    if (aosCurrentCheckpoint >= aosRaceCheckpoints.length) {
+      aosCurrentCheckpoint = 0;
+      message.textContent = "Race lap completed!";
+    } else {
+      message.textContent =
+        "Checkpoint " + aosCurrentCheckpoint + " reached!";
+    }
+  }
+ }
 // AOS Keyboard + Mobile Player Movement
 if (aosPlayerObject) {
   const moveStep = aosPlayerSpeed / 60;
