@@ -303,7 +303,42 @@ button:active{opacity:.8}
  </div>
  <div class="engine-card">
   <h3>Race Vehicle Controls</h3>
+<div class="engine-card">
+  <h3>Mobile Driving Controls</h3>
 
+  <div style="display:grid; grid-template-columns:repeat(3,65px); gap:8px; justify-content:center;">
+    <span></span>
+    <button
+      ontouchstart="aosVehicleKeys['w']=true"
+      ontouchend="aosVehicleKeys['w']=false"
+      onmousedown="aosVehicleKeys['w']=true"
+      onmouseup="aosVehicleKeys['w']=false"
+      onmouseleave="aosVehicleKeys['w']=false">↑</button>
+
+    <span></span>
+
+    <button
+      ontouchstart="aosVehicleKeys['a']=true"
+      ontouchend="aosVehicleKeys['a']=false"
+      onmousedown="aosVehicleKeys['a']=true"
+      onmouseup="aosVehicleKeys['a']=false"
+      onmouseleave="aosVehicleKeys['a']=false">←</button>
+
+    <button
+      ontouchstart="aosVehicleKeys['s']=true"
+      ontouchend="aosVehicleKeys['s']=false"
+      onmousedown="aosVehicleKeys['s']=true"
+      onmouseup="aosVehicleKeys['s']=false"
+      onmouseleave="aosVehicleKeys['s']=false">↓</button>
+
+    <button
+      ontouchstart="aosVehicleKeys['d']=true"
+      ontouchend="aosVehicleKeys['d']=false"
+      onmousedown="aosVehicleKeys['d']=true"
+      onmouseup="aosVehicleKeys['d']=false"
+      onmouseleave="aosVehicleKeys['d']=false">→</button>
+  </div>
+</div>
   <button class="action" onclick="createRaceVehicle()">
     Create Race Car
   </button>
