@@ -1477,7 +1477,8 @@ window.createRaceVehicle = function() {
   });
 
   vehicle.name = "AOS_Race_Vehicle";
-  vehicle.position.set(0, 0, 5);
+  vehicle.position.set(16, 0, 0);
+vehicle.rotation.y = -Math.PI / 2;
   scene.add(vehicle);
 
   aosVehicle = vehicle;
