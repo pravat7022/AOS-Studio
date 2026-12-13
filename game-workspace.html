@@ -2809,8 +2809,15 @@ if (aosVehicle && aosRaceCheckpoints.length > 0) {
     aosCurrentCheckpoint++;
 
     if (aosCurrentCheckpoint >= aosRaceCheckpoints.length) {
-      aosCurrentCheckpoint = 0;
-      message.textContent = "Race lap completed!";
+  aosCurrentCheckpoint = 0;
+  aosRaceLaps++;
+
+  message.textContent = "Lap " + aosRaceLaps + " completed!";
+
+  if (aosRaceLaps >= 3) {
+    aosRaceTimerRunning = false;
+    message.textContent = "🏆 Race completed! Total laps: " + aosRaceLaps;
+  }
     } else {
       message.textContent =
         "Checkpoint " + aosCurrentCheckpoint + " reached!";
