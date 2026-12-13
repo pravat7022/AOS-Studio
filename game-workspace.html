@@ -2829,6 +2829,21 @@ if (aosVehicle && aosRaceCheckpoints.length > 0) {
     }
   }
  }
+   // AOS Live Race Timer Display
+if (aosRaceTimerRunning) {
+  const elapsed = (performance.now() - aosRaceStartTime) / 1000;
+
+  const timeText = document.getElementById("aosRaceTimeText");
+  const lapText = document.getElementById("aosRaceLapText");
+
+  if (timeText) {
+    timeText.textContent = "Time: " + elapsed.toFixed(1) + " seconds";
+  }
+
+  if (lapText) {
+    lapText.textContent = "Laps: " + aosRaceLaps + " / 3";
+  }
+}
 // AOS Keyboard + Mobile Player Movement
 if (aosPlayerObject) {
   const moveStep = aosPlayerSpeed / 60;
