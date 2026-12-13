@@ -1570,7 +1570,10 @@ let aosRaceStartTime = 0;
 let aosRaceTimerRunning = false;
 
 window.startRace = function() {
-  if (!aosVehicle || !aosRaceTrack) {
+  if (!aosVehicle || !aosRaceTrack || aosRaceCheckpoints.length === 0) {
+  message.textContent = "Create the race car, track and checkpoints first.";
+  return;
+  }
     message.textContent = "Create the race car and track first.";
     return;
   }
