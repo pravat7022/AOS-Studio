@@ -1556,7 +1556,7 @@ window.showRaceResults = function() {
       ? (performance.now() - aosRaceStartTime) / 1000
       : 0;
 
-  if (aosRaceLaps >= 3 && aosFinishedRaceTime !== null) {
+  if (aosFinishedRaceTime !== null) {
     if (aosBestRaceTime === null || elapsed < aosBestRaceTime) {
       aosBestRaceTime = elapsed;
     }
