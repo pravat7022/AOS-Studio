@@ -1574,7 +1574,7 @@ let aosRaceStartTime = 0;
 let aosRaceTimerRunning = false;
 
 window.startRace = function() {
-  if (!aosVehicle || !aosRaceTrack || aosRaceCheckpoints.length === 0) {
+  if (!aosVehicle || !aosRaceTrack || aosRaceCheckpoints.length === 0)  {
   message.textContent = "Create the race car, track and checkpoints first.";
   return;
   }
@@ -1592,8 +1592,20 @@ window.startRace = function() {
 };
 
 window.stopRace = function() {
+  if (aosRaceTimerRunning) {
+    aosFinishedRaceTime =
+      (performance.now() - aosRaceStartTime) / 1000;
+  }
+
   aosRaceTimerRunning = false;
-  message.textContent = "Race stopped. Laps: " + aosRaceLaps;
+
+  message.textContent =
+    "Race stopped. Laps: " + aosRaceLaps +
+    "/3 | Time: " +
+    (aosFinishedRaceTime === null
+      ? "0.0"
+      : aosFinishedRaceTime.toFixed(1)) +
+    " seconds";
 };
  // AOS Race Checkpoint System
 let aosRaceCheckpoints = [];
