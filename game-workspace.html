@@ -1553,7 +1553,8 @@ window.showRaceResults = function() {
   const elapsed = aosRaceStartTime
     ? (performance.now() - aosRaceStartTime) / 1000
     : 0;
-
+aosFinishedRaceTime =
+  (performance.now() - aosRaceStartTime) / 1000;
   if (aosRaceLaps >= 3) {
     if (aosBestRaceTime === null || elapsed < aosBestRaceTime) {
       aosBestRaceTime = elapsed;
