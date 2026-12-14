@@ -2915,6 +2915,20 @@ if (Math.abs(aosVehicleSpeed) > 0.2) {
 
   aosVehicle.translateZ(-aosVehicleSpeed / 60);
 }
+   // AOS AI Racer Movement
+if (aosRaceTimerRunning && aosRaceTrack) {
+  aosRacers.forEach(racer => {
+    racer.angle += racer.speed / 16;
+
+    racer.object.position.set(
+      Math.cos(racer.angle) * 16,
+      0,
+      Math.sin(racer.angle) * 16
+    );
+
+    racer.object.rotation.y = -racer.angle - Math.PI / 2;
+  });
+}
    // AOS Race Checkpoint Detection
 if (
   aosRaceTimerRunning &&
