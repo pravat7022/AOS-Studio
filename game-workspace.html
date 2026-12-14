@@ -2895,6 +2895,18 @@ if (progressBar) {
     ((aosRaceLaps + checkpointProgress) / 3) * 100;
 
   progressBar.style.width = Math.min(100, totalProgress) + "%";
+}
+   const progressBar = document.getElementById("aosRaceProgressBar");
+
+if (progressBar) {
+  const checkpointProgress = aosRaceCheckpoints.length
+    ? aosCurrentCheckpoint / aosRaceCheckpoints.length
+    : 0;
+
+  const totalProgress =
+    ((aosRaceLaps + checkpointProgress) / 3) * 100;
+
+  progressBar.style.width = Math.min(100, totalProgress) + "%";
  }
   }
 }
