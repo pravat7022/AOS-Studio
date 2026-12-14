@@ -1543,6 +1543,14 @@ window.createAIRacers = function() {
 
   message.textContent = "3 AI racing opponents created.";
 };
+ window.removeAIRacers = function() {
+  aosRacers.forEach(racer => {
+    scene.remove(racer.object);
+  });
+
+  aosRacers = [];
+  message.textContent = "All AI racers removed.";
+};
  // AOS Race Track System
 let aosRaceTrack = null;
 
