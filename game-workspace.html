@@ -1489,6 +1489,56 @@ vehicle.rotation.y = -Math.PI / 2;
   registerSceneObject(vehicle, vehicle.name);
 
   message.textContent = "Race vehicle created.";
+};// AOS AI Racing Opponents Creator
+window.createAIRacers = function() {
+  if (aosRacers.length > 0) {
+    message.textContent = "AI racers already exist.";
+    return;
+  }
+
+  const colors = [0xff3030, 0xffcc00, 0x22cc88];
+
+  for (let i = 0; i < 3; i++) {
+    const racer = new THREE.Group();
+
+    const body = new THREE.Mesh(
+      new THREE.BoxGeometry(1.8, 0.6, 3.5),
+      new THREE.MeshStandardMaterial({
+        color: colors[i],
+        metalness: 0.4,
+        roughness: 0.35
+      })
+    );
+
+    body.position.y = 0.7;
+    racer.add(body);
+
+    const cabin = new THREE.Mesh(
+      new THREE.BoxGeometry(1.3, 0.6, 1.5),
+      new THREE.MeshStandardMaterial({ color: 0x222222 })
+    );
+
+    cabin.position.set(0, 1.25, -0.2);
+    racer.add(cabin);
+
+    const angle = (i + 1) * (Math.PI / 8);
+
+    racer.position.set(
+      Math.cos(angle) * 16,
+      0,
+      Math.sin(angle) * 16
+    );
+
+    racer.name = "AOS_AI_Racer_" + (i + 1);
+    scene.add(racer);
+    aosRacers.push({
+      object: racer,
+      angle: angle,
+      speed: aosRacerSpeed * (0.8 + i * 0.15)
+    });
+  }
+
+  message.textContent = "3 AI racing opponents created.";
 };
  // AOS Race Track System
 let aosRaceTrack = null;
