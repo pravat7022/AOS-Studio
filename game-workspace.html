@@ -1497,7 +1497,8 @@ vehicle.rotation.y = -Math.PI / 2;
   registerSceneObject(vehicle, vehicle.name);
 
   message.textContent = "Race vehicle created.";
-};// AOS AI Racing Opponents Creator
+};
+ // AOS AI Racing Opponents Creator
 window.createAIRacers = function() {
   if (aosRacers.length > 0) {
     message.textContent = "AI racers already exist.";
@@ -1540,10 +1541,12 @@ window.createAIRacers = function() {
     racer.name = "AOS_AI_Racer_" + (i + 1);
     scene.add(racer);
     aosRacers.push({
-      object: racer,
-      angle: angle,
-      speed: aosRacerSpeed * (0.8 + i * 0.15)
-    });
+  object: racer,
+  angle: angle,
+  speed: aosRacerSpeed * (0.8 + i * 0.15),
+  laps: 0,
+  lastAngle: angle
+});
   }
 
   message.textContent = "3 AI racing opponents created.";
