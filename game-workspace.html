@@ -1550,12 +1550,13 @@ let aosBestRaceTime = null;
  let aosFinishedRaceTime = null;
 let aosFinishedRaceTime = null;
 window.showRaceResults = function() {
-  const elapsed = aosRaceStartTime
-    ? (performance.now() - aosRaceStartTime) / 1000
-    : 0;
-aosFinishedRaceTime =
-  (performance.now() - aosRaceStartTime) / 1000;
-  if (aosRaceLaps >= 3) {
+  const elapsed = aosFinishedRaceTime !== null
+    ? aosFinishedRaceTime
+    : aosRaceStartTime
+      ? (performance.now() - aosRaceStartTime) / 1000
+      : 0;
+
+  if (aosRaceLaps >= 3 && aosFinishedRaceTime !== null) {
     if (aosBestRaceTime === null || elapsed < aosBestRaceTime) {
       aosBestRaceTime = elapsed;
     }
