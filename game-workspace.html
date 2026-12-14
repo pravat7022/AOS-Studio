@@ -2846,7 +2846,11 @@ if (Math.abs(aosVehicleSpeed) > 0.2) {
   aosVehicle.translateZ(-aosVehicleSpeed / 60);
 }
    // AOS Race Checkpoint Detection
-if (aosRaceTimerRunning && aosVehicle && aosRaceCheckpoints.length > 0) {
+if (
+  aosRaceTimerRunning &&
+  aosVehicle &&
+  aosRaceCheckpoints.length > 0
+) {
   const checkpoint = aosRaceCheckpoints[aosCurrentCheckpoint];
 
   if (
