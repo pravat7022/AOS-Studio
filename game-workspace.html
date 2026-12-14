@@ -1642,16 +1642,18 @@ let aosRaceStartTime = 0;
 let aosRaceTimerRunning = false;
 
 window.startRace = function() {
-  if (!aosVehicle || !aosRaceTrack || aosRaceCheckpoints.length === 0)  {
-  message.textContent = "Create the race car, track and checkpoints first.";
-  return;
-  }
-    message.textContent = "Create the race car and track first.";
+  if (!aosVehicle || !aosRaceTrack || aosRaceCheckpoints.length === 0) {
+    message.textContent =
+      "Create the race car, track and checkpoints first.";
     return;
   }
 
+  if (aosRacers.length === 0) {
+    window.createAIRacers();
+  }
+
   aosRaceLaps = 0;
- aosFinishedRaceTime = null;
+  aosFinishedRaceTime = null;
   aosCurrentCheckpoint = 0;
   aosRaceStartTime = performance.now();
   aosRaceTimerRunning = true;
