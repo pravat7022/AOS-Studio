@@ -2980,7 +2980,10 @@ if (Math.abs(aosVehicleSpeed) > 0.2) {
    // AOS AI Racer Movement
 if (aosRaceTimerRunning && aosRaceTrack) {
   aosRacers.forEach(racer => {
-    racer.angle += racer.speed / 16;
+    const speedVariation =
+  0.95 + Math.sin(performance.now() * 0.001 + racer.angle) * 0.05;
+
+racer.angle += (racer.speed * speedVariation) / 16;
 
     const laneRadius = 15.2 + aosRacers.indexOf(racer) * 0.7;
 
