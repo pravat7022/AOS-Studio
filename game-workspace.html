@@ -2984,6 +2984,25 @@ if (aosRaceTimerRunning) {
     racer.lastAngle = currentAngle;
   });
  }
+   // AOS AI Racer Standings
+const racerStatus = document.getElementById("aosAIRacerStatus");
+
+if (racerStatus) {
+  if (aosRacers.length === 0) {
+    racerStatus.textContent = "AI Racers: Waiting";
+  } else {
+    racerStatus.textContent =
+      "AI Racers: " +
+      aosRacers.map(racer =>
+        racer.object.name +
+        " - Lap " + racer.laps + "/" + aosRacerTargetLaps
+      ).join(" | ");
+  }
+
+  if (aosRacerWinner) {
+    racerStatus.textContent += " | Winner: " + aosRacerWinner;
+  }
+}
    // AOS Race Checkpoint Detection
 if (
   aosRaceTimerRunning &&
