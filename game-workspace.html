@@ -1635,7 +1635,8 @@ window.showRaceResults = function() {
       aosBestRaceTime = elapsed;
     }
   }
-
+const playerResult =
+  "Player - " + aosRaceLaps + "/3 laps";
   const aiResults = aosRacers.length
   ? [...aosRacers]
       .sort((a, b) => b.laps - a.laps)
