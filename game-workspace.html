@@ -2993,7 +2993,9 @@ racer.object.position.set(
   Math.sin(racer.angle) * laneRadius
 );
 
-    racer.object.rotation.y = -racer.angle - Math.PI / 2;
+    racer.object.rotation.y =
+  -racer.angle - Math.PI / 2 +
+  Math.sin(racer.angle * 2) * 0.025;
   });
 }
    // AOS AI Racer Lap Detection
