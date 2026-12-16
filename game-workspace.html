@@ -1683,7 +1683,9 @@ window.stopRace = function() {
   }
 
   aosRaceTimerRunning = false;
-
+if (aosRacerWinner) {
+  message.textContent += " | AI Winner: " + aosRacerWinner;
+}
   message.textContent =
     "Race stopped. Laps: " + aosRaceLaps +
     "/3 | Time: " +
