@@ -2982,11 +2982,13 @@ if (aosRaceTimerRunning && aosRaceTrack) {
   aosRacers.forEach(racer => {
     racer.angle += racer.speed / 16;
 
-    racer.object.position.set(
-      Math.cos(racer.angle) * 16,
-      0,
-      Math.sin(racer.angle) * 16
-    );
+    const laneRadius = 15.2 + aosRacers.indexOf(racer) * 0.7;
+
+racer.object.position.set(
+  Math.cos(racer.angle) * laneRadius,
+  0,
+  Math.sin(racer.angle) * laneRadius
+);
 
     racer.object.rotation.y = -racer.angle - Math.PI / 2;
   });
