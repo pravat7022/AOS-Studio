@@ -3001,6 +3001,7 @@ racer.object.position.set(
    // AOS AI Racer Lap Detection
 if (aosRaceTimerRunning) {
   aosRacers.forEach(racer => {
+   if (racer.laps >= aosRacerTargetLaps) return;
     const currentAngle = Math.atan2(
       racer.object.position.z,
       racer.object.position.x
