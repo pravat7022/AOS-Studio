@@ -2950,6 +2950,30 @@ if (aosRaceTimerRunning && aosRaceTrack) {
     racer.object.rotation.y = -racer.angle - Math.PI / 2;
   });
 }
+   // AOS AI Racer Lap Detection
+if (aosRaceTimerRunning) {
+  aosRacers.forEach(racer => {
+    const currentAngle = Math.atan2(
+      racer.object.position.z,
+      racer.object.position.x
+    );
+
+    if (racer.lastAngle > 2.5 && currentAngle < -2.5) {
+      racer.laps++;
+
+      if (
+        racer.laps >= aosRacerTargetLaps &&
+        !aosRacerWinner
+      ) {
+        aosRacerWinner = racer.object.name;
+        message.textContent =
+          "AI Racer finished: " + aosRacerWinner;
+      }
+    }
+
+    racer.lastAngle = currentAngle;
+  });
+ }
    // AOS Race Checkpoint Detection
 if (
   aosRaceTimerRunning &&
