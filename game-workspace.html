@@ -1579,6 +1579,27 @@ window.createAIRacers = function() {
   aosRacers = [];
   message.textContent = "All AI racers removed.";
 };
+ window.setAIRacerDifficulty = function(level) {
+  aosRacerDifficulty = level;
+
+  const multiplier =
+    level === "easy" ? 0.6 :
+    level === "hard" ? 1.4 : 1.0;
+
+  aosRacers.forEach((racer, index) => {
+    racer.speed =
+      aosRacerSpeed * multiplier * (0.8 + index * 0.15);
+  });
+
+  const status = document.getElementById("aosDifficultyStatus");
+
+  if (status) {
+    status.textContent = "Difficulty: " +
+      level.charAt(0).toUpperCase() + level.slice(1);
+  }
+
+  message.textContent = "AI Difficulty set to " + level;
+};
  // AOS Race Track System
 let aosRaceTrack = null;
 
