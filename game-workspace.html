@@ -1663,16 +1663,17 @@ window.stopRace = function() {
   }
 
   aosRaceTimerRunning = false;
-if (aosRacerWinner) {
-  message.textContent += " | AI Winner: " + aosRacerWinner;
-}
+
   message.textContent =
     "Race stopped. Laps: " + aosRaceLaps +
     "/3 | Time: " +
     (aosFinishedRaceTime === null
       ? "0.0"
       : aosFinishedRaceTime.toFixed(1)) +
-    " seconds";
+    " seconds" +
+    (aosRacerWinner
+      ? " | AI Winner: " + aosRacerWinner
+      : "");
 };
  // AOS AI Racer Stop Status
 if (aosRacerWinner) {
