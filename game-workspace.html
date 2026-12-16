@@ -1545,7 +1545,10 @@ window.createAIRacers = function() {
     aosRacers.push({
   object: racer,
   angle: angle,
-  speed: aosRacerSpeed * (0.8 + i * 0.15),
+  speed: aosRacerSpeed *
+  (aosRacerDifficulty === "easy" ? 0.6 :
+   aosRacerDifficulty === "hard" ? 1.4 : 1.0) *
+  (0.8 + i * 0.15),
   laps: 0,
   lastAngle: angle
 });
