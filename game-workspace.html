@@ -1658,6 +1658,15 @@ window.startRace = function() {
   }
 
   aosRaceLaps = 0;
+ aosRacerWinner = null;
+
+aosRacers.forEach(racer => {
+  racer.laps = 0;
+  racer.lastAngle = Math.atan2(
+    racer.object.position.z,
+    racer.object.position.x
+  );
+});
   aosFinishedRaceTime = null;
   aosCurrentCheckpoint = 0;
   aosRaceStartTime = performance.now();
