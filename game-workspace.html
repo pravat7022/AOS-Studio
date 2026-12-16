@@ -1637,12 +1637,14 @@ window.showRaceResults = function() {
   }
 
   const aiResults = aosRacers.length
-    ? aosRacers.map(racer =>
-        racer.object.name + ": " +
+  ? [...aosRacers]
+      .sort((a, b) => b.laps - a.laps)
+      .map((racer, index) =>
+        (index + 1) + ". " +
+        racer.object.name + " - " +
         racer.laps + "/" + aosRacerTargetLaps + " laps"
       ).join(" | ")
-    : "No AI racers";
-
+  : "No AI racers";
   message.textContent =
     "Race Results: " + aosRaceLaps +
     "/3 laps | Time: " + elapsed.toFixed(1) +
