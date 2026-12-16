@@ -1692,6 +1692,10 @@ window.stopRace = function() {
       : aosFinishedRaceTime.toFixed(1)) +
     " seconds";
 };
+ // AOS AI Racer Stop Status
+if (aosRacerWinner) {
+  message.textContent += " | AI Winner: " + aosRacerWinner;
+ }
  // AOS Race Checkpoint System
 let aosRaceCheckpoints = [];
 let aosCurrentCheckpoint = 0;
