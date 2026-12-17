@@ -3095,6 +3095,10 @@ if (
   message.textContent = "Lap " + aosRaceLaps + " completed!";
 
   if (aosRaceLaps >= 3) {
+   aosFinishedRaceTime =
+  (performance.now() - aosRaceStartTime) / 1000;
+
+aosPlayerFinished = true;
     aosRaceTimerRunning = false;
     message.textContent = "🏆 Race completed! Total laps: " + aosRaceLaps;
   }
