@@ -1729,8 +1729,10 @@ const playerResult =
     " | Leaderboard: " + playerResult +
 " | AI: " + aiResults +
     (aosRacerWinner
-      ? " | AI Winner: " + aosRacerWinner
-      : "");
+  ? " | AI Winner: " + aosRacerWinner
+  : aosPlayerFinished
+    ? " | Player Winner!"
+    : " | No Winner Yet");
 };
 
 window.stopRace = function() {
