@@ -3092,38 +3092,37 @@ if (aosRaceTimerRunning) {
     racer.lastAngle = currentAngle;
   });
  }
-   // AOS AI Racer Progress Display
-const racerStatus = document.getElementById("aosRacerStatus");
+   
+// AOS AI Racer Progress Display
+const aiProgressStatus = document.getElementById("aosRacerStatus");
 
-if (racerStatus) {
-  racerStatus.textContent = aosRacers.length
+if (aiProgressStatus) {
+  aiProgressStatus.textContent = aosRacers.length
     ? aosRacers.map(racer =>
         racer.object.name + ": " +
         racer.laps + "/" +
         aosRacerTargetLaps + " laps"
       ).join(" | ")
     : "No AI racers";
- }
-   // AOS AI Racer Standings
-const racerStatus = document.getElementById("aosAIRacerStatus");
+}
 
-if (racerStatus) {
-  if (aosRacers.length === 0) {
-    racerStatus.textContent = "AI Racers: Waiting";
-  } else {
-    racerStatus.textContent =
-      "AI Racers: " +
-      aosRacers.map(racer =>
-        racer.object.name +
-        " - Lap " + racer.laps + "/" + aosRacerTargetLaps
-      ).join(" | ");
-  }
+// AOS AI Racer Standings
+const aiStandingsStatus = document.getElementById("aosAIRacerStatus");
+
+if (aiStandingsStatus) {
+  aiStandingsStatus.textContent = aosRacers.length
+    ? "AI Racers: " + aosRacers.map(racer =>
+        racer.object.name + " - Lap " +
+        racer.laps + "/" + aosRacerTargetLaps
+      ).join(" | ")
+    : "AI Racers: Waiting";
 
   if (aosRacerWinner) {
-    racerStatus.textContent += " | Winner: " + aosRacerWinner;
+    aiStandingsStatus.textContent += " | Winner: " + aosRacerWinner;
   }
 }
-   // AOS Race Checkpoint Detection
+
+// AOS Race Checkpoint Detection
 if (
   aosRaceTimerRunning &&
   aosVehicle &&
@@ -3138,26 +3137,28 @@ if (
     aosCurrentCheckpoint++;
 
     if (aosCurrentCheckpoint >= aosRaceCheckpoints.length) {
-  aosCurrentCheckpoint = 0;
-  aosRaceLaps++;
+      aosCurrentCheckpoint = 0;
+      aosRaceLaps++;
 
-  message.textContent = "Lap " + aosRaceLaps + " completed!";
+      message.textContent = "Lap " + aosRaceLaps + " completed!";
 
-  if (aosRaceLaps >= 3) {
-   aosFinishedRaceTime =
-  (performance.now() - aosRaceStartTime) / 1000;
+      if (aosRaceLaps >= 3) {
+        aosFinishedRaceTime =
+          (performance.now() - aosRaceStartTime) / 1000;
 
-aosPlayerFinished = true;
-    aosRaceTimerRunning = false;
-    message.textContent = "🏆 Race completed! Total laps: " + aosRaceLaps;
-  }
+        aosPlayerFinished = true;
+        aosRaceTimerRunning = false;
+        message.textContent =
+          "Race completed! Total laps: " + aosRaceLaps;
+      }
     } else {
       message.textContent =
         "Checkpoint " + aosCurrentCheckpoint + " reached!";
     }
   }
- }
-   // AOS Race Timer Display
+}
+
+// AOS Race Timer Display
 if (aosRaceTimerRunning) {
   const elapsed =
     (performance.now() - aosRaceStartTime) / 1000;
@@ -3169,35 +3170,18 @@ if (aosRaceTimerRunning) {
       "Time: " + elapsed.toFixed(1) + " seconds";
   }
 }
-   // AOS Race Progress Display
-const progressBar = document.getElementById("aosRaceProgressBar");
 
-if (progressBar) {
-  const progress = Math.min((aosRaceLaps / 3) * 100, 100);
-  progressBar.style.width = progress + "%";
+// AOS Race Progress Display
+const raceLapText = document.getElementById("aosRaceLapText");
+
+if (raceLapText) {
+  raceLapText.textContent = "Laps: " + aosRaceLaps + " / 3";
 }
 
-const lapText = document.getElementById("aosRaceLapText");
+const raceProgressBar =
+  document.getElementById("aosRaceProgressBar");
 
-if (lapText) {
-  lapText.textContent = "Laps: " + aosRaceLaps + " / 3";
-}
-   // AOS Live Race Timer Display
-if (aosRaceTimerRunning) {
-  const elapsed = (performance.now() - aosRaceStartTime) / 1000;
-
-  const timeText = document.getElementById("aosRaceTimeText");
-  const lapText = document.getElementById("aosRaceLapText");
-
-  if (timeText) {
-    timeText.textContent = "Time: " + elapsed.toFixed(1) + " seconds";
-  }
-
-  if (lapText) {
-    lapText.textContent = "Laps: " + aosRaceLaps + " / 3";
-   const progressBar = document.getElementById("aosRaceProgressBar");
-
-if (progressBar) {
+if (raceProgressBar) {
   const checkpointProgress = aosRaceCheckpoints.length
     ? aosCurrentCheckpoint / aosRaceCheckpoints.length
     : 0;
@@ -3205,22 +3189,10 @@ if (progressBar) {
   const totalProgress =
     ((aosRaceLaps + checkpointProgress) / 3) * 100;
 
-  progressBar.style.width = Math.min(100, totalProgress) + "%";
+  raceProgressBar.style.width =
+    Math.min(100, totalProgress) + "%";
 }
-   const progressBar = document.getElementById("aosRaceProgressBar");
-
-if (progressBar) {
-  const checkpointProgress = aosRaceCheckpoints.length
-    ? aosCurrentCheckpoint / aosRaceCheckpoints.length
-    : 0;
-
-  const totalProgress =
-    ((aosRaceLaps + checkpointProgress) / 3) * 100;
-
-  progressBar.style.width = Math.min(100, totalProgress) + "%";
- }
-  }
-}
+   
 // AOS Keyboard + Mobile Player Movement
 if (aosPlayerObject) {
   const moveStep = aosPlayerSpeed / 60;
