@@ -3157,6 +3157,18 @@ aosPlayerFinished = true;
     }
   }
  }
+   // AOS Race Timer Display
+if (aosRaceTimerRunning) {
+  const elapsed =
+    (performance.now() - aosRaceStartTime) / 1000;
+
+  const timeText = document.getElementById("aosRaceTimeText");
+
+  if (timeText) {
+    timeText.textContent =
+      "Time: " + elapsed.toFixed(1) + " seconds";
+  }
+}
    // AOS Live Race Timer Display
 if (aosRaceTimerRunning) {
   const elapsed = (performance.now() - aosRaceStartTime) / 1000;
