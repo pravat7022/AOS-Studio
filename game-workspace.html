@@ -1723,7 +1723,13 @@ const playerResult =
   (aosPlayerFinished ? " (Finished)" : " (Not Finished)");
   const aiResults = aosRacers.length
   ? [...aosRacers]
-      .sort((a, b) => b.laps - a.laps)
+      .sort((a, b) => {
+  if (b.laps !== a.laps) {
+    return b.laps - a.laps;
+  }
+
+  return a.angle - b.angle;
+})
       .map((racer, index) =>
         (index + 1) + ". " +
         racer.object.name + " - " +
