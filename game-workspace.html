@@ -3069,6 +3069,18 @@ if (aosRaceTimerRunning) {
     racer.lastAngle = currentAngle;
   });
  }
+   // AOS AI Racer Progress Display
+const racerStatus = document.getElementById("aosRacerStatus");
+
+if (racerStatus) {
+  racerStatus.textContent = aosRacers.length
+    ? aosRacers.map(racer =>
+        racer.object.name + ": " +
+        racer.laps + "/" +
+        aosRacerTargetLaps + " laps"
+      ).join(" | ")
+    : "No AI racers";
+ }
    // AOS AI Racer Standings
 const racerStatus = document.getElementById("aosAIRacerStatus");
 
