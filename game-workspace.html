@@ -1601,6 +1601,37 @@ window.createAIRacers = function() {
 
   message.textContent = "AI Difficulty set to " + level;
 };
+ 
+window.startRace = function() {
+  if (!aosVehicle || !aosRaceTrack || aosRaceCheckpoints.length === 0) {
+    message.textContent =
+      "Create the race car, track and checkpoints first.";
+    return;
+  }
+
+  if (aosRacers.length === 0) {
+    window.createAIRacers();
+  }
+
+  aosRaceLaps = 0;
+  aosRacerWinner = null;
+
+  aosRacers.forEach(racer => {
+    racer.laps = 0;
+    racer.lastAngle = Math.atan2(
+      racer.object.position.z,
+      racer.object.position.x
+    );
+  });
+
+  aosFinishedRaceTime = null;
+  aosCurrentCheckpoint = 0;
+  aosRaceStartTime = performance.now();
+  aosRaceTimerRunning = true;
+
+  message.textContent = "Race started!";
+};
+ 
  // AOS Race Track System
 let aosRaceTrack = null;
 
