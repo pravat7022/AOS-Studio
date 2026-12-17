@@ -3169,6 +3169,19 @@ if (aosRaceTimerRunning) {
       "Time: " + elapsed.toFixed(1) + " seconds";
   }
 }
+   // AOS Race Progress Display
+const progressBar = document.getElementById("aosRaceProgressBar");
+
+if (progressBar) {
+  const progress = Math.min((aosRaceLaps / 3) * 100, 100);
+  progressBar.style.width = progress + "%";
+}
+
+const lapText = document.getElementById("aosRaceLapText");
+
+if (lapText) {
+  lapText.textContent = "Laps: " + aosRaceLaps + " / 3";
+}
    // AOS Live Race Timer Display
 if (aosRaceTimerRunning) {
   const elapsed = (performance.now() - aosRaceStartTime) / 1000;
