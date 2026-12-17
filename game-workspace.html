@@ -1614,8 +1614,7 @@ window.startRace = function() {
 aosCurrentCheckpoint = 0;
 aosPlayerFinished = false;
 aosRacerWinner = null;
- aosPlayerFinished = false;
-  aosRacerWinner = null;
+ 
 
   aosRacers.forEach(racer => {
     racer.laps = 0;
@@ -1632,8 +1631,7 @@ racer.object.position.set(
     );
   });
 
-  aosFinishedRaceTime = null;
-  aosCurrentCheckpoint = 0;
+  
   aosRaceStartTime = performance.now();
   aosRaceTimerRunning = true;
 
