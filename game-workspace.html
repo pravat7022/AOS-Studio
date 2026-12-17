@@ -1708,7 +1708,8 @@ window.showRaceResults = function() {
     }
   }
 const playerResult =
-  "Player - " + aosRaceLaps + "/3 laps";
+  "Player - " + aosRaceLaps + "/3 laps" +
+  (aosPlayerFinished ? " (Finished)" : " (Not Finished)");
   const aiResults = aosRacers.length
   ? [...aosRacers]
       .sort((a, b) => b.laps - a.laps)
