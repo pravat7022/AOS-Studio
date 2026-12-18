@@ -3018,281 +3018,295 @@ resizeObserver.observe(viewport);
   requestAnimationFrame(animate);
 
   controls.update();
-   // AOS Vehicle Movement
-if (aosVehicle) {
-  if (aosVehicleKeys["w"] || aosVehicleKeys["arrowup"]) {
-    aosVehicleSpeed = Math.min(
-      aosVehicleSpeed + aosVehicleAcceleration,
-      aosVehicleMaxSpeed
-    );
-  } else if (aosVehicleKeys["s"] || aosVehicleKeys["arrowdown"]) {
-    aosVehicleSpeed = Math.max(aosVehicleSpeed - 0.3, -5);
-  } else {
-    aosVehicleSpeed *= 0.98;
-  }
 
-  // Speed-based vehicle steering
-if (Math.abs(aosVehicleSpeed) > 0.2) {
-  const steering = 0.035 * Math.sign(aosVehicleSpeed);
-
-  if (aosVehicleKeys["a"] || aosVehicleKeys["arrowleft"]) {
-    aosVehicle.rotation.y += steering;
-  }
-
-  if (aosVehicleKeys["d"] || aosVehicleKeys["arrowright"]) {
-    aosVehicle.rotation.y -= steering;
-  }
-}
-
-  aosVehicle.translateZ(-aosVehicleSpeed / 60);
-}
-   // AOS AI Racer Movement
-if (aosRaceTimerRunning && aosRaceTrack) {
-  aosRacers.forEach(racer => {
-    const speedVariation =
-  0.95 + Math.sin(performance.now() * 0.001 + racer.angle) * 0.05;
-
-racer.angle += (racer.speed * speedVariation) / 16;
-
-    const laneRadius = 15.2 + aosRacers.indexOf(racer) * 0.7;
-
-racer.object.position.set(
-  Math.cos(racer.angle) * laneRadius,
-  0,
-  Math.sin(racer.angle) * laneRadius
-);
-
-    racer.object.rotation.y =
-  -racer.angle - Math.PI / 2 +
-  Math.sin(racer.angle * 2) * 0.025;
-  });
-}
-   // AOS AI Racer Lap Detection
-if (aosRaceTimerRunning) {
-  aosRacers.forEach(racer => {
-   if (racer.laps >= aosRacerTargetLaps) return;
-    const currentAngle = Math.atan2(
-      racer.object.position.z,
-      racer.object.position.x
-    );
-
-    if (racer.lastAngle > 2.5 && currentAngle < -2.5) {
-      racer.laps++;
-
-      if (
-        racer.laps >= aosRacerTargetLaps &&
-        !aosRacerWinner
-      ) {
-        aosRacerWinner = racer.object.name;
-        message.textContent =
-          "AI Racer finished: " + aosRacerWinner;
-      }
-    }
-
-    racer.lastAngle = currentAngle;
-  });
- }
-   
-// AOS AI Racer Progress Display
-const aiProgressStatus = document.getElementById("aosRacerStatus");
-
-if (aiProgressStatus) {
-  aiProgressStatus.textContent = aosRacers.length
-    ? aosRacers.map(racer =>
-        racer.object.name + ": " +
-        racer.laps + "/" +
-        aosRacerTargetLaps + " laps"
-      ).join(" | ")
-    : "No AI racers";
-}
-
-// AOS AI Racer Standings
-const aiStandingsStatus = document.getElementById("aosAIRacerStatus");
-
-if (aiStandingsStatus) {
-  aiStandingsStatus.textContent = aosRacers.length
-    ? "AI Racers: " + aosRacers.map(racer =>
-        racer.object.name + " - Lap " +
-        racer.laps + "/" + aosRacerTargetLaps
-      ).join(" | ")
-    : "AI Racers: Waiting";
-
-  if (aosRacerWinner) {
-    aiStandingsStatus.textContent += " | Winner: " + aosRacerWinner;
-  }
-}
-
-// AOS Race Checkpoint Detection
-if (
-  aosRaceTimerRunning &&
-  aosVehicle &&
-  aosRaceCheckpoints.length > 0
-) {
-  const checkpoint = aosRaceCheckpoints[aosCurrentCheckpoint];
-
-  if (
-    checkpoint &&
-    aosVehicle.position.distanceTo(checkpoint.position) < 3
-  ) {
-    aosCurrentCheckpoint++;
-
-    if (aosCurrentCheckpoint >= aosRaceCheckpoints.length) {
-      aosCurrentCheckpoint = 0;
-      aosRaceLaps++;
-
-      message.textContent = "Lap " + aosRaceLaps + " completed!";
-
-      if (aosRaceLaps >= 3) {
-        aosFinishedRaceTime =
-          (performance.now() - aosRaceStartTime) / 1000;
-
-        aosPlayerFinished = true;
-        aosRaceTimerRunning = false;
-        message.textContent =
-          "Race completed! Total laps: " + aosRaceLaps;
-      }
+  // AOS Vehicle Movement
+  if (aosVehicle) {
+    if (aosVehicleKeys["w"] || aosVehicleKeys["arrowup"]) {
+      aosVehicleSpeed = Math.min(
+        aosVehicleSpeed + aosVehicleAcceleration,
+        aosVehicleMaxSpeed
+      );
+    } else if (aosVehicleKeys["s"] || aosVehicleKeys["arrowdown"]) {
+      aosVehicleSpeed = Math.max(aosVehicleSpeed - 0.3, -5);
     } else {
-      message.textContent =
-        "Checkpoint " + aosCurrentCheckpoint + " reached!";
+      aosVehicleSpeed *= 0.98;
     }
-  }
-}
 
-// AOS Race Timer Display
-if (aosRaceTimerRunning) {
-  const elapsed =
-    (performance.now() - aosRaceStartTime) / 1000;
+    // Speed-based vehicle steering
+    if (Math.abs(aosVehicleSpeed) > 0.2) {
+      const steering = 0.035 * Math.sign(aosVehicleSpeed);
 
-  const timeText = document.getElementById("aosRaceTimeText");
+      if (aosVehicleKeys["a"] || aosVehicleKeys["arrowleft"]) {
+        aosVehicle.rotation.y += steering;
+      }
 
-  if (timeText) {
-    timeText.textContent =
-      "Time: " + elapsed.toFixed(1) + " seconds";
-  }
-}
+      if (aosVehicleKeys["d"] || aosVehicleKeys["arrowright"]) {
+        aosVehicle.rotation.y -= steering;
+      }
+    }
 
-// AOS Race Progress Display
-const raceLapText = document.getElementById("aosRaceLapText");
-
-if (raceLapText) {
-  raceLapText.textContent = "Laps: " + aosRaceLaps + " / 3";
-}
-
-const raceProgressBar =
-  document.getElementById("aosRaceProgressBar");
-
-if (raceProgressBar) {
-  const checkpointProgress = aosRaceCheckpoints.length
-    ? aosCurrentCheckpoint / aosRaceCheckpoints.length
-    : 0;
-
-  const totalProgress =
-    ((aosRaceLaps + checkpointProgress) / 3) * 100;
-
-  raceProgressBar.style.width =
-    Math.min(100, totalProgress) + "%";
-}
-   
-// AOS Keyboard + Mobile Player Movement
-if (aosPlayerObject) {
-  const moveStep = aosPlayerSpeed / 60;
-  const touch = window.aosTouchControls;
-
-  if (aosPlayerKeys["w"] || touch.forward) {
-    aosPlayerObject.position.z -= moveStep;
+    aosVehicle.translateZ(-aosVehicleSpeed / 60);
   }
 
-  if (aosPlayerKeys["s"] || touch.backward) {
-    aosPlayerObject.position.z += moveStep;
-  }
+  // AOS AI Racer Movement
+  if (aosRaceTimerRunning && aosRaceTrack) {
+    aosRacers.forEach(racer => {
+      const speedVariation =
+        0.95 + Math.sin(performance.now() * 0.001 + racer.angle) * 0.05;
 
-  if (aosPlayerKeys["a"] || touch.left) {
-    aosPlayerObject.position.x -= moveStep;
-  }
+      racer.angle += (racer.speed * speedVariation) / 16;
 
-  if (aosPlayerKeys["d"] || touch.right) {
-    aosPlayerObject.position.x += moveStep;
-  }
-}
-// AOS AI Enemy Follow Behaviour
-if (aosPlayerObject) {
-  aosEnemies.forEach(enemy => {
-    const distance = enemy.position.distanceTo(
-      aosPlayerObject.position
-    );
+      const laneRadius = 15.2 + aosRacers.indexOf(racer) * 0.7;
 
-    if (distance > 1.5 && distance < 30) {
-      const direction = new THREE.Vector3()
-        .subVectors(
-          aosPlayerObject.position,
-          enemy.position
-        )
-        .setY(0)
-        .normalize();
-
-      enemy.position.addScaledVector(
-        direction,
-        aosEnemySpeed / 60
+      racer.object.position.set(
+        Math.cos(racer.angle) * laneRadius,
+        0,
+        Math.sin(racer.angle) * laneRadius
       );
 
-      enemy.lookAt(
-        aosPlayerObject.position.x,
-        enemy.position.y,
-        aosPlayerObject.position.z
+      racer.object.rotation.y =
+        -racer.angle - Math.PI / 2 +
+        Math.sin(racer.angle * 2) * 0.025;
+    });
+  }
+
+  // AOS AI Racer Lap Detection
+  if (aosRaceTimerRunning) {
+    aosRacers.forEach(racer => {
+      if (racer.laps >= aosRacerTargetLaps) return;
+
+      const currentAngle = Math.atan2(
+        racer.object.position.z,
+        racer.object.position.x
       );
+
+      if (racer.lastAngle > 2.5 && currentAngle < -2.5) {
+        racer.laps++;
+
+        if (
+          racer.laps >= aosRacerTargetLaps &&
+          !aosRacerWinner
+        ) {
+          aosRacerWinner = racer.object.name;
+          message.textContent =
+            "AI Racer finished: " + aosRacerWinner;
+        }
+      }
+
+      racer.lastAngle = currentAngle;
+    });
+  }
+
+  // AOS AI Racer Progress
+  const aiProgressStatus = document.getElementById("aosRacerStatus");
+
+  if (aiProgressStatus) {
+    aiProgressStatus.textContent = aosRacers.length
+      ? aosRacers.map(racer =>
+          racer.object.name + ": " +
+          racer.laps + "/" +
+          aosRacerTargetLaps + " laps"
+        ).join(" | ")
+      : "No AI racers";
+  }
+
+  // AOS AI Racer Standings
+  const aiStandingsStatus = document.getElementById("aosAIRacerStatus");
+
+  if (aiStandingsStatus) {
+    aiStandingsStatus.textContent = aosRacers.length
+      ? "AI Racers: " + aosRacers.map(racer =>
+          racer.object.name + " - Lap " +
+          racer.laps + "/" + aosRacerTargetLaps
+        ).join(" | ")
+      : "AI Racers: Waiting";
+
+    if (aosRacerWinner) {
+      aiStandingsStatus.textContent += " | Winner: " + aosRacerWinner;
     }
-  });
- }
-   // AOS Enemy Collision Detection
-if (aosPlayerObject && aosPlayerHealth > 0) {
-  aosEnemies.forEach(enemy => {
-    const distance = enemy.position.distanceTo(
-      aosPlayerObject.position
-    );
+  }
 
-    if (distance < 1.5) {
-      damagePlayer(10);
+  // AOS Race Checkpoint Detection
+  if (
+    aosRaceTimerRunning &&
+    aosVehicle &&
+    aosRaceCheckpoints.length > 0
+  ) {
+    const checkpoint = aosRaceCheckpoints[aosCurrentCheckpoint];
+
+    if (
+      checkpoint &&
+      aosVehicle.position.distanceTo(checkpoint.position) < 3
+    ) {
+      aosCurrentCheckpoint++;
+
+      if (aosCurrentCheckpoint >= aosRaceCheckpoints.length) {
+        aosCurrentCheckpoint = 0;
+        aosRaceLaps++;
+
+        message.textContent = "Lap " + aosRaceLaps + " completed!";
+
+        if (aosRaceLaps >= 3) {
+          aosFinishedRaceTime =
+            (performance.now() - aosRaceStartTime) / 1000;
+
+          aosPlayerFinished = true;
+          aosRaceTimerRunning = false;
+
+          message.textContent =
+            "Race completed! Total laps: " + aosRaceLaps;
+        }
+      } else {
+        message.textContent =
+          "Checkpoint " + aosCurrentCheckpoint + " reached!";
+      }
     }
-  });
- }
-// AOS Physics Simulation
-if (aosPhysicsEnabled) {
-  const physicsDelta = 1 / 60;
+  }
 
-  aosPhysicsObjects.forEach(item => {
-    const object = item.object;
+  // AOS Race Timer
+  if (aosRaceTimerRunning) {
+    const elapsed =
+      (performance.now() - aosRaceStartTime) / 1000;
 
-    if (!object.parent) return;
+    const timeText = document.getElementById("aosRaceTimeText");
 
-    item.velocityY += aosGravity * physicsDelta;
-    object.position.y += item.velocityY * physicsDelta;
-
-    const bounds = new THREE.Box3().setFromObject(object);
-
-    if (bounds.min.y < 0) {
-      object.position.y -= bounds.min.y;
-      item.velocityY = 0;
+    if (timeText) {
+      timeText.textContent =
+        "Time: " + elapsed.toFixed(1) + " seconds";
     }
-  });
- }
+  }
+
+  // AOS Race Progress Display
+  const raceLapText = document.getElementById("aosRaceLapText");
+
+  if (raceLapText) {
+    raceLapText.textContent = "Laps: " + aosRaceLaps + " / 3";
+  }
+
+  const raceProgressBar =
+    document.getElementById("aosRaceProgressBar");
+
+  if (raceProgressBar) {
+    const checkpointProgress = aosRaceCheckpoints.length
+      ? aosCurrentCheckpoint / aosRaceCheckpoints.length
+      : 0;
+
+    const totalProgress =
+      ((aosRaceLaps + checkpointProgress) / 3) * 100;
+
+    raceProgressBar.style.width =
+      Math.min(100, totalProgress) + "%";
+  }
+
+  // AOS Keyboard + Mobile Player Movement
+  if (aosPlayerObject) {
+    const moveStep = aosPlayerSpeed / 60;
+    const touch = window.aosTouchControls || {};
+
+    if (aosPlayerKeys["w"] || touch.forward) {
+      aosPlayerObject.position.z -= moveStep;
+    }
+
+    if (aosPlayerKeys["s"] || touch.backward) {
+      aosPlayerObject.position.z += moveStep;
+    }
+
+    if (aosPlayerKeys["a"] || touch.left) {
+      aosPlayerObject.position.x -= moveStep;
+    }
+
+    if (aosPlayerKeys["d"] || touch.right) {
+      aosPlayerObject.position.x += moveStep;
+    }
+  }
+
+  // AOS Enemy AI Movement
+  if (aosPlayerObject) {
+    aosEnemies.forEach(enemy => {
+      const distance = enemy.position.distanceTo(
+        aosPlayerObject.position
+      );
+
+      if (distance > 1.5 && distance < 30) {
+        const direction = new THREE.Vector3()
+          .subVectors(
+            aosPlayerObject.position,
+            enemy.position
+          )
+          .setY(0)
+          .normalize();
+
+        enemy.position.addScaledVector(
+          direction,
+          aosEnemySpeed / 60
+        );
+
+        enemy.lookAt(
+          aosPlayerObject.position.x,
+          enemy.position.y,
+          aosPlayerObject.position.z
+        );
+      }
+    });
+  }
+
+  // AOS Enemy Collision Detection
+  if (aosPlayerObject && aosPlayerHealth > 0) {
+    aosEnemies.forEach(enemy => {
+      const distance = enemy.position.distanceTo(
+        aosPlayerObject.position
+      );
+
+      if (distance < 1.5) {
+        damagePlayer(10);
+      }
+    });
+  }
+
+  // AOS Physics Simulation
+  if (aosPhysicsEnabled) {
+    const physicsDelta = 1 / 60;
+
+    aosPhysicsObjects.forEach(item => {
+      const object = item.object;
+
+      if (!object.parent) return;
+
+      item.velocityY += aosGravity * physicsDelta;
+      object.position.y += item.velocityY * physicsDelta;
+
+      const bounds = new THREE.Box3().setFromObject(object);
+
+      if (bounds.min.y < 0) {
+        object.position.y -= bounds.min.y;
+        item.velocityY = 0;
+      }
+    });
+  }
+
+  // AOS Object Animation
   aosAnimatedObjects.forEach(object => {
     object.rotation.y += 0.01;
   });
-if (aosParticleSystem) {
-  const positions = aosParticleSystem.geometry.attributes.position;
 
-  for (let i = 0; i < positions.count; i++) {
-    let y = positions.getY(i) + 0.025;
+  // AOS Particle System
+  if (aosParticleSystem) {
+    const positions = aosParticleSystem.geometry.attributes.position;
 
-    if (y > 5) y = 0;
+    for (let i = 0; i < positions.count; i++) {
+      let y = positions.getY(i) + 0.025;
 
-    positions.setY(i, y);
+      if (y > 5) y = 0;
+
+      positions.setY(i, y);
+    }
+
+    positions.needsUpdate = true;
   }
 
-  positions.needsUpdate = true;
- }
   renderer.render(scene, camera);
   }
+   
   animate();
   message.textContent = "AOS 3D Engine ready. Add objects to your scene.";
 } else if (message) {
