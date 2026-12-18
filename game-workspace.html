@@ -1696,6 +1696,8 @@ window.createRaceTrack = function() {
   message.textContent = "Race track created successfully!";
 };
  // AOS Race Timer & Lap System
+ let aosRaceStartTime = 0;
+let aosRaceTimerRunning = false;
 let aosRaceLaps = 0;
  // AOS Race Results System
 let aosBestRaceTime = null;
