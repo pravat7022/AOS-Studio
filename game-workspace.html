@@ -3336,7 +3336,21 @@ if (aosPlayerObject && aosEnemies.length > 0) {
 
     positions.needsUpdate = true;
   }
+// AOS Enemy Health Check
+aosEnemies = aosEnemies.filter(enemy => {
+  if (!enemy || !enemy.parent) return false;
 
+  if (enemy.userData.health <= 0) {
+    scene.remove(enemy);
+
+    const index = sceneObjects.indexOf(enemy);
+    if (index !== -1) sceneObjects.splice(index, 1);
+
+    return false;
+  }
+
+  return true;
+});
   renderer.render(scene, camera);
   }
    
