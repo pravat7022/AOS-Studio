@@ -1354,7 +1354,17 @@ let aosDamageCooldown = 1000;
 
 window.resetPlayerHealth = function() {
   aosPlayerHealth = aosMaxPlayerHealth;
+if (aosPlayerObject && aosPlayerObject.userData.spawnPosition) {
+  aosPlayerObject.position.copy(
+    aosPlayerObject.userData.spawnPosition
+  );
 
+  if (aosPlayerObject.userData.spawnRotation) {
+    aosPlayerObject.rotation.copy(
+      aosPlayerObject.userData.spawnRotation
+    );
+  }
+}
   const healthText = document.getElementById("aosHealthText");
   const healthBar = document.getElementById("aosHealthBar");
   const playerStatus = document.getElementById("aosPlayerStatus");
