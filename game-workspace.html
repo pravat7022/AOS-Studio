@@ -3264,7 +3264,38 @@ resizeObserver.observe(viewport);
       }
     });
   }
+// AOS Enemy AI Movement & Collision
+if (aosPlayerObject && aosEnemies.length > 0) {
+  aosEnemies.forEach(enemy => {
+    if (!enemy || !enemy.parent) return;
 
+    const distance = enemy.position.distanceTo(
+      aosPlayerObject.position
+    );
+
+    // Enemy follows player
+    if (distance > 1.8) {
+      const direction = new THREE.Vector3()
+        .subVectors(aosPlayerObject.position, enemy.position)
+        .normalize();
+
+      enemy.position.addScaledVector(
+        direction,
+        aosEnemySpeed * (1 / 60)
+      );
+
+      enemy.rotation.y = Math.atan2(
+        direction.x,
+        direction.z
+      );
+    }
+
+    // Player collision and damage
+    if (distance < 1.8 && typeof window.damagePlayer === "function") {
+      window.damagePlayer(5);
+    }
+  });
+}
   // AOS Physics Simulation
   if (aosPhysicsEnabled) {
     const physicsDelta = 1 / 60;
