@@ -1373,6 +1373,25 @@ if (healthBar) {
     ? "Player health: " + aosPlayerHealth + "%"
     : "Game Over! Player defeated.";
 };
+ // AOS Player Health Reset System
+window.resetPlayerHealth = function() {
+  aosPlayerHealth = aosMaxPlayerHealth;
+
+  const healthText = document.getElementById("aosHealthText");
+  const healthBar = document.getElementById("aosHealthBar");
+
+  if (healthText) {
+    healthText.textContent =
+      "Health: " + aosPlayerHealth + " / " + aosMaxPlayerHealth;
+  }
+
+  if (healthBar) {
+    healthBar.style.width = "100%";
+    healthBar.style.background = "#22c55e";
+  }
+
+  message.textContent = "Player health restored!";
+};
 let aosEnemySpeed = 2;
 
 window.addAIEnemy = function() {
