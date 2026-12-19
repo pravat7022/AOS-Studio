@@ -1323,7 +1323,18 @@ window.addPlayerScore = function(points) {
 
   message.textContent = "Score updated: " + aosPlayerScore;
 };
+// AOS Player Score Reset System
+window.resetPlayerScore = function() {
+  aosPlayerScore = 0;
 
+  const scoreDisplay = document.getElementById("aosScoreText");
+
+  if (scoreDisplay) {
+    scoreDisplay.textContent = "Score: 0";
+  }
+
+  message.textContent = "Player score reset!";
+};
 window.resetPlayerScore = function() {
   aosPlayerScore = 0;
 
