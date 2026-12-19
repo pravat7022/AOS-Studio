@@ -301,14 +301,16 @@ button:active{opacity:.8}
 
   <p>Keyboard: W, A, S, D</p>
  </div>
- <div class="engine-card">
+<div class="engine-card">
   <h3>Player Status</h3>
 
   <p id="aosPlayerStatus">Player: Not Assigned</p>
   <p id="aosScoreText">Score: 0</p>
 
-  
- </div>
+  <button class="action" onclick="resetPlayerScore()">
+    Reset Player Score
+  </button>
+</div>
  <div class="engine-card">
   <h3>Race Vehicle Controls</h3>
   <button class="action" onclick="createAIRacers()">
