@@ -1383,9 +1383,17 @@ if (healthBar) {
     aosPlayerHealth > 50 ? "#22c55e" :
     aosPlayerHealth > 25 ? "#f59e0b" : "#ef4444";
  }
-  message.textContent = aosPlayerHealth > 0
-    ? "Player health: " + aosPlayerHealth + "%"
-    : "Game Over! Player defeated.";
+  const playerStatus = document.getElementById("aosPlayerStatus");
+
+if (playerStatus) {
+  playerStatus.textContent = aosPlayerHealth > 0
+    ? "Player: " + aosPlayerObject.name
+    : "Player: Game Over";
+}
+
+message.textContent = aosPlayerHealth > 0
+  ? "Player health: " + aosPlayerHealth + "%"
+  : "Game Over! Player defeated.";
 };
  // AOS Player Health Reset System
 window.resetPlayerHealth = function() {
