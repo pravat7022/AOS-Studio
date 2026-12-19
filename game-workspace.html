@@ -1879,6 +1879,11 @@ window.setSelectedAsPlayer = function() {
   }
 
   aosPlayerObject = selectedSceneObject;
+ const playerStatus = document.getElementById("aosPlayerStatus");
+
+if (playerStatus) {
+  playerStatus.textContent = "Player: " + aosPlayerObject.name;
+}
   message.textContent = "Player object assigned successfully.";
 };
 
