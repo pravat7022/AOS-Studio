@@ -461,6 +461,17 @@ button:active{opacity:.8}
   </button>
   <p>Move close to an enemy and press the button.</p>
  </div>
+   <div class="engine-card">
+  <h3>Player Movement</h3>
+  <div style="display:grid;grid-template-columns:repeat(3,60px);gap:8px;justify-content:center;">
+    <span></span>
+    <button ontouchstart="window.aosTouchControls.forward=true" onmousedown="window.aosTouchControls.forward=true" ontouchend="window.aosTouchControls.forward=false" onmouseup="window.aosTouchControls.forward=false">↑</button>
+    <span></span>
+    <button ontouchstart="window.aosTouchControls.left=true" onmousedown="window.aosTouchControls.left=true" ontouchend="window.aosTouchControls.left=false" onmouseup="window.aosTouchControls.left=false">←</button>
+    <button ontouchstart="window.aosTouchControls.backward=true" onmousedown="window.aosTouchControls.backward=true" ontouchend="window.aosTouchControls.backward=false" onmouseup="window.aosTouchControls.backward=false">↓</button>
+    <button ontouchstart="window.aosTouchControls.right=true" onmousedown="window.aosTouchControls.right=true" ontouchend="window.aosTouchControls.right=false" onmouseup="window.aosTouchControls.right=false">→</button>
+  </div>
+   </div>
 <div class="engine-card">
   <h3>Player Health</h3>
 
