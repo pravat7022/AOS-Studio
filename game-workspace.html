@@ -1939,6 +1939,11 @@ window.setSelectedAsPlayer = function() {
   }
 
   aosPlayerObject = selectedSceneObject;
+ aosPlayerObject.userData.spawnPosition =
+  aosPlayerObject.position.clone();
+
+aosPlayerObject.userData.spawnRotation =
+  aosPlayerObject.rotation.clone();
  const playerStatus = document.getElementById("aosPlayerStatus");
 
 if (playerStatus) {
