@@ -903,6 +903,7 @@ function openPreview() {
 
   selectTab("preview");
 }
+
 function loadCode() {
   try {
     const gameCodeBox = document.getElementById("gameCode");
@@ -911,12 +912,14 @@ function loadCode() {
       throw new Error("Game code editor not found.");
     }
 
+    const storedCode = localStorage.getItem(codeKey);
+
     let savedCode = "";
 
-    if (project && project.code) {
+    if (storedCode !== null) {
+      savedCode = storedCode;
+    } else if (project && project.code) {
       savedCode = project.code;
-    } else {
-      savedCode = localStorage.getItem(codeKey) || "";
     }
 
     gameCodeBox.value = savedCode;
@@ -929,6 +932,7 @@ function loadCode() {
     alert("Could not load code: " + error.message);
   }
 }
+ 
 function runPreview() {
   document.getElementById("previewFrame").srcdoc = editor.value;
 }
