@@ -790,8 +790,20 @@ function savePrompt(prompt) {
 
 function showPrompts() {
   const list = document.getElementById("savedPrompts");
-  const prompts = project?.prompts || [];
+
+  if (!list) return;
+
+  let prompts = [];
+
+  try {
+    prompts = project?.prompts ||
+      JSON.parse(localStorage.getItem(promptsKey) || "[]");
+  } catch (error) {
+    prompts = [];
+  }
+
   list.innerHTML = "";
+
   prompts.forEach(prompt => {
     const li = document.createElement("li");
     li.textContent = prompt;
