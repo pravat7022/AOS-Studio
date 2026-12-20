@@ -1017,7 +1017,6 @@ if (!data.reply.toLowerCase().includes("<html")) {
 }
     let generatedCode = data.reply.trim();
     generatedCode = generatedCode.replace(/^```(?:html)?\s*/i, "").replace(/\s*```$/, "");
-    editor.value = generatedCode;
    if (typeof editor !== "undefined") {
   editor.value = generatedCode;
 }
