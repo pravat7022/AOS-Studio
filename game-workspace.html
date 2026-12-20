@@ -911,21 +911,30 @@ function testProject() {
 }
 
 function downloadCode() {
-  if (!editor.value.trim()) {
+  const gameCodeBox = document.getElementById("gameCode");
+  const currentCode = gameCodeBox ? gameCodeBox.value : "";
+
+  if (!currentCode.trim()) {
     alert("There is no code to download yet.");
     return;
   }
-  const blob = new Blob([editor.value], {type:"text/html"});
+
+  const blob = new Blob([currentCode], {
+    type: "text/html"
+  });
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
+
   a.href = url;
   a.download = "index.html";
+
   document.body.appendChild(a);
   a.click();
   a.remove();
+
   URL.revokeObjectURL(url);
 }
-
 async function generateCode() {
   const idea = document.getElementById("idea").value.trim();
   const features = document.getElementById("features").value.trim();
