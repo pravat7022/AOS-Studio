@@ -1051,9 +1051,21 @@ Requirements:
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({message:prompt})
     });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.detail || "AI request failed");
-    if (!data.reply) throw new Error("AI returned an empty response");
+    let data;
+
+try {
+  data = await response.json();
+} catch (error) {
+  throw new Error("AI server returned an invalid response. Please try again.");
+}
+
+if (!response.ok) {
+  throw new Error(data.detail || "AI request failed. Please try again.");
+}
+
+if (typeof data.reply !== "string" || !data.reply.trim()) {
+  throw new Error("AI returned an empty or invalid response.");
+}
 if (!data.reply.toLowerCase().includes("<html")) {
   throw new Error("AI did not return valid HTML code. Please generate again.");
 }
