@@ -788,6 +788,7 @@ function savePrompt(prompt) {
   showPrompts();
 }
 
+
 function showPrompts() {
   const list = document.getElementById("savedPrompts");
 
@@ -796,8 +797,19 @@ function showPrompts() {
   let prompts = [];
 
   try {
-    prompts = project?.prompts ||
-      JSON.parse(localStorage.getItem(promptsKey) || "[]");
+    const savedPrompts = JSON.parse(
+      localStorage.getItem(promptsKey) || "[]"
+    );
+
+    if (
+      Array.isArray(project?.prompts) &&
+      project.prompts.length > 0
+    ) {
+      prompts = project.prompts;
+    } else if (Array.isArray(savedPrompts)) {
+      prompts = savedPrompts;
+    }
+
   } catch (error) {
     prompts = [];
   }
@@ -810,6 +822,7 @@ function showPrompts() {
     list.appendChild(li);
   });
 }
+ 
 
 function openTab(id, button) {
   document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
