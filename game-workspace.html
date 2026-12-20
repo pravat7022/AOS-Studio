@@ -842,7 +842,32 @@ function openPreview() {
 
   selectTab("preview");
 }
+function loadCode() {
+  try {
+    const gameCodeBox = document.getElementById("gameCode");
 
+    if (!gameCodeBox) {
+      throw new Error("Game code editor not found.");
+    }
+
+    let savedCode = "";
+
+    if (project && project.code) {
+      savedCode = project.code;
+    } else {
+      savedCode = localStorage.getItem(codeKey) || "";
+    }
+
+    gameCodeBox.value = savedCode;
+
+    if (typeof editor !== "undefined") {
+      editor.value = savedCode;
+    }
+
+  } catch (error) {
+    alert("Could not load code: " + error.message);
+  }
+}
 function runPreview() {
   document.getElementById("previewFrame").srcdoc = editor.value;
 }
