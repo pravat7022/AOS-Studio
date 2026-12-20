@@ -107,8 +107,10 @@ function selectType(type){
         "aos_active_game_project_id"
       );
 
-      const project = projects.find(p => p.id === activeId)
-        || projects[projects.length - 1];
+    const project = projects.find(
+  p => p && String(p.id) === String(activeId)
+)
+      || projects[projects.length - 1];
 
       localStorage.setItem("aos_active_game_project_id", project.id);
       localStorage.setItem(
