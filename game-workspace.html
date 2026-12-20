@@ -786,16 +786,42 @@ function selectTab(id) {
 
 function saveCode() {
   try {
-    if (project) {
-      project.code = editor.value;
-      project.status = "Pending";
-      const index = projects.findIndex(p => p.id === project.id);
-      if (index !== -1) projects[index] = project;
-      localStorage.setItem("aos_game_projects", JSON.stringify(projects));
-      localStorage.setItem("aos_game_project_settings", JSON.stringify(project));
+    const editorElement = document.getElementById("gameCode");
+
+    if (!editorElement) {
+      throw new Error("Game code editor not found.");
     }
-    localStorage.setItem(codeKey, editor.value);
-    document.getElementById("message").textContent = "Code saved successfully!";
+
+    const currentCode = editorElement.value;
+
+    if (project) {
+      project.code = currentCode;
+      project.status = "Pending";
+
+      const index = projects.findIndex(
+        p => p.id === project.id
+      );
+
+      if (index !== -1) {
+        projects[index] = project;
+      }
+
+      localStorage.setItem(
+        "aos_game_projects",
+        JSON.stringify(projects)
+      );
+
+      localStorage.setItem(
+        "aos_game_project_settings",
+        JSON.stringify(project)
+      );
+    }
+
+    localStorage.setItem(codeKey, currentCode);
+
+    document.getElementById("message").textContent =
+      "Code saved successfully!";
+
   } catch (error) {
     alert("Could not save code: " + error.message);
   }
