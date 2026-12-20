@@ -552,6 +552,20 @@ button:active{opacity:.8}
   <h3>Add Extra Features</h3>
   <textarea id="features" placeholder="Example: Add multiplayer, car selection, levels, rewards..."></textarea>
   <button class="action" onclick="generateCode()">Generate with AI</button>
+ <h3 style="margin-top:18px">Modify Generated Game</h3>
+
+<textarea
+  id="aosModifyPrompt"
+  placeholder="Example: Add a new level, improve graphics, add enemies..."
+></textarea>
+
+<button class="action" onclick="modifyGeneratedGame()">
+  Modify Game with AI
+</button>
+
+<p id="aosModifyMessage" class="sub">
+  Describe what you want to change in your game.
+</p>
   <p id="aiMessage" class="sub">Describe your idea and generate your project code.</p>
  </div>
  <div class="card">
