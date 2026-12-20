@@ -1247,13 +1247,14 @@ function showProjects() {
 
 function newProject() {
   document.getElementById("menuBox").style.display = "none";
+
+  localStorage.removeItem("aos_active_game_project_id");
+  localStorage.removeItem("aos_game_project_settings");
+
   localStorage.setItem("aos_force_new_game_project", "true");
+
   window.location.href = "ai-creation.html";
 }
-
-showPrompts();
-loadProfile();
-applySettings();
  
 // AOS Studio - Publishing Project Selection
 
