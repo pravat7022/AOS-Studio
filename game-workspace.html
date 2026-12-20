@@ -928,7 +928,9 @@ Requirements:
     const data = await response.json();
     if (!response.ok) throw new Error(data.detail || "AI request failed");
     if (!data.reply) throw new Error("AI returned an empty response");
-
+if (!data.reply.toLowerCase().includes("<html")) {
+  throw new Error("AI did not return valid HTML code. Please generate again.");
+}
     let generatedCode = data.reply.trim();
     generatedCode = generatedCode.replace(/^```(?:html)?\s*/i, "").replace(/\s*```$/, "");
     editor.value = generatedCode;
