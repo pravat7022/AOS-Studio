@@ -739,7 +739,11 @@ const promptsKey = project ? "aos_game_prompts_" + project.id : "aos_game_prompt
 const editor = document.getElementById("gameCode");
 
 document.getElementById("projectName").textContent = project?.name || "New Project";
-editor.value = project?.code || localStorage.getItem(codeKey) || "";
+const savedProjectCode = localStorage.getItem(codeKey);
+
+editor.value = savedProjectCode !== null
+  ? savedProjectCode
+  : (project?.code || "");
 document.getElementById("savedDescription").textContent = project?.description || "Description not added.";
 
 const featuresList = document.getElementById("savedFeatures");
