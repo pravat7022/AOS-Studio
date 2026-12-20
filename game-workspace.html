@@ -789,6 +789,17 @@ function saveCode() {
 
 function openPreview() {
   saveCode();
+
+  const gameCode = document.getElementById("gameCode").value;
+  const previewFrame = document.getElementById("previewFrame");
+
+  if (!gameCode.trim()) {
+    alert("Please generate or write game code first.");
+    return;
+  }
+
+  previewFrame.srcdoc = gameCode;
+
   selectTab("preview");
 }
 
