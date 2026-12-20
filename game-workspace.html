@@ -1356,7 +1356,9 @@ let aosDamageCooldown = 1000;
 
 window.resetPlayerHealth = function() {
   aosPlayerHealth = aosMaxPlayerHealth;
-if (aosPlayerObject && aosPlayerObject.userData.spawnPosition) {
+aosPlayerInvincible = true;
+aosPlayerInvincibleUntil = performance.now() + 3000;
+ if (aosPlayerObject && aosPlayerObject.userData.spawnPosition) {
   aosPlayerObject.position.copy(
     aosPlayerObject.userData.spawnPosition
   );
