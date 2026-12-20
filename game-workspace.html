@@ -787,7 +787,6 @@ function selectTab(id) {
   const buttons = document.querySelectorAll(".tab");
   openTab(id, buttons[names.indexOf(id)]);
 }
-
 function saveCode() {
   try {
     const editorElement = document.getElementById("gameCode");
@@ -797,6 +796,9 @@ function saveCode() {
     }
 
     const currentCode = editorElement.value;
+
+    // Save code separately for each project
+    localStorage.setItem(codeKey, currentCode);
 
     if (project) {
       project.code = currentCode;
@@ -820,8 +822,6 @@ function saveCode() {
         JSON.stringify(project)
       );
     }
-
-    localStorage.setItem(codeKey, currentCode);
 
     document.getElementById("message").textContent =
       "Code saved successfully!";
