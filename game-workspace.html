@@ -755,10 +755,36 @@ const featuresList = document.getElementById("savedFeatures");
 
 function savePrompt(prompt) {
   if (!project) return;
-  project.prompts = Array.isArray(project.prompts) ? project.prompts : [];
+
+  project.prompts = Array.isArray(project.prompts)
+    ? project.prompts
+    : [];
+
   project.prompts.push(prompt);
-  localStorage.setItem("aos_game_projects", JSON.stringify(projects));
-  localStorage.setItem(promptsKey, JSON.stringify(project.prompts));
+
+  const index = projects.findIndex(
+    p => p && p.id === project.id
+  );
+
+  if (index !== -1) {
+    projects[index] = project;
+  }
+
+  localStorage.setItem(
+    "aos_game_projects",
+    JSON.stringify(projects)
+  );
+
+  localStorage.setItem(
+    "aos_game_project_settings",
+    JSON.stringify(project)
+  );
+
+  localStorage.setItem(
+    promptsKey,
+    JSON.stringify(project.prompts)
+  );
+
   showPrompts();
 }
 
