@@ -878,7 +878,8 @@ function downloadCode() {
 async function generateCode() {
   const idea = document.getElementById("idea").value.trim();
   const features = document.getElementById("features").value.trim();
-  if (!idea) {
+const gameType = document.getElementById("aosGameType").value;
+ if (!idea) {
     alert("Please describe your project idea first.");
     return;
   }
