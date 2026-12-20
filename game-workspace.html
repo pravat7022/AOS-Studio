@@ -1392,7 +1392,13 @@ aosPlayerInvincibleUntil = performance.now() + 3000;
 
 window.damagePlayer = function(amount) {
   if (!aosPlayerObject || aosPlayerHealth <= 0) return;
+if (aosPlayerInvincible) {
+  if (performance.now() < aosPlayerInvincibleUntil) {
+    return;
+  }
 
+  aosPlayerInvincible = false;
+}
   const now = performance.now();
 
   if (now - aosLastDamageTime < aosDamageCooldown) return;
