@@ -1040,9 +1040,13 @@ const gameType = document.getElementById("aosGameType").value;
   button.textContent = "Generating...";
   message.textContent = "AI is creating your project code. Please wait...";
 
-  const prompt = `
-You are the AI coding assistant of AOS Studio.
-Create a complete, working project using HTML, CSS and JavaScript.
+  
+const prompt = `
+You are the Advanced AI Game Creation Engine of AOS Studio.
+
+Your job is to create a complete, professional, playable game from the user's single prompt.
+
+PROJECT INFORMATION:
 Project name: ${project?.name || "New Project"}
 Project description: ${project?.description || "Not provided"}
 Game type: ${gameType}
@@ -1050,68 +1054,110 @@ User idea:
 ${idea}
 Extra features:
 ${features || "No extra features specified"}
-Requirements:
-1. Generate complete runnable code in one HTML file.
-2. Include all required CSS and JavaScript.
-3. Make the design modern and responsive.
-4. Implement the requested features.
-5. Do not give explanations.
-6. Return only the HTML code.
-7. If game type is 2D, create a proper 2D game using HTML5 Canvas.
-8. If game type is 3D, create a proper 3D game using Three.js.
-9. Include working player controls, gameplay rules, scoring and restart.
-10. Make the game playable in the AOS Studio Preview.
-11. Make all game buttons and controls functional.
-12. Include a clear start screen and game-over screen.
-13. Make controls mobile-friendly with touch support.
-14. Keep the game performance smooth on Android phones.
-15. Do not leave unfinished placeholder features.
+
+MAIN OBJECTIVE:
+Create the complete game, not just a prototype screen or a basic demo.
+
+GENERATE ALL REQUIRED SYSTEMS:
+
+1. GAME BRANDING
+- Original game logo and title screen.
+- Loading screen and loading progress.
+- Professional visual identity.
+
+2. LOGIN SYSTEM
+- Login screen.
+- Signup screen.
+- Guest mode.
+- Form validation and navigation.
+- Do not pretend to provide real authentication without a backend.
+
+3. MAIN MENU
+- Play, Continue, New Game.
+- Profile, Shop, Inventory.
+- Achievements and game progress.
+- Smooth menu transitions.
+
+4. SETTINGS
+- Graphics quality options.
+- Audio and music volume.
+- Language selection.
+- Control customization.
+- Sensitivity and display settings.
+- Save settings locally.
+
+5. GAMEPLAY
+- Complete playable game loop.
+- Player movement and camera.
+- Game objectives, scoring and progress.
+- Collision detection and game-over.
+- Restart and pause functionality.
+- Appropriate game mechanics for the requested genre.
+
+6. 3D GAME SYSTEM
+When game type is 3D:
+- Use Three.js.
+- Create a 3D scene with realistic lighting.
+- Use shadows, fog, environment and materials.
+- Create terrain and environment.
+- Create characters, vehicles and game objects.
+- Add camera controls and animations.
+- Add physics-like movement and collision.
+- Make the scene responsive.
+- Use procedural geometry when external 3D assets are unavailable.
+- Never claim procedural objects are photorealistic assets.
+
+7. PLAYER AND GAME SYSTEMS
+- Player health and status where appropriate.
+- Enemies and NPCs where appropriate.
+- Missions, levels and rewards where appropriate.
+- Inventory and progression where appropriate.
+- AI behaviours appropriate to the game genre.
+
+8. CONTROLS
+- Mobile touch controls.
+- Virtual joystick or suitable buttons.
+- Keyboard controls for desktop.
+- Responsive layouts for different screens.
+
+9. AUDIO
+- Sound effects.
+- Background music controls.
+- Mute and volume settings.
+- Handle unavailable audio assets safely.
+
+10. SAVE AND PROGRESS
+- Save game progress using localStorage.
+- Save settings.
+- Continue saved games.
+- Handle missing or corrupted saved data.
+
+TECHNICAL REQUIREMENTS:
+1. Generate one complete, runnable HTML file.
+2. Include all HTML, CSS and JavaScript.
+3. Use Three.js for 3D games.
+4. Use Canvas for suitable 2D games.
+5. Make every visible button functional.
+6. Connect all screens and menus.
+7. Do not leave unfinished buttons or placeholder functions.
+8. Avoid duplicate IDs and conflicting JavaScript functions.
+9. Handle errors safely.
+10. Optimize for Android phones and desktop browsers.
+11. Keep the game name exactly as the project name.
+12. Do not create unrelated features that conflict with the user's idea.
+
+VISUAL QUALITY:
+Create a polished, modern game interface with consistent typography,
+professional menus, attractive colors, smooth transitions,
+well-designed HUD and suitable game environments.
+
+OUTPUT RULE:
+Return ONLY the complete HTML source code.
+Do not include Markdown code fences.
+Do not omit sections.
+Do not return explanations instead of code.
 `;
-
-  try {
-    const response = await fetch("https://universal-ai-f5mf.onrender.com/chat", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({message:prompt})
-    });
-    let data;
-
-try {
-  data = await response.json();
-} catch (error) {
-  throw new Error("AI server returned an invalid response. Please try again.");
-}
-
-if (!response.ok) {
-  throw new Error(data.detail || "AI request failed. Please try again.");
-}
-
-if (typeof data.reply !== "string" || !data.reply.trim()) {
-  throw new Error("AI returned an empty or invalid response.");
-}
-if (!data.reply.toLowerCase().includes("<html")) {
-  throw new Error("AI did not return valid HTML code. Please generate again.");
-}
-    let generatedCode = data.reply.trim();
-    generatedCode = generatedCode.replace(/^```(?:html)?\s*/i, "").replace(/\s*```$/, "");
-   if (typeof editor !== "undefined") {
-  editor.value = generatedCode;
-}
-
-const gameCodeBox = document.getElementById("gameCode");
-if (gameCodeBox) {
-  gameCodeBox.value = generatedCode;
-}
-    savePrompt(idea + (features ? "\nExtra features: " + features : ""));
-    saveCode();
-    message.textContent = "Project code generated successfully! Click Open Preview to view it.";
-  } catch (error) {
-    message.textContent = "Error: " + error.message;
-  } finally {
-    button.disabled = false;
-    button.textContent = "Generate with AI";
-  }
-}
+ 
 async function modifyGeneratedGame() {
   const modification = document
     .getElementById("aosModifyPrompt").value.trim();
