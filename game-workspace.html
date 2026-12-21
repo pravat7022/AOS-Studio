@@ -1188,6 +1188,11 @@ async function modifyGeneratedGame() {
     'button[onclick="modifyGeneratedGame()"]'
   );
 
+  if (!gameCodeBox || !message || !button) {
+    alert("Game editor controls not found.");
+    return;
+  }
+
   const existingCode = gameCodeBox.value.trim();
 
   if (!existingCode) {
@@ -1202,26 +1207,36 @@ async function modifyGeneratedGame() {
 
   button.disabled = true;
   button.textContent = "Modifying...";
-  message.textContent = "AI is modifying your game...";
+  message.textContent = "AI is upgrading your game...";
 
   const prompt = `
-You are the AOS Studio AI Game Developer.
+You are the Advanced AI Game Developer of AOS Studio.
 
-Modify the existing game code according to the user's request.
+Your task is to upgrade an existing complete game.
 
-USER REQUEST:
+USER MODIFICATION REQUEST:
 ${modification}
 
-EXISTING GAME CODE:
+EXISTING GAME SOURCE:
 ${existingCode}
 
-REQUIREMENTS:
+IMPORTANT REQUIREMENTS:
+
 1. Return the complete updated HTML file.
-2. Preserve existing working features unless the user requests changes.
-3. Keep the selected 2D or 3D game type.
-4. Make requested changes functional.
-5. Keep mobile controls responsive.
-6. Return only HTML code without explanations.
+2. Preserve the existing game name and design.
+3. Preserve all existing working features.
+4. Never remove working gameplay systems unnecessarily.
+5. Maintain the existing 2D or 3D game technology.
+6. For 3D games use Three.js.
+7. Improve realistic graphics when requested.
+8. Add requested characters, environments, objects and animations.
+9. Keep all menus, login screens and settings functional.
+10. Maintain mobile touch and desktop keyboard controls.
+11. Keep save and progress systems working.
+12. Connect new features to the existing game.
+13. Avoid duplicate IDs and JavaScript functions.
+14. Handle missing assets and errors safely.
+15. Return only complete HTML source code.
 `;
 
   try {
@@ -1234,14 +1249,25 @@ REQUIREMENTS:
       }
     );
 
-    const data = await response.json();
+    let data;
 
-    if (!response.ok) {
-      throw new Error(data.detail || "AI modification failed");
+    try {
+      data = await response.json();
+    } catch (error) {
+      throw new Error("AI server returned an invalid response.");
     }
 
-    if (!data.reply) {
-      throw new Error("AI returned an empty response");
+    if (!response.ok) {
+      throw new Error(
+        data.detail || "AI modification failed."
+      );
+    }
+
+    if (
+      typeof data.reply !== "string" ||
+      !data.reply.trim()
+    ) {
+      throw new Error("AI returned an empty response.");
     }
 
     let updatedCode = data.reply.trim();
@@ -1264,7 +1290,7 @@ REQUIREMENTS:
     saveCode();
 
     message.textContent =
-      "Game modified successfully! Open Preview to see changes.";
+      "Game upgraded successfully! Open Preview to view changes.";
 
   } catch (error) {
     message.textContent = "Error: " + error.message;
@@ -1273,6 +1299,7 @@ REQUIREMENTS:
     button.textContent = "Modify Game with AI";
   }
 }
+ 
 function saveProfile() {
   const name = document.getElementById("userName").value.trim();
   const email = document.getElementById("userEmail").value.trim();
