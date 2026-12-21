@@ -891,18 +891,38 @@ function saveCode() {
 function openPreview() {
   saveCode();
 
-  const gameCode = document.getElementById("gameCode").value;
+  const gameCodeBox = document.getElementById("gameCode");
   const previewFrame = document.getElementById("previewFrame");
 
-  if (!gameCode.trim()) {
+  if (!gameCodeBox || !previewFrame) {
+    alert("Game editor or preview frame not found.");
+    return;
+  }
+
+  const gameCode = gameCodeBox.value.trim();
+
+  if (!gameCode) {
     alert("Please generate or write game code first.");
     return;
   }
+
+  previewFrame.removeAttribute("src");
+
+  previewFrame.setAttribute(
+    "sandbox",
+    "allow-scripts allow-same-origin allow-pointer-lock"
+  );
+
+  previewFrame.style.width = "100%";
+  previewFrame.style.height = "100%";
+  previewFrame.style.border = "0";
+  previewFrame.style.display = "block";
 
   previewFrame.srcdoc = gameCode;
 
   selectTab("preview");
 }
+ 
 
 function loadCode() {
   try {
