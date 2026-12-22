@@ -3317,6 +3317,8 @@ window.loadAIModel = function() {
 window.removeAIModel = function() {
   const status = document.getElementById("ai3DMessage");
 
+  if (!status) return;
+
   if (loadedAIModels.length === 0) {
     status.textContent = "No models to remove.";
     return;
@@ -3324,24 +3326,44 @@ window.removeAIModel = function() {
 
   transformControls.detach();
 
-  loadedAIModels.forEach(function(model, index) {
+  loadedAIModels.forEach(function(model) {
     scene.remove(model);
 
+    // Remove from scene object list
     const sceneIndex = sceneObjects.indexOf(model);
+
     if (sceneIndex !== -1) {
       sceneObjects.splice(sceneIndex, 1);
     }
 
-    const fileIndex = loadedAIModelFiles.indexOf(
-      loadedAIModelFiles[index]
-    );
+    // Release model resources
+    model.traverse(function(child) {
+      if (child.isMesh) {
+        if (child.geometry) {
+          child.geometry.dispose();
+        }
 
-    if (fileIndex !== -1) {
-      loadedAIModelFiles.splice(fileIndex, 1);
-    }
+        const materials = Array.isArray(child.material)
+          ? child.material
+          : [child.material];
+
+        materials.forEach(function(material) {
+          if (material) {
+            Object.values(material).forEach(function(value) {
+              if (value && value.isTexture) {
+                value.dispose();
+              }
+            });
+
+            material.dispose();
+          }
+        });
+      }
+    });
   });
 
   loadedAIModels.length = 0;
+  loadedAIModelFiles.length = 0;
   selectedSceneObject = null;
 
   updateSceneObjectList();
