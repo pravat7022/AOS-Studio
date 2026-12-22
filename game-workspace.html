@@ -849,6 +849,10 @@ function saveCode() {
 
     const currentCode = editorElement.value;
 
+    if (typeof codeKey === "undefined" || !codeKey) {
+      throw new Error("Project code storage key is missing.");
+    }
+
     localStorage.setItem(codeKey, currentCode);
 
     if (project) {
@@ -887,7 +891,6 @@ function saveCode() {
   }
 }
  
-
 function openPreview() {
   saveCode();
 
