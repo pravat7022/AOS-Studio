@@ -3205,73 +3205,113 @@ transformControls.addEventListener("dragging-changed", function(event) {
 const aosGLTFLoader = new GLTFLoader();
 const loadedAIModels = [];
 const loadedAIModelFiles = [];
+
 window.loadAIModel = function() {
   const fileInput = document.getElementById("aosModelFile");
   const status = document.getElementById("ai3DMessage");
-  const file = fileInput.files[0];
+
+  if (!fileInput || !status) {
+    alert("3D model controls not found.");
+    return;
+  }
+
+  const file = fileInput.files?.[0];
 
   if (!file) {
-    status.textContent = "Please select a 3D model file first.";
+    status.textContent = "Please select a 3D model file.";
     return;
   }
 
-  if (!file.name.toLowerCase().endsWith(".glb")) {
-    status.textContent = "Please select a GLB file.";
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  if (!["glb", "gltf"].includes(extension)) {
+    status.textContent = "Only GLB and GLTF files are supported.";
     return;
   }
 
-  status.textContent = "Loading your 3D model...";
+  if (file.size > 100 * 1024 * 1024) {
+    status.textContent = "Model file is too large (maximum 100 MB).";
+    return;
+  }
+
+  status.textContent = "Loading 3D model...";
 
   const modelURL = URL.createObjectURL(file);
 
   aosGLTFLoader.load(
     modelURL,
+
     function(gltf) {
-      const model = gltf.scene;
+      try {
+        const model = gltf.scene;
 
-      // Auto-scale
-      const box = new THREE.Box3().setFromObject(model);
-      const size = box.getSize(new THREE.Vector3());
-      const maxDimension = Math.max(size.x, size.y, size.z);
+        if (!model) {
+          throw new Error("Model scene is empty.");
+        }
 
-      if (maxDimension > 0) {
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+
+        const maxDimension = Math.max(size.x, size.y, size.z);
+
+        if (!Number.isFinite(maxDimension) || maxDimension <= 0) {
+          throw new Error("Invalid model dimensions.");
+        }
+
         const scale = 4 / maxDimension;
         model.scale.setScalar(scale);
+
+        model.updateMatrixWorld(true);
+
+        const centeredBox = new THREE.Box3().setFromObject(model);
+        const center = centeredBox.getCenter(new THREE.Vector3());
+
+        model.position.x -= center.x;
+        model.position.y -= centeredBox.min.y;
+        model.position.z -= center.z;
+
+        const modelIndex = loadedAIModels.length;
+        model.position.x += modelIndex * 5;
+
+        model.name = model.name || file.name;
+
+        model.traverse(function(child) {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
+
+        scene.add(model);
+        loadedAIModels.push(model);
+        registerSceneObject(model, model.name);
+        loadedAIModelFiles.push(file);
+
+        status.textContent = "3D model loaded successfully!";
+
+      } catch (error) {
+        console.error("Model setup error:", error);
+        status.textContent = "Could not prepare this 3D model.";
+
+        scene.remove(gltf.scene);
+      } finally {
+        URL.revokeObjectURL(modelURL);
+        fileInput.value = "";
       }
-
-      // Auto-center
-      model.updateMatrixWorld(true);
-
-      const centeredBox = new THREE.Box3().setFromObject(model);
-      const center = centeredBox.getCenter(new THREE.Vector3());
-
-      model.position.x -= center.x;
-      model.position.y -= centeredBox.min.y;
-      model.position.z -= center.z;
-
-      // Automatically position each new model
-const modelIndex = loadedAIModels.length;
-model.position.x += modelIndex * 5;
-
-// Add model to scene
-loadedAIModels.push(model);
-     registerSceneObject(model, model.name || "Imported Model");
-loadedAIModelFiles.push(file);
-scene.add(model);
-
-      status.textContent = "3D model loaded successfully!";
-
-      URL.revokeObjectURL(modelURL);
     },
+
     undefined,
+
     function(error) {
-      console.error(error);
-      status.textContent = "Could not load model.";
+      console.error("Model loading error:", error);
+      status.textContent = "Could not load this 3D model.";
+
       URL.revokeObjectURL(modelURL);
+      fileInput.value = "";
     }
   );
 };
-
+         
 // Remove current model
 
 window.removeAIModel = function() {
