@@ -1173,8 +1173,13 @@ Do not use Markdown code fences.
       .replace(/^```(?:html)?\s*/i, "")
       .replace(/\s*```$/, "");
 
-    if (!/<html[\s>]/i.test(generatedCode)) {
-      throw new Error("AI did not return complete HTML.");
+    if (
+  !/<html[\s>]/i.test(generatedCode) ||
+  !/<\/html\s*>/i.test(generatedCode)
+) {
+  throw new Error(
+    "AI returned incomplete HTML. Please generate again."
+  );
     }
 
     gameCodeBox.value = generatedCode;
