@@ -1301,9 +1301,16 @@ IMPORTANT REQUIREMENTS:
       .replace(/^```(?:html)?\s*/i, "")
       .replace(/\s*```$/, "");
 
-    if (!/<html[\s>]/i.test(updatedCode)) {
-      throw new Error("AI did not return valid HTML.");
-    }
+    
+if (
+  !/<html[\s>]/i.test(updatedCode) ||
+  !/<\/html\s*>/i.test(updatedCode)
+) {
+  throw new Error(
+    "AI returned incomplete HTML. Please try again."
+  );
+       }
+   
 
     gameCodeBox.value = updatedCode;
 
