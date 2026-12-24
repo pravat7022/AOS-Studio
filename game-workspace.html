@@ -3331,7 +3331,24 @@ if (extension !== "glb") {
     }
   );
 };
-         
+  window.generateAI3DModel = async function() {
+  const promptInput = document.getElementById("aos3DPrompt");
+  const status = document.getElementById("aos3DGenerationMessage");
+
+  if (!promptInput || !status) return;
+
+  const prompt = promptInput.value.trim();
+
+  if (!prompt) {
+    status.textContent = "Please describe your 3D model.";
+    return;
+  }
+
+  status.textContent =
+    "AI 3D generation service is not connected yet.";
+
+  // Actual 3D generation API will be connected next.
+};       
 // Remove current model
 
 window.removeAIModel = function() {
