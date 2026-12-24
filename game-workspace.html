@@ -3460,6 +3460,43 @@ window.generateAI3DModel = async function() {
   }
 };
  
+window.exportAI3DModel = function() {
+  const status = document.getElementById("aos3DGenerationMessage");
+
+  if (!loadedAIModels.length) {
+    if (status) status.textContent = "Create a 3D model first.";
+    return;
+  }
+
+  const model = loadedAIModels[loadedAIModels.length - 1];
+
+  aosGLTFExporter.parse(
+    model,
+    function(result) {
+      const blob = new Blob(
+        [result],
+        { type: "model/gltf-binary" }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = model.name + ".glb";
+      link.click();
+
+      URL.revokeObjectURL(url);
+
+      if (status) status.textContent = "GLB model exported successfully!";
+    },
+    function(error) {
+      console.error("GLB export error:", error);
+      if (status) status.textContent = "GLB export failed.";
+    },
+    { binary: true }
+  );
+};
+ 
 // Remove current model
 
 window.removeAIModel = function() {
