@@ -3225,7 +3225,8 @@ transformControls.addEventListener("dragging-changed", function(event) {
   const objects = [];
 
 const aosGLTFLoader = new GLTFLoader();
-const loadedAIModels = [];
+const aosGLTFExporter = new GLTFExporter();
+ const loadedAIModels = [];
 const loadedAIModelFiles = [];
 
 window.loadAIModel = function() {
