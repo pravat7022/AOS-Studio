@@ -167,7 +167,24 @@ button:active{opacity:.8}
       Import a 3D model to add it to your scene.
     </p>
   </div>
+<div class="engine-card">
+  <h3>AI 3D Model Generator</h3>
+  <p class="sub">Create 3D assets from text prompts.</p>
 
+  <label>Describe Your 3D Model</label>
+  <textarea
+    id="aos3DPrompt"
+    placeholder="Example: Create a realistic sports car..."
+  ></textarea>
+
+  <button class="action" onclick="generateAI3DModel()">
+    Generate 3D Model
+  </button>
+
+  <p id="aos3DGenerationMessage" class="sub">
+    Enter a description to begin.
+  </p>
+</div>
   <div class="engine-card">
     <h3>Object Editing</h3>
 
