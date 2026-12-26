@@ -3349,7 +3349,35 @@ window.generateAI3DModel = async function() {
   }
 
   status.textContent = "Creating your 3D model...";
+  let backendMessage = "";
 
+  try {
+    const response = await fetch(
+      "https://universal-ai-f5mf.onrender.com/generate-3d",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          prompt: prompt
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      backendMessage = data.detail || "Online generation unavailable.";
+    }
+
+  } catch (error) {
+    backendMessage = "Online backend unavailable.";
+  }
+
+  status.textContent = backendMessage
+    ? backendMessage + " Creating local preview..."
+    : "Backend connected. Creating local preview...";
   try {
     const model = new THREE.Group();
     const material = new THREE.MeshStandardMaterial({
