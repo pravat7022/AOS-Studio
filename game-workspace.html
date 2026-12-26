@@ -3228,7 +3228,95 @@ const aosGLTFLoader = new GLTFLoader();
 const aosGLTFExporter = new GLTFExporter();
  const loadedAIModels = [];
 const loadedAIModelFiles = [];
+window.loadGeneratedGLB = function(modelURL) {
+  const status = document.getElementById(
+    "aos3DGenerationMessage"
+  );
 
+  if (!status) return;
+
+  if (
+    typeof modelURL !== "string" ||
+    !modelURL.startsWith("https://")
+  ) {
+    status.textContent = "Invalid GLB model URL.";
+    return;
+  }
+
+  status.textContent = "Loading AI-generated 3D model...";
+
+  aosGLTFLoader.load(
+    modelURL,
+
+    function(gltf) {
+      try {
+        const model = gltf.scene;
+
+        if (!model) {
+          throw new Error("Empty GLB model.");
+        }
+
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+
+        const maxDimension = Math.max(
+          size.x,
+          size.y,
+          size.z
+        );
+
+        if (
+          !Number.isFinite(maxDimension) ||
+          maxDimension <= 0
+        ) {
+          throw new Error("Invalid model dimensions.");
+        }
+
+        model.scale.setScalar(4 / maxDimension);
+
+        model.updateMatrixWorld(true);
+
+        const centeredBox = new THREE.Box3().setFromObject(model);
+        const center = centeredBox.getCenter(
+          new THREE.Vector3()
+        );
+
+        model.position.set(
+          -center.x,
+          -centeredBox.min.y,
+          loadedAIModels.length * 5 - center.z
+        );
+
+        model.name = "AOS_AI_Generated_" + Date.now();
+
+        model.traverse(function(child) {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
+
+        scene.add(model);
+        loadedAIModels.push(model);
+        registerSceneObject(model, model.name);
+
+        status.textContent =
+          "AI-generated GLB model loaded successfully!";
+
+      } catch (error) {
+        console.error("Generated GLB setup error:", error);
+        status.textContent = "Could not prepare generated model.";
+      }
+    },
+
+    undefined,
+
+    function(error) {
+      console.error("Generated GLB loading error:", error);
+      status.textContent = "Could not load generated GLB model.";
+    }
+  );
+};
 window.loadAIModel = function() {
   const fileInput = document.getElementById("aosModelFile");
   const status = document.getElementById("ai3DMessage");
