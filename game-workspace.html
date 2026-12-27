@@ -573,7 +573,23 @@ button:active{opacity:.8}
   <textarea id="idea" class="prompt" placeholder="Example: Create a 3D racing game with cars, tracks and realistic physics..."></textarea>
   <h3>Add Extra Features</h3>
   <textarea id="features" placeholder="Example: Add multiplayer, car selection, levels, rewards..."></textarea>
-  <button class="action" onclick="generateCode()">Generate with AI</button>
+  <button class="action" onclick="createGamePlan()">
+  Create Game Plan with AI
+</button>
+
+<div id="aosGamePlan" style="display:none; margin-top:18px;">
+  <h3>AI Game Plan</h3>
+
+  <div id="aosGamePlanContent"></div>
+
+  <button class="action" onclick="approveGamePlan()">
+    Approve & Generate Game
+  </button>
+
+  <button class="action" onclick="editGamePlan()">
+    Modify Game Plan
+  </button>
+</div>
  <h3 style="margin-top:18px">Modify Generated Game</h3>
 
 <textarea
