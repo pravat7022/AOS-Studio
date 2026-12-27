@@ -1202,8 +1202,8 @@ async function generateCode() {
   const gameCodeBox = document.getElementById("gameCode");
   const message = document.getElementById("aiMessage");
   const button = document.querySelector(
-    'button[onclick="generateCode()"]'
-  );
+  'button[onclick="approveGamePlan()"]'
+);
 
   if (!ideaBox || !featuresBox || !gameTypeBox ||
       !gameCodeBox || !message || !button) {
@@ -1350,7 +1350,7 @@ Do not use Markdown code fences.
 
   } finally {
     button.disabled = false;
-    button.textContent = "Generate with AI";
+    button.textContent = "Approve & Generate Game";
   }
 }
  
