@@ -1183,8 +1183,8 @@ function approveGamePlan() {
     return;
   }
 
-  alert("Game plan approved. Ready for game generation.");
-}
+  alert("Game plan approved! Generating your game...");
+generateCode();
  
 async function generateCode() {
   const ideaBox = document.getElementById("idea");
