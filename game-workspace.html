@@ -1177,7 +1177,9 @@ function approveGamePlan() {
   const planContent = document.getElementById("aosGamePlanContent");
 
   aosApprovedGamePlan = planContent.innerText.trim();
-
+if (planContent.contentEditable === "true") {
+  planContent.contentEditable = "false";
+}
   if (!aosApprovedGamePlan) {
     alert("Please create a game plan first.");
     return;
