@@ -1203,7 +1203,11 @@ async function generateCode() {
   }
 
   const idea = ideaBox.value.trim();
-  const features = featuresBox.value.trim();
+ if (!aosApprovedGamePlan) {
+  alert("Please create and approve your AI Game Plan first.");
+  return;
+ }
+ const features = featuresBox.value.trim();
   const gameType = gameTypeBox.value;
 
   if (!idea) {
