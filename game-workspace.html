@@ -1087,6 +1087,105 @@ function downloadCode() {
   URL.revokeObjectURL(url);
 }
 
+let aosApprovedGamePlan = "";
+
+async function createGamePlan() {
+  const idea = document.getElementById("idea")?.value.trim();
+  const features = document.getElementById("features")?.value.trim();
+  const gameType = document.getElementById("aosGameType")?.value;
+
+  const planBox = document.getElementById("aosGamePlan");
+  const planContent = document.getElementById("aosGamePlanContent");
+
+  if (!idea) {
+    alert("Please describe your game idea first.");
+    return;
+  }
+
+  planBox.style.display = "block";
+  planContent.textContent = "AOS AI is preparing your game plan...";
+
+  const prompt = `
+You are the AI Game Planner of AOS Studio.
+
+Create a detailed game development plan from this idea.
+
+GAME TYPE:
+${gameType}
+
+USER IDEA:
+${idea}
+
+EXTRA FEATURES:
+${features || "None specified"}
+
+Include these sections:
+1. Game Overview
+2. World and Map Design
+3. Characters and Vehicles
+4. Main Gameplay
+5. Missions and Objectives
+6. Controls
+7. Physics and Collisions
+8. Visual Style and Environment
+9. Required Game Systems
+
+Be realistic about what can be generated.
+Do not write game source code yet.
+Return a clear, readable game plan.
+`;
+
+  try {
+    const response = await fetch(
+      "https://universal-ai-f5mf.onrender.com/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: prompt })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Game planning failed.");
+    }
+
+    if (!data.reply || !data.reply.trim()) {
+      throw new Error("AI returned an empty game plan.");
+    }
+
+    planContent.textContent = data.reply;
+    planContent.contentEditable = "false";
+    aosApprovedGamePlan = "";
+
+  } catch (error) {
+    planContent.textContent = "Error: " + error.message;
+  }
+}
+
+function editGamePlan() {
+  const planContent = document.getElementById("aosGamePlanContent");
+
+  planContent.contentEditable = "true";
+  planContent.focus();
+}
+
+function approveGamePlan() {
+  const planContent = document.getElementById("aosGamePlanContent");
+
+  aosApprovedGamePlan = planContent.innerText.trim();
+
+  if (!aosApprovedGamePlan) {
+    alert("Please create a game plan first.");
+    return;
+  }
+
+  alert("Game plan approved. Ready for game generation.");
+}
+ 
 async function generateCode() {
   const ideaBox = document.getElementById("idea");
   const featuresBox = document.getElementById("features");
